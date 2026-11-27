@@ -136,6 +136,7 @@ const routes = {
       testCategories: cats.list('test').map((c) => ({ code: c.code, name: c.name, label: c.label, parent: c.parent_id ? (cats.byId(c.parent_id) || {}).code || null : null })),
       videoGroups: cats.list('video').map((c) => ({ code: c.code, name: c.name })),
       centerKinds: CENTER_KINDS,
+      centerDescHint: require('./constants').CENTER_DESC_HINT,
       channelUrl: require('./subscription').channel.url,
       ad: await (async () => {
         if (me.admin) return null;
@@ -376,7 +377,7 @@ const routes = {
     }
     wlog(me.tg, `🏫 Qidirdi: ${CENTER_KINDS[kind].plural} — ${esc(place)}`);
     const rows = await base.orderBy('id', 'desc').limit(100);
-    return rows.map((c) => ({ id: c.id, name: c.name, district: c.district, phone: c.phone }));
+    return rows.map((c) => ({ id: c.id, name: c.name, district: c.district, phone: c.phone, short: c.description ? c.description.replace(/\s+/g, ' ').slice(0, 90) : '' }));
   },
 
   'GET /api/center': async (me, q) => {
@@ -384,7 +385,7 @@ const routes = {
     const c = await db('centers').where({ id: Number(q.id), is_active: 1 }).andWhere('expires_at', '>', now()).first();
     if (!c) throw new ApiError(404, 'not_found', "E'lon topilmadi");
     wlog(me.tg, `🏫 Ko'rdi: ${esc(c.name)}`);
-    return { id: c.id, kind: c.kind, name: c.name, region: c.region, district: c.district, phone: c.phone, address: c.address, lat: c.latitude, lon: c.longitude };
+    return { id: c.id, kind: c.kind, name: c.name, region: c.region, district: c.district, phone: c.phone, address: c.address, description: c.description || '', lat: c.latitude, lon: c.longitude };
   },
 
   'GET /api/history': async (me) => {

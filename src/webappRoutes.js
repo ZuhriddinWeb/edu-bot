@@ -131,6 +131,7 @@ module.exports = (h) => {
         name: str(body.name, 200, 'Nomi'),
         phone: str(body.phone, 64, 'Telefon'),
         address: str(body.address, 255, 'Manzil', false) || null,
+        description: str(body.description, 1000, 'Tavsif', false) || null,
         latitude: Number.isFinite(Number(body.lat)) && body.lat !== null && body.lat !== '' ? Number(body.lat) : null,
         longitude: Number.isFinite(Number(body.lon)) && body.lon !== null && body.lon !== '' ? Number(body.lon) : null,
       };
@@ -158,7 +159,7 @@ module.exports = (h) => {
           centers: { price: me.admin ? 0 : await getNum('center_price'), days: await getNum('center_days') },
         },
         books: books.map((b) => ({ id: b.id, title: b.title, expires: Number(b.expires_at), active: Number(b.expires_at) > t })),
-        centers: centers.map((c) => ({ id: c.id, title: `${CENTER_KINDS[c.kind].icon} ${c.name}`, expires: Number(c.expires_at), active: Number(c.expires_at) > t })),
+        centers: centers.map((c) => ({ id: c.id, title: `${CENTER_KINDS[c.kind].icon} ${c.name}`, description: c.description || '', expires: Number(c.expires_at), active: Number(c.expires_at) > t })),
       };
     },
 
@@ -173,6 +174,16 @@ module.exports = (h) => {
       });
       if (res === 'nofunds') throw new ApiError(402, 'nofunds', `Balansda mablag' yetarli emas. Kerak: ${money(price)}`);
       wlog(me.tg, `🔄 E'lonni uzaytirdi: ${table}#${r.id}`);
+      return { ok: true };
+    },
+
+    // ✏️ O'quv markaz / maktab tavsifini o'zgartirish (bepul)
+    'POST /api/my/center/desc': async (me, q, body) => {
+      const r = await db('centers').where({ id: Number(body.id), user_tg: me.tg, is_active: 1 }).first();
+      if (!r) throw new ApiError(404, 'not_found', "E'lon topilmadi");
+      const d = str(body.description, 1000, 'Tavsif', false) || null;
+      await db('centers').where({ id: r.id }).update({ description: d });
+      wlog(me.tg, `✏️ Markaz tavsifini o'zgartirdi (#${r.id})`);
       return { ok: true };
     },
 

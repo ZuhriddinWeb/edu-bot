@@ -2,7 +2,7 @@
 const { Markup } = require('telegraf');
 const { db } = require('../db');
 const REGIONS = require('../regions');
-const { CENTER_KINDS } = require('../constants');
+const { CENTER_KINDS, CENTER_DESC_HINT, CENTER_DESC_MAX } = require('../constants');
 const { BTN, cancelKb, skipKb, chunk } = require('../keyboards');
 const { esc, money, fmtDate, now, DAY, getNum, getUser, charge, textOf, safeEdit, isAdmin } = require('../utils');
 const { showMainMenu } = require('../menu');
@@ -15,7 +15,8 @@ const card = (c) => {
   const k = CENTER_KINDS[c.kind];
   return `${k.icon} <b>${esc(c.name)}</b>\n<i>${k.name}</i>\n\n📍 ${esc(c.region)}, ${esc(c.district)}\n` +
     (c.address ? `🏠 ${esc(c.address)}\n` : '') +
-    `📞 ${esc(c.phone)}`;
+    `📞 ${esc(c.phone)}` +
+    (c.description ? `\n\n📝 <b>Biz haqimizda:</b>\n${esc(c.description)}` : '');
 };
 
 const regionsKb = (prefix, back) =>
@@ -174,6 +175,16 @@ function register({ bot, menu, states, deepLinks }) {
     const t = textOf(ctx);
     if (!t || t.length > 200) return ctx.reply('Nomini matn shaklida kiriting (200 belgigacha):');
     ctx.session.form.name = t;
+    ctx.session.state = 'center_desc';
+    return ctx.reply(`📝 ${CENTER_DESC_HINT}`, skipKb());
+  };
+
+  // Qisqacha tavsif: yo'nalishlar, qabul qilinadigan sinflar va h.k. (ixtiyoriy)
+  states.center_desc = async (ctx) => {
+    const t = ctx.message && ctx.message.text ? ctx.message.text.trim() : '';
+    if (!t) return ctx.reply(`Tavsifni matn shaklida yozing yoki «${BTN.SKIP}» ni bosing.`);
+    if (t !== BTN.SKIP && t.length > CENTER_DESC_MAX) return ctx.reply(`Tavsif juda uzun (${t.length} belgi). ${CENTER_DESC_MAX} belgigacha qisqartiring:`);
+    ctx.session.form.description = t === BTN.SKIP ? null : t;
     ctx.session.state = 'center_phone';
     const u = await getUser(ctx.from.id);
     return ctx.reply('📞 Telefon raqam(lar):', Markup.keyboard([[u.phone], [BTN.CANCEL]]).resize());
@@ -237,7 +248,7 @@ function register({ bot, menu, states, deepLinks }) {
     const res = await charge(ctx.from.id, price, 'center', `${CENTER_KINDS[f.kind].name}: ${f.name}`, async (trx) => {
       await trx('centers').insert({
         user_tg: ctx.from.id, kind: f.kind, region: f.region, district: f.district, name: f.name,
-        phone: f.phone, address: f.address || null, latitude: f.latitude ?? null, longitude: f.longitude ?? null,
+        phone: f.phone, address: f.address || null, description: f.description || null, latitude: f.latitude ?? null, longitude: f.longitude ?? null,
         is_active: 1, expires_at: expires, created_at: now(),
       });
     });
@@ -250,8 +261,35 @@ function register({ bot, menu, states, deepLinks }) {
     return showMainMenu(ctx, `✅ E'loningiz joylandi! ${fmtDate(expires)} gacha ko'rinib turadi.`);
   });
 
+  // ✏️ Mavjud e'lon tavsifini o'zgartirish (egasi uchun, bepul)
+  bot.action(/^ce_desc:(\d+)$/, async (ctx) => {
+    const c = await db('centers').where({ id: Number(ctx.match[1]), user_tg: ctx.from.id, is_active: 1 }).first();
+    if (!c) return ctx.answerCbQuery("E'lon topilmadi", { show_alert: true });
+    await ctx.answerCbQuery();
+    ctx.session.form = { editId: c.id };
+    ctx.session.state = 'center_desc_edit';
+    return ctx.reply(
+      `✏️ <b>${esc(c.name)}</b>\n\n` + (c.description ? `Hozirgi tavsif:\n<i>${esc(c.description)}</i>\n\n` : '') +
+      `📝 ${esc(CENTER_DESC_HINT)}\n\nTavsifni olib tashlash uchun «${BTN.SKIP}» ni bosing.`,
+      { parse_mode: 'HTML', ...skipKb() },
+    );
+  });
+  states.center_desc_edit = async (ctx) => {
+    const t = ctx.message && ctx.message.text ? ctx.message.text.trim() : '';
+    if (!t) return ctx.reply(`Tavsifni matn shaklida yozing yoki «${BTN.SKIP}» ni bosing.`);
+    if (t !== BTN.SKIP && t.length > CENTER_DESC_MAX) return ctx.reply(`Tavsif juda uzun (${t.length} belgi). ${CENTER_DESC_MAX} belgigacha qisqartiring:`);
+    const id = ctx.session.form && ctx.session.form.editId;
+    ctx.session.state = null;
+    ctx.session.form = null;
+    if (!id) return showMainMenu(ctx);
+    await db('centers').where({ id, user_tg: ctx.from.id }).update({ description: t === BTN.SKIP ? null : t });
+    log(ctx.from.id, `✏️ Markaz tavsifini o'zgartirdi (#${id})`);
+    return showMainMenu(ctx, t === BTN.SKIP ? "✅ Tavsif olib tashlandi." : "✅ Tavsif saqlandi. E'loningizda ko'rinadi.");
+  };
+
   registerMine(bot, {
     home: 'ce_home',
+    extraRows: (r) => [[Markup.button.callback(r.description ? '✏️ Tavsifni o\'zgartirish' : "📝 Tavsif qo'shish", `ce_desc:${r.id}`)]],
     table: 'centers', p: 'ce', priceKey: 'center_price', daysKey: 'center_days', txType: 'center',
     title: (r) => `${CENTER_KINDS[r.kind].icon} ${r.name}`,
   });

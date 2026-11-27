@@ -430,7 +430,7 @@ module.exports = (h) => {
         out.push({
           id: r.id, title: table === 'books' ? r.title : `${CENTER_KINDS[r.kind] ? CENTER_KINDS[r.kind].icon : ''} ${r.name}`,
           sub: table === 'books' ? [r.author, r.price_text].filter(Boolean).join(', ') : `${r.region}, ${r.district}`,
-          phone: r.phone, expires: Number(r.expires_at), owner: o ? `${o.first_name || ''} ${o.last_name || ''}`.trim() : String(r.user_tg),
+          phone: r.phone, desc: r.description || '', expires: Number(r.expires_at), owner: o ? `${o.first_name || ''} ${o.last_name || ''}`.trim() : String(r.user_tg),
         });
       }
       return out;

@@ -7,7 +7,7 @@ const { esc, money, fmtDate, now, DAY, getNum, charge, safeEdit, isAdmin } = req
  * opts: { table, p (callback prefiksi), priceKey, txType, title(row) }
  */
 function registerMine(bot, opts) {
-  const { table, p, priceKey, daysKey, txType, title, home } = opts;
+  const { table, p, priceKey, daysKey, txType, title, home, extraRows } = opts;
   const priceFor = async (ctx) => (isAdmin(ctx.from.id) ? 0 : getNum(priceKey));
   const backHome = [Markup.button.callback('⬅️ Orqaga', home)];
 
@@ -37,6 +37,7 @@ function registerMine(bot, opts) {
       parse_mode: 'HTML',
       ...Markup.inlineKeyboard([
         [Markup.button.callback(`🔄 ${days} kunga uzaytirish — ${money(price)}`, `${p}_ext:${r.id}`)],
+        ...(extraRows ? extraRows(r) : []),
         [Markup.button.callback("🗑 O'chirish", `${p}_del:${r.id}`)],
         [Markup.button.callback('⬅️ Orqaga', `${p}_my`)],
       ]),

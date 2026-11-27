@@ -83,4 +83,13 @@ const SETTING_HELP = {
   payment_info: "Balansni to'ldirish uchun to'lov ma'lumoti (matn)",
 };
 
-module.exports = { TEST_CATEGORIES, VIDEO_GROUPS, CENTER_KINDS, FEATURES, DEFAULT_SETTINGS, SETTING_HELP };
+// O'quv markaz / maktab tavsifi uchun yo'riqnoma (bot va mini ilovada bir xil)
+const CENTER_DESC_HINT =
+  "Qisqacha tavsif yozing: qaysi yo'nalishlarda o'quvchi tayyorlaysiz, qaysi sinflardan qabul qilasiz va h.k.\n\n" +
+  "Masalan:\n📚 Yo'nalishlar: matematika, ingliz tili, IT, Prezident maktablariga tayyorlov\n" +
+  "👦 Qabul: 1–11-sinf o'quvchilari\n🕒 Darslar: haftada 3 marta, 90 daqiqa\n💵 Narx: oyiga 300 000 so'mdan\n🎁 Birinchi dars bepul";
+const CENTER_DESC_MAX = 1000;
+
+module.exports = {
+  CENTER_DESC_HINT,
+  CENTER_DESC_MAX, TEST_CATEGORIES, VIDEO_GROUPS, CENTER_KINDS, FEATURES, DEFAULT_SETTINGS, SETTING_HELP };

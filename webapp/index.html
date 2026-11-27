@@ -729,7 +729,7 @@
       <div class="tabs">${Object.entries(k).map(([key, v]) => `<button class="${key === kind ? 'on' : ''}" data-act="ck" data-arg="${key}">${v.icon} ${h(v.name)}</button>`).join('')}</div>
       <select id="ri"><option value="">📍 Viloyatni tanlang</option>${REGIONS.map((r, i) => `<option value="${i}" ${String(i) === String(ri) ? 'selected' : ''}>${h(r.name)}</option>`).join('')}</select>
       ${ri !== '' ? `<select id="di"><option value="all">Barcha tumanlar</option>${REGIONS[ri].districts.map((d, i) => `<option value="${i}" ${String(i) === String(di) ? 'selected' : ''}>${h(d)}</option>`).join('')}</select>` : ''}
-      ${list ? (list.length ? `<div class="list">${list.map((c) => `<button class="row" data-act="cen" data-arg="${c.id}"><span>${k[kind].icon}</span><span class="grow"><div class="title">${h(c.name)}</div><div class="muted">${h(c.district)}</div></span><span class="chev">›</span></button>`).join('')}</div>`
+      ${list ? (list.length ? `<div class="list">${list.map((c) => `<button class="row" data-act="cen" data-arg="${c.id}"><span>${k[kind].icon}</span><span class="grow"><div class="title">${h(c.name)}</div><div class="muted">${h(c.district)}</div>${c.short ? `<div class="muted" style="font-size:12px;opacity:.85">${h(c.short)}${c.short.length >= 90 ? '…' : ''}</div>` : ''}</span><span class="chev">›</span></button>`).join('')}</div>`
         : `<div class="empty">Bu hududda hozircha ${h(k[kind].plural.toLowerCase())} yo'q</div>`) : ''}
       <button class="btn" data-act="addcen">➕ Qo'shish — ${money(ME.prices.center)} / ${ME.prices.centerDays} kun</button>
       <button class="btn sec" data-act="mylist">🗂 Mening e'lonlarim</button>`;
@@ -752,6 +752,7 @@
       <div class="muted">${h(kind.name)}</div>
       <p>📍 ${h(c.region)}, ${h(c.district)}${c.address ? `<br>🏠 ${h(c.address)}` : ''}</p>
       <div>📞 <a href="tel:${h((c.phone || '').replace(/[^\d+]/g, ''))}">${h(c.phone)}</a></div></div>
+      ${c.description ? `<h2>📝 Biz haqimizda</h2><div class="card"><p class="pre" style="margin:0">${h(c.description)}</p></div>` : ''}
       ${c.lat != null ? '<button class="btn" data-act="map">🗺 Xaritada ko\'rish</button>' : ''}`;
     actions.map = () => openLink(`https://www.google.com/maps?q=${c.lat},${c.lon}`);
     bind();
@@ -901,6 +902,9 @@
   }
 
   // ---------- 🏫 O'quv markaz / maktab qo'shish ----------
+  // Tavsif uchun namuna (placeholder): «Qisqacha tavsif…» qismini emas, faqat «Masalan» dan keyingisini ko'rsatamiz
+  const descHint = () => { const t = ME.centerDescHint || ''; const i = t.indexOf('Masalan:'); return i >= 0 ? t.slice(i) : t; };
+
   async function centerAddScreen() {
     loading();
     if (!REGIONS) REGIONS = await api('/api/regions');
@@ -913,11 +917,14 @@
         <select id="c_ri"><option value="">📍 Viloyat *</option>${REGIONS.map((r, i) => `<option value="${i}" ${String(i) === String(st.ri) ? 'selected' : ''}>${h(r.name)}</option>`).join('')}</select>
         ${st.ri !== '' ? `<select id="c_di"><option value="">Tuman *</option>${REGIONS[st.ri].districts.map((d, i) => `<option value="${i}" ${String(i) === String(st.di) ? 'selected' : ''}>${h(d)}</option>`).join('')}</select>` : ''}
         <label class="lbl">Nomi *</label><input id="c_name" maxlength="200" value="${h(st.name || '')}">
+        <label class="lbl">📝 Qisqacha tavsif (yo'nalishlar, qabul qilinadigan sinflar…)</label>
+        <textarea id="c_desc" maxlength="1000" rows="6" placeholder="${h(descHint())}">${h(st.description || '')}</textarea>
+        <div class="muted" style="margin:-4px 6px 8px;font-size:12px">Ixtiyoriy, 1000 belgigacha. Tavsifli e'lonlar ko'proq qiziqish uyg'otadi.</div>
         <label class="lbl">Telefon *</label><input id="c_phone" maxlength="64" value="${h(st.phone != null ? st.phone : ME.user.phone || '')}">
         <label class="lbl">Manzil (ko'cha, mo'ljal)</label><input id="c_addr" maxlength="255" value="${h(st.address || '')}">
         <button class="btn sec" data-act="loc">${st.lat != null ? '✅ Lokatsiya olindi (qayta olish)' : '📍 Hozirgi joylashuvni biriktirish'}</button>
         <button class="btn" data-act="save">✅ Joylash</button>`;
-      const keep = () => { st.name = val('c_name'); st.phone = val('c_phone'); st.address = val('c_addr'); };
+      const keep = () => { st.name = val('c_name'); st.description = val('c_desc'); st.phone = val('c_phone'); st.address = val('c_addr'); };
       document.getElementById('c_ri').onchange = (e) => { keep(); st.ri = e.target.value; st.di = ''; draw(); };
       const di = document.getElementById('c_di'); if (di) di.onchange = (e) => { st.di = e.target.value; };
       actions.ck = (key) => { keep(); st.kind = key; draw(); };
@@ -939,7 +946,7 @@
         if (st.ri === '' || st.di === '') return toast('Viloyat va tumanni tanlang');
         if (!st.name.trim() || !st.phone.trim()) return toast("Nomi va telefonni kiriting");
         if (!ME.admin && ME.prices.center && !(await confirmBox(`E'lon — ${money(ME.prices.center)} (${ME.prices.centerDays} kun). Joylaymizmi?`))) return;
-        const r = await api('/api/centers/add', { kind: st.kind, ri: st.ri, di: st.di, name: st.name, phone: st.phone, address: st.address, lat: st.lat, lon: st.lon });
+        const r = await api('/api/centers/add', { kind: st.kind, ri: st.ri, di: st.di, name: st.name, description: st.description, phone: st.phone, address: st.address, lat: st.lat, lon: st.lon });
         doneCard('✅', "E'lon joylandi", `${date(r.expires)} gacha ko'rinadi.`);
       });
       bind();
@@ -954,11 +961,13 @@
     const section = (table, title, items) => `<h2>${title}</h2>` + (items.length ? `<div class="list">${items.map((x) => `<div class="row">
         <span>${x.active ? '🟢' : '🔴'}</span><span class="grow"><div class="title">${h(x.title)}</div>
         <div class="muted">${x.active ? `${date(x.expires)} gacha` : `Muddati tugagan (${date(x.expires)})`}</div></span>
+        ${table === 'centers' ? `<button class="badge" style="border:0;cursor:pointer" data-act="desc" data-arg="${x.id}" title="Tavsif">📝</button>` : ''}
         <button class="badge" style="border:0;cursor:pointer" data-act="ext" data-arg="${table}:${x.id}">🔄</button>
         <button class="badge" style="border:0;cursor:pointer" data-act="del" data-arg="${table}:${x.id}">🗑</button></div>`).join('')}</div>`
       : '<div class="empty">E\'lonlar yo\'q</div>');
-    app.innerHTML = `<h1>🗂 Mening e'lonlarim</h1><p class="muted" style="margin:0 6px">🔄 — uzaytirish, 🗑 — o'chirish</p>
+    app.innerHTML = `<h1>🗂 Mening e'lonlarim</h1><p class="muted" style="margin:0 6px">📝 — tavsif, 🔄 — uzaytirish, 🗑 — o'chirish</p>
       ${section('books', '📚 Kitoblar', d.books)}${section('centers', "🏫 O'quv markaz / maktab", d.centers)}`;
+    actions.desc = (id) => go(centerDescScreen, d.centers.find((x) => String(x.id) === id));
     actions.ext = async (arg) => {
       const [table, id] = arg.split(':');
       const p = d.prices[table];
@@ -972,6 +981,20 @@
       if (!(await confirmBox("E'lon o'chirilsinmi?"))) return;
       try { await api('/api/my/delete', { table, id: Number(id) }); toast("🗑 O'chirildi"); myListingsScreen(); } catch (e) { toast(e.message); }
     };
+    bind();
+  }
+
+  // ✏️ O'quv markaz / maktab tavsifini o'zgartirish
+  function centerDescScreen(c) {
+    app.innerHTML = `<h1>📝 Tavsif</h1><div class="card"><b>${h(c.title)}</b></div>
+      <label class="lbl">Qisqacha tavsif (yo'nalishlar, qabul qilinadigan sinflar…)</label>
+      <textarea id="d_text" maxlength="1000" rows="8" placeholder="${h(descHint())}">${h(c.description || '')}</textarea>
+      <div class="muted" style="margin:-4px 6px 8px;font-size:12px">Bo'sh qoldirsangiz, tavsif olib tashlanadi. O'zgartirish bepul.</div>
+      <button class="btn" data-act="save">💾 Saqlash</button>`;
+    actions.save = (a, el) => submitting(el, async () => {
+      await api('/api/my/center/desc', { id: c.id, description: val('d_text') });
+      toast('✅ Tavsif saqlandi'); back();
+    });
     bind();
   }
 
