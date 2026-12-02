@@ -101,7 +101,13 @@ module.exports = (h) => {
         price_text: str(body.price_text, 100, 'Narxi'),
         description: str(body.description, 800, 'Tavsif', false) || null,
         phone: str(body.phone, 64, 'Telefon'),
+        tg_username: null,
       };
+      // Xaridorga namuna ko'rsatish uchun Telegram manzili (ixtiyoriy)
+      if (body.tg && String(body.tg).trim()) {
+        f.tg_username = require('./utils').normTgUser(body.tg);
+        if (!f.tg_username) throw new ApiError(400, 'bad_input', "Telegram manzili noto'g'ri. Masalan: @BehruzHalimov_admin");
+      }
       const img = decodeImage(body.image);
       const price = me.admin ? 0 : await getNum('book_price');
       const days = await getNum('book_days');

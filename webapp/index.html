@@ -677,7 +677,7 @@
         <b class="${x.amount > 0 ? 'mark-ok' : ''}">${x.amount > 0 ? '+' : '−'}${money(Math.abs(x.amount))}</b></div>`).join('')}</div>` : '<div class="empty">Amallar yo\'q</div>'}`;
     actions.topup = () => go(topupScreen);
     actions.share = () => {
-      const url = `https://t.me/share/url?url=${encodeURIComponent(ME.refLink)}&text=${encodeURIComponent("Bolalar uchun testlar va videodarslar! Qo'shiling:")}`;
+      const url = `https://t.me/share/url?url=${encodeURIComponent(ME.refLink)}&text=${encodeURIComponent("O'quvchilar uchun testlar va videodarslar boti! Qo'shiling:")}`;
       tg ? tg.openTelegramLink(url) : openLink(url);
     };
     actions.copy = async () => { try { await navigator.clipboard.writeText(ME.refLink); toast('📋 Nusxa olindi'); } catch (e) { toast('Havolani bosib, qo\'lda nusxa oling'); } };
@@ -714,7 +714,10 @@
     app.innerHTML = `${b.photo ? `<img class="book-img" src="${b.photo}" alt="">` : ''}
       <h1 style="margin-top:12px">${h(b.title)}</h1>
       <div class="card">${b.author ? `<div>✍️ ${h(b.author)}</div>` : ''}${b.price_text ? `<div>💵 ${h(b.price_text)}</div>` : ''}
-      ${b.description ? `<p class="pre">${h(b.description)}</p>` : ''}<div>📞 <a href="tel:${h(b.phone.replace(/[^\d+]/g, ''))}">${h(b.phone)}</a></div></div>`;
+      ${b.description ? `<p class="pre">${h(b.description)}</p>` : ''}<div>📞 <a href="tel:${h(b.phone.replace(/[^\d+]/g, ''))}">${h(b.phone)}</a></div>
+      ${b.tg ? `<div>✉️ @${h(b.tg)}</div>` : ''}</div>
+      ${b.tg ? '<button class="btn" data-act="tgw">✉️ Sotuvchiga yozish (namuna so\'rash)</button>' : ''}`;
+    actions.tgw = () => { const u = `https://t.me/${b.tg}`; if (tg && tg.openTelegramLink) tg.openTelegramLink(u); else openLink(u); };
     bind();
   }
 
@@ -887,12 +890,14 @@
       <label class="lbl">Muallif</label><input id="b_author" maxlength="200">
       <label class="lbl">Narxi * (masalan: 35 000 so'm)</label><input id="b_price" maxlength="100">
       <label class="lbl">Tavsif (holati, nashr yili...)</label><textarea id="b_desc" maxlength="800"></textarea>
+      <label class="lbl">✉️ Telegram manzilingiz</label><input id="b_tg" maxlength="45" placeholder="Misol uchun: @BehruzHalimov_admin" value="${h(ME.user.username ? '@' + ME.user.username : '')}">
+      <div class="muted" style="margin:-4px 6px 8px;font-size:12px">Xaridorga namuna ko'rsatish uchun. Xaridor «Sotuvchiga yozish» tugmasi orqali sizga yozadi.</div>
       <label class="lbl">Aloqa telefoni *</label><input id="b_phone" maxlength="64" value="${h(ME.user.phone || '')}">
       ${pickerHtml('b_img', 'Kitob rasmi (ixtiyoriy)')}
       <button class="btn" data-act="save">✅ Joylash</button>`;
     bindPicker('b_img', st);
     actions.save = (a, el) => submitting(el, async () => {
-      const body = { title: val('b_title'), author: val('b_author'), price_text: val('b_price'), description: val('b_desc'), phone: val('b_phone'), image: st.image };
+      const body = { title: val('b_title'), author: val('b_author'), price_text: val('b_price'), description: val('b_desc'), tg: val('b_tg'), phone: val('b_phone'), image: st.image };
       if (!body.title.trim() || !body.price_text.trim() || !body.phone.trim()) return toast("* bilan belgilangan maydonlarni to'ldiring");
       if (!ME.admin && ME.prices.book && !(await confirmBox(`Kitob e'loni — ${money(ME.prices.book)} (${ME.prices.bookDays} kun). Joylaymizmi?`))) return;
       const r = await api('/api/books/add', body);

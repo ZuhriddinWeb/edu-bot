@@ -119,7 +119,7 @@ const routes = {
     const bot = botRef.botInfo ? botRef.botInfo.username : '';
     wlog(me.tg, 'Mini ilovani ochdi');
     return {
-      user: { tg_id: me.tg, first_name: me.u.first_name, last_name: me.u.last_name, phone: me.u.phone, balance: me.u.balance },
+      user: { tg_id: me.tg, first_name: me.u.first_name, last_name: me.u.last_name, phone: me.u.phone, balance: me.u.balance, username: me.u.username || '' },
       nameNext: await require('./profile').nextChangeAt(me.u),
       nameDays: await getNum('name_change_days'),
       admin: me.admin,
@@ -356,7 +356,7 @@ const routes = {
     const b = await db('books').where({ id: Number(q.id), is_active: 1 }).andWhere('expires_at', '>', now()).first();
     if (!b) throw new ApiError(404, 'not_found', "E'lon topilmadi");
     wlog(me.tg, `📖 Kitobni ko'rdi: ${esc(b.title)}`);
-    return { id: b.id, title: b.title, author: b.author, price_text: b.price_text, description: b.description, phone: b.phone, photo: fileUrl(b.photo_id) };
+    return { id: b.id, title: b.title, author: b.author, price_text: b.price_text, description: b.description, phone: b.phone, tg: b.tg_username || null, photo: fileUrl(b.photo_id) };
   },
 
   'GET /api/regions': async (me) => {

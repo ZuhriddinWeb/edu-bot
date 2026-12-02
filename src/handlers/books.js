@@ -2,7 +2,7 @@
 const { Markup } = require('telegraf');
 const { db } = require('../db');
 const { BTN, cancelKb, skipKb } = require('../keyboards');
-const { esc, money, fmtDate, now, DAY, getNum, getUser, charge, textOf, safeEdit, isAdmin } = require('../utils');
+const { esc, money, fmtDate, now, DAY, getNum, getUser, charge, textOf, safeEdit, isAdmin, normTgUser } = require('../utils');
 const { showMainMenu } = require('../menu');
 const { registerMine } = require('../listings');
 const { log } = require('../logger');
@@ -18,7 +18,11 @@ const bookCard = (b) =>
   (b.author ? `✍️ Muallif: ${esc(b.author)}\n` : '') +
   (b.price_text ? `💵 Narxi: ${esc(b.price_text)}\n` : '') +
   (b.description ? `\n${esc(b.description)}\n` : '') +
-  `\n📞 Aloqa: ${esc(b.phone)}`;
+  `\n📞 Aloqa: ${esc(b.phone)}` +
+  (b.tg_username ? `\n✉️ Telegram: @${esc(b.tg_username)}` : '');
+
+// Kitob kartochkasi tugmalari: sotuvchiga Telegramda yozish
+const sellerRow = (b) => (b.tg_username ? [[Markup.button.url('✉️ Sotuvchiga yozish (namuna so\'rash)', `https://t.me/${b.tg_username}`)]] : []);
 
 const listKb = (books, extraRows = []) =>
   Markup.inlineKeyboard([...books.map((b) => [Markup.button.callback(`📖 ${b.title}`.slice(0, 60), `bk:${b.id}`)]), ...extraRows]);
@@ -91,7 +95,7 @@ function register({ bot, menu, states, deepLinks }) {
     await ctx.answerCbQuery();
     const b = await active().andWhere('id', Number(ctx.match[1])).first();
     if (!b) return ctx.reply("Bu e'lon endi faol emas.", Markup.inlineKeyboard([[BACK_CLOSE]]));
-    const kb = Markup.inlineKeyboard([[BACK_CLOSE]]);
+    const kb = Markup.inlineKeyboard([...sellerRow(b), [BACK_CLOSE]]);
     if (b.photo_id) return ctx.replyWithPhoto(b.photo_id, { caption: bookCard(b).slice(0, 1024), parse_mode: 'HTML', ...kb });
     return ctx.reply(bookCard(b), { parse_mode: 'HTML', ...kb });
   });
@@ -141,6 +145,23 @@ function register({ bot, menu, states, deepLinks }) {
     const t = textOf(ctx);
     if (!t) return ctx.reply('Tavsifni matn shaklida yozing:');
     ctx.session.form.description = t === BTN.SKIP ? null : t.slice(0, 800);
+    ctx.session.state = 'book_tg';
+    const own = ctx.from.username ? [[`@${ctx.from.username}`]] : [];
+    return ctx.reply(
+      "✉️ Xaridorga namuna ko'rsatish uchun <b>Telegram manzilingizni</b> qoldiring.\n\nMisol uchun: <code>@BehruzHalimov_admin</code>\n\n" +
+      "Xaridor e'loningizdagi «✉️ Sotuvchiga yozish» tugmasi orqali sizga yozib, kitob ichidan namuna so'rashi mumkin bo'ladi.",
+      { parse_mode: 'HTML', ...Markup.keyboard([...own, [BTN.SKIP], [BTN.CANCEL]]).resize() },
+    );
+  };
+
+  states.book_tg = async (ctx) => {
+    const t = textOf(ctx);
+    if (!t) return ctx.reply('Telegram manzilini matn shaklida yozing (masalan: @BehruzHalimov_admin):');
+    if (t !== BTN.SKIP) {
+      const u = normTgUser(t);
+      if (!u) return ctx.reply("Manzil noto'g'ri. «@» bilan boshlanadigan Telegram manzilini yozing, masalan: @BehruzHalimov_admin");
+      ctx.session.form.tg_username = u;
+    } else ctx.session.form.tg_username = null;
     ctx.session.state = 'book_phone';
     const u = await getUser(ctx.from.id);
     return ctx.reply('📞 Aloqa uchun telefon raqam:', Markup.keyboard([[u.phone], [BTN.CANCEL]]).resize());

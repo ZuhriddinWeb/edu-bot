@@ -34,7 +34,7 @@ function register({ bot, menu, states, deepLinks }) {
     await ctx.answerCbQuery();
     const link = refLink(ctx);
     const bonus = await getNum('referral_bonus');
-    const shareText = "Bolalar uchun testlar va videodarslar boti! Qo'shiling:";
+    const shareText = "O'quvchilar uchun testlar va videodarslar boti! Qo'shiling:";
     const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`;
     return safeEdit(ctx,
       `👥 <b>Do'stlarni taklif qiling va balansni to'ldiring!</b>\n\nQuyidagi havolani do'stlaringizga yuboring. Har bir do'stingiz ro'yxatdan o'tganda balansingizga <b>${money(bonus)}</b> qo'shiladi.\n\n🔗 Sizning havolangiz:\n<code>${link}</code>`,

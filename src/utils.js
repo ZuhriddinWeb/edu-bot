@@ -148,7 +148,16 @@ const textOf = (ctx) => (ctx.message && typeof ctx.message.text === 'string' ? c
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Telegram manzilini tekshirish: «@user», «t.me/user» → «user» (yoki null)
+function normTgUser(t) {
+  // «@» yoki t.me havolasi bo'lishi shart — oddiy so'z (masalan «salom») manzil deb olinmasin
+  if (!/^\s*(@|(https?:\/\/)?(t\.me|telegram\.me)\/)/i.test(String(t || ''))) return null;
+  const m = String(t || '').trim().replace(/^https?:\/\//i, '').replace(/^(t\.me|telegram\.me)\//i, '').replace(/^@/, '').match(/^([A-Za-z][A-Za-z0-9_]{4,31})$/);
+  return m ? m[1] : null;
+}
+
 module.exports = {
+  normTgUser,
   DAY, now, esc, money, fmtDate, isAdmin, getUser, parseAmount,
   allSettings, getSetting, getNum, setSetting, isOn, addBalance, charge,
   ITEM_TABLE, OWNER_TABLE, hasAccess, purchasedIds, purchase, itemLabel,
