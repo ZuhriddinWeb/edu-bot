@@ -39,6 +39,17 @@ Bot xizmatini oching → **Variables** → quyidagilarni qo'shing:
 Bot xizmati → **Settings → Networking → Generate Domain**. Port so'ralsa — bo'sh qoldiring yoki
 `PORT` qiymatini yozing. Domen paydo bo'lgach botni qayta deploy qiling — «📱 Mini ilova» tugmasi chiqadi.
 
+### 4.1. Kanal postlari uchun «Main Mini App» (bir marta)
+Kanalga yuborilgan test postidagi **«📱 Testni ilovada ishlash»** tugmasi mini ilovani to'g'ridan-to'g'ri
+o'sha testda ochishi uchun BotFather'da asosiy mini ilovani yoqing:
+
+1. @BotFather → `/mybots` → botingiz → **Bot Settings** → **Configure Mini App**.
+2. **Enable Mini App** → mini ilova manzilini yuboring: `https://<railway-domeningiz>/`
+   (konsoldagi `[webapp] Mini ilova:` qatoridagi manzil).
+3. Tayyor. Endi `https://t.me/<bot>?startapp=...` havolalari mini ilovani ochadi.
+
+Bot kanalda **admin** bo'lishi va **«Post yuborish»** huquqiga ega bo'lishi kerak (kanal — `CHANNEL_ID`).
+
 ## 5. Tekshirish
 
 **Deployments → View logs** da shular bo'lishi kerak:

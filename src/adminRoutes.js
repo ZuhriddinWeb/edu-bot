@@ -210,6 +210,31 @@ module.exports = (h) => {
       };
     },
 
+    // 📢 Test / videodarsni kanalga post qilish
+    'POST /api/admin/post': async (me, q, b) => {
+      mustAdmin(me);
+      const type = b.type === 'topic' ? 'topic' : 'variant';
+      const id = Number(b.id);
+      const config = require('./config');
+      if (!config.CHANNEL_ID) throw new ApiError(400, 'bad_input', "Kanal sozlanmagan: CHANNEL_ID ni kiriting");
+      const cp = require('./channelPost');
+      const table = type === 'variant' ? 'variants' : 'topics';
+      const it = await db(table).where({ id, is_active: 1 }).first();
+      if (!it) throw new ApiError(404, 'not_found', 'Topilmadi yoki yashirilgan');
+      const qcount = await qCount(type, id);
+      if (type === 'variant' && !qcount) throw new ApiError(400, 'bad_input', "Bu testda hali savol yo'q");
+      const tgBot = bot();
+      let msg;
+      try {
+        msg = await tgBot.telegram.sendMessage(config.CHANNEL_ID, cp.postText(type, it, qcount), { parse_mode: 'HTML', ...cp.postKb(type, id, tgBot.botInfo.username) });
+      } catch (e) {
+        throw new ApiError(400, 'tg_error', `Yuborib bo'lmadi: ${(e.response && e.response.description) || e.message}. Bot kanalda admin bo'lishi kerak.`);
+      }
+      wlog(me.tg, `📢 Kanalga post qildi: ${esc(it.title)} (${type}#${id})`);
+      const ch = String(config.CHANNEL_ID);
+      return { ok: true, link: ch.startsWith('@') ? `https://t.me/${ch.slice(1)}/${msg.message_id}` : null };
+    },
+
     'POST /api/admin/item/save': async (me, q, b) => {
       mustAdmin(me);
       const type = typeOf(b.type);

@@ -50,6 +50,14 @@ async function openByCode(ctx, code) {
 
 // /start tt_xxx orqali kelgan bo'lsa, testni ochadi. true — ochildi
 async function openPending(ctx) {
+  // Kanal postidagi «Botda ishlash» havolasi (ro'yxatdan o'tgandan keyin ham ochiladi)
+  const pi = ctx.session && ctx.session.pendingItem;
+  if (pi) {
+    ctx.session.pendingItem = null;
+    if (pi.type === 'variant') await require('./tests').showVariant(ctx, pi.id);
+    else await require('./videos').openTopic(ctx, pi.id);
+    return true;
+  }
   const code = ctx.session && ctx.session.pendingTest;
   if (!code) return false;
   ctx.session.pendingTest = null;

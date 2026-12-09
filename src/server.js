@@ -161,6 +161,22 @@ const routes = {
     })));
   },
 
+  // Bitta test varianti (kanal postidagi «Ilovada ishlash» havolasi uchun)
+  'GET /api/variant': async (me, q) => {
+    await need('tests', me);
+    const v = await db('variants').where({ id: Number(q.id), is_active: 1 }).first();
+    const cat = v && cats.find('test', v.category);
+    if (!v || !cat || !cats.visible(cat)) throw new ApiError(404, 'not_found', 'Test topilmadi yoki yashirilgan');
+    const owned = await purchasedIds(me.tg, 'variant');
+    const pdfOwned = await purchasedIds(me.tg, 'pdf');
+    wlog(me.tg, `📢 Kanal postidan testni ochdi: ${esc(v.title)}`);
+    return {
+      id: v.id, title: v.title, price: v.price, time_limit: v.time_limit, category: cat.code,
+      owned: !v.price || me.admin || owned.has(v.id), qcount: await qCount('variant', v.id),
+      pdf: v.pdf_id ? { price: v.pdf_price, owned: !v.pdf_price || me.admin || pdfOwned.has(v.id) } : null,
+    };
+  },
+
   'GET /api/videos': async (me, q) => {
     await need('videos', me);
     const g = cats.find('video', q.grp);

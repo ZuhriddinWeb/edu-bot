@@ -1477,6 +1477,7 @@
         <div class="kv"><span>Foydalanuvchilarga ko'rinadi</span>${swHtml(it.active, 'act', '')}</div></div>
       ${!it.test_sol && it.questions.length ? '<button class="btn" data-act="edit">🎥 Video yechim qo\'shish (butun test uchun)</button>' : ''}
       <button class="btn sec" data-act="edit">Tahrirlash</button>
+      ${it.active && (type === 'topic' || it.questions.length) ? '<button class="btn sec" data-act="post">📢 Kanalga post qilish</button>' : ''}
       <h2>Savollar (${it.questions.length})</h2>
       ${it.questions.length ? `<div class="list">${it.questions.map((q, i) => `<div class="row"><span class="grade">${i + 1}</span><span class="grow"><div class="title">${q.photo ? '🖼 ' : ''}${h((q.body || 'Rasmli savol').slice(0, 70))}</div>
         <div class="sub">To'g'ri: ${L[q.correct]}) ${h(q.options[q.correct] || '')}</div></span>
@@ -1485,6 +1486,10 @@
       <button class="btn sec" data-act="del" style="color:var(--bad)">O'chirish</button>`;
     actions.act = async () => { try { await api('/api/admin/item/save', { type, id, active: !it.active }); adItemScreen(type, id); } catch (e) { say(e.message); } };
     actions.edit = () => go(adItemForm, type, it, c.groups);
+    actions.post = async (a, el) => {
+      if (!(await confirmBox(`«${it.title}» kanalga post qilinsinmi?\n\nPostda «📱 Testni ilovada ishlash» va «🤖 Botda ishlash» tugmalari bo'ladi. Pullik bo'lsa, o'quvchi avval sotib oladi.`))) return;
+      submitting(el, async () => { const r = await api('/api/admin/post', { type, id }); say('✅ Kanalga yuborildi'); if (r.link) openLink(r.link); });
+    };
     actions.addq = () => go(adQuestionScreen, type, id, it.title);
     actions.qd = async (qid) => { if (!(await confirmBox("Savol o'chirilsinmi?"))) return; try { await api('/api/admin/question/delete', { id: Number(qid) }); adItemScreen(type, id); } catch (e) { say(e.message); } };
     actions.del = async () => {
@@ -1684,6 +1689,28 @@
   }
 
   // ---------- Ishga tushirish ----------
+  // Kanal postidagi «📱 Ilovada ishlash» havolasi: t.me/<bot>?startapp=tv_12 (test) yoki tp_5 (videodars).
+  // Bosh sahifa ostida shu test/dars sahifasi ochiladi; «Orqaga» bosh sahifaga qaytaradi.
+  // To'lov hisobga olinadi: sotib olinmagan pullik testda «Sotib olish», aks holda «Testni boshlash».
+  async function openStartParam() {
+    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('tgWebAppStartParam') || '';
+    const m = /^(tv|tp)_(\d+)$/.exec(sp);
+    if (!m || sessionStorageGet('sp_done') === sp) return;
+    sessionStorageSet('sp_done', sp); // qayta yuklanganda yana ochilmasin
+    try {
+      if (m[1] === 'tv') {
+        if (!ME.features.tests) return toast("Testlar bo'limi vaqtincha o'chirilgan");
+        const v = await api(`/api/variant?id=${m[2]}`);
+        go(itemScreen, 'variant', v, v.category);
+      } else {
+        if (!ME.features.videos) return toast("Videodarslar bo'limi vaqtincha o'chirilgan");
+        go(itemScreen, 'topic', { id: Number(m[2]) }, null);
+      }
+    } catch (e) { toast(e.message || 'Topilmadi'); }
+  }
+  function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* yo'q */ } }
+
   async function boot() {
     if (tg && !tg.initData) {
       app.innerHTML = '<div class="card center" style="margin-top:40px"><p style="font-size:40px;margin:0">📱</p>' +
@@ -1695,6 +1722,7 @@
     try {
       stack.push([homeScreen, []]);
       await homeScreen();
+      await openStartParam();
     } catch (e) {
       stack.length = 0;
       let extra = '';

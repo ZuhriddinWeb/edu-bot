@@ -26,6 +26,8 @@ function register({ bot, menu, states }) {
   const adminState = (name, fn) => {
     states[name] = (ctx) => (isAdmin(ctx.from.id) ? fn(ctx) : showMainMenu(ctx));
   };
+  // 📢 Test / videodarsni kanalga post qilish
+  require('../channelPost').register({ bot, adminAction });
 
   const VERSION = require('../../package.json').version;
   const openPanel = (ctx, text = "🛠 <b>Admin panel</b>") => {
@@ -483,6 +485,7 @@ function register({ bot, menu, states }) {
         : [Markup.button.callback('📄 PDF (elektron variant) yuklash', `ac_pdf:${id}`)]);
     }
     if (type === 'topic') rows.splice(2, 0, [Markup.button.callback("🎥 Videoni almashtirish", `ac_v:${id}`), Markup.button.callback("▶️ Videoni ko'rish", `vt:${id}`)]);
+    if (it.is_active) rows.push([Markup.button.callback('📢 Kanalga post qilish', `ac_post:${type}:${id}`)]);
     rows.push([Markup.button.callback("⬅️ Ro'yxat", `ac_l:${type}`)]);
     const extra = { parse_mode: 'HTML', ...Markup.inlineKeyboard(rows) };
     return edit ? safeEdit(ctx, text, extra) : ctx.reply(text, extra);

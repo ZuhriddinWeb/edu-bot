@@ -94,4 +94,4 @@ function register({ bot, menu }) {
   });
 }
 
-module.exports = { register };
+module.exports = { register, openTopic };
