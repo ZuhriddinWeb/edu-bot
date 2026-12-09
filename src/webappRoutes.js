@@ -279,6 +279,10 @@ module.exports = (h) => {
         id: t.id, title: t.title, open: !!t.is_open, time_limit: t.time_limit, code: t.code, solved,
         sol_url: t.sol_ref ? (t.sol_type === 'url' ? t.sol_ref : '') : null,
         link: `https://t.me/${botName}?start=tt_${t.code}`,
+        appLink: `https://t.me/${botName}?startapp=tt_${t.code}`,
+        channel: me.u.teacher_channel || '',
+        mainChannel: require('./config').CHANNEL_ID || '',
+        dailyLimit: await getNum('tt_post_daily_limit'),
         questions: qs.map((x) => ({ id: x.id, body: x.body, options: JSON.parse(x.options), correct: x.correct, photo: fileUrl(x.photo_id), sol: !!x.sol_ref })),
       };
     },
@@ -301,6 +305,20 @@ module.exports = (h) => {
       });
       wlog(me.tg, `➕ Savol qo'shdi (tt#${t.id})`);
       return { id, count: await qCount('tt', t.id) };
+    },
+
+    // 📢 O'qituvchi testini kanalga post qilish (bot o'sha kanalda admin bo'lsa yetarli)
+    'POST /api/teacher/post': async (me, q, body) => {
+      await need('teacher', me);
+      const t = await db('teacher_tests').where({ id: Number(body.test_id), teacher_tg: me.tg, is_deleted: 0 }).first();
+      if (!t) throw new ApiError(404, 'not_found', 'Test topilmadi');
+      const tgBot = bot();
+      const r = await require('./channelPost').postTeacherTest(tgBot.telegram, tgBot.botInfo.username, t, me.tg, body.channel, { isAdminUser: me.admin });
+      if (r.error) throw new ApiError(400, 'bad_input', r.error);
+      if (r.pending) return { ok: true, pending: true, channel: r.channel };
+      const main = require('./config').CHANNEL_ID;
+      if (!(main && String(main).toLowerCase() === r.channel.toLowerCase())) await db('users').where({ tg_id: me.tg }).update({ teacher_channel: r.channel });
+      return { ok: true, channel: r.channel, link: r.link };
     },
 
     // O'qituvchi: butun test uchun bitta video yechim (havola). Video faylni botda yuborish mumkin.

@@ -849,6 +849,7 @@ function register({ bot, menu, states }) {
     ad_interval_hours: '📣 Reklama oralig\'i',
     cert_min_percent: '🎓 Mavzu sertifikati: min %',
     cert_test_min_percent: '🎓 Test sertifikati: min %',
+    tt_post_daily_limit: "📢 O'qituvchi posti: kunlik limit",
     cert_signer: '🎓 Sertifikatdagi imzo',
     payment_info: "💳 To'lov ma'lumoti (karta)",
   };

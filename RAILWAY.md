@@ -50,6 +50,11 @@ o'sha testda ochishi uchun BotFather'da asosiy mini ilovani yoqing:
 
 Bot kanalda **admin** bo'lishi va **«Post yuborish»** huquqiga ega bo'lishi kerak (kanal — `CHANNEL_ID`).
 
+### 4.2. Inline rejim (o'qituvchi testini tugmali post qilib yuborish)
+O'qituvchi «📤 O'quvchilarga yuborish» ni bosganda chat tanlab, u yerga **tugmali post** yuborishi uchun:
+@BotFather → `/setinline` → botingizni tanlang → izoh yozing, masalan: `Test kodi`.
+
+
 ## 5. Tekshirish
 
 **Deployments → View logs** da shular bo'lishi kerak:

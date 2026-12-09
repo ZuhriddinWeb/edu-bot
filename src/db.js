@@ -202,6 +202,19 @@ async function migrate() {
     t.bigInteger('decided_at');
   });
 
+  // O'qituvchilarning asosiy kanalga post so'rovlari (admin tasdig'i + kunlik cheklov)
+  await createIfMissing('channel_posts', (t) => {
+    t.increments('id');
+    t.bigInteger('teacher_tg').notNullable().index();
+    t.integer('test_id').notNullable();
+    t.string('channel', 64);
+    t.string('status', 10).notNullable().defaultTo('pending'); // pending | approved | rejected
+    t.bigInteger('admin_tg');
+    t.text('admin_msgs'); // [[chatId, msgId], ...]
+    t.bigInteger('created_at');
+    t.bigInteger('decided_at');
+  });
+
   // Berilgan sertifikatlar (har bir test/mavzu uchun bittadan; yaxshiroq natijada yangilanadi)
   await createIfMissing('certificates', (t) => {
     t.increments('id');
@@ -254,6 +267,8 @@ async function migrate() {
   await addColumn('topups', 'receipt_id', (t) => t.string('receipt_id', 255));
   await addColumn('users', 'last_ad_at', (t) => t.bigInteger('last_ad_at'));
   // Ismni oxirgi marta o'zgartirgan vaqt (30 kunda bir marta cheklovi uchun)
+  // O'qituvchining kanali (o'qituvchi testlarini post qilish uchun)
+  await addColumn('users', 'teacher_channel', (t) => t.string('teacher_channel', 64));
   // Kitob sotuvchisining Telegram manzili (xaridorga namuna ko'rsatish uchun)
   await addColumn('books', 'tg_username', (t) => t.string('tg_username', 40));
   // O'quv markaz / maktab haqida qisqacha tavsif (yo'nalishlar, qabul qilinadigan sinflar va h.k.)

@@ -3,7 +3,9 @@ const crypto = require('crypto');
 const { Markup } = require('telegraf');
 const { db } = require('../db');
 const { BTN, cancelKb } = require('../keyboards');
-const { esc, money, now, fmtDate, getNum, getUser, charge, textOf, safeEdit, parseAmount } = require('../utils');
+const { esc, money, now, fmtDate, getNum, getUser, charge, textOf, safeEdit, parseAmount, isAdmin } = require('../utils');
+const channelPost = require('../channelPost');
+const config = require('../config');
 const { startQuiz } = require('../quiz');
 const { showMainMenu } = require('../menu');
 const wizard = require('../questionWizard');
@@ -22,10 +24,41 @@ async function newCode() {
   }
 }
 
+// Mini ilovada aynan shu testni ochuvchi havola (BotFather'da «Main Mini App» yoqilgan bo'lishi kerak)
+const appLink = (ctx, t) => `https://t.me/${ctx.botInfo.username}?startapp=tt_${t.code}`;
+
+// «📤 O'quvchilarga yuborish»: chat tanlanadi va u yerga tugmali post (inline rejim) yuboriladi
+const shareBtn = (t) => Markup.button.switchToChat("📤 O'quvchilarga yuborish", `tt_${t.code}`);
+
 function shareKb(ctx, t, extra = []) {
-  const url = link(ctx, t);
-  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`📝 «${t.title}» testini yeching:`)}`;
-  return Markup.inlineKeyboard([[Markup.button.url("📤 O'quvchilarga yuborish", shareUrl)], ...extra]);
+  return Markup.inlineKeyboard([
+    [Markup.button.url('📱 Testni ilovada ishlash', appLink(ctx, t))],
+    [shareBtn(t)],
+    ...extra,
+  ]);
+}
+
+/**
+ * O'quvchilarga forward qilinadigan taklif xabari: faqat havola tugmalari bor
+ * (forward qilinganda ham ishlaydi) — «📱 Testni ilovada ishlash» mini ilovada aynan shu testni ochadi.
+ */
+async function sendInvite(ctx, t) {
+  const n = await qCount(t.id);
+  const u = await getUser(t.teacher_tg);
+  const name = u ? `${u.first_name || ''} ${u.last_name || ''}`.trim() : '';
+  await ctx.reply(require('../channelPost').ttText(t, name, n), {
+    parse_mode: 'HTML',
+    ...Markup.inlineKeyboard([
+      [Markup.button.url('📱 Testni ilovada ishlash', appLink(ctx, t))],
+      [Markup.button.url('🤖 Botda ishlash', link(ctx, t))],
+      [shareBtn(t)],
+    ]),
+  });
+  return ctx.reply(
+    "👆 <b>«📤 O'quvchilarga yuborish»</b> ni bosing va chat/guruhni tanlang — u yerga tugmali post ketadi. Yoki shu xabarni <b>forward</b> qiling.\n" +
+    "O'quvchi «📱 Testni ilovada ishlash» ni bosganda mini ilovada aynan shu test ochiladi. Har bir natija sizga keladi.",
+    { parse_mode: 'HTML', ...Markup.inlineKeyboard([[Markup.button.callback('📋 Mening testlarim', 'tt_list')]]) },
+  );
 }
 
 // ---------- O'quvchi tomoni ----------
@@ -156,11 +189,16 @@ function register({ bot, menu, states, deepLinks }) {
     if (!t) return showMainMenu(ctx);
     if (!count) return showMainMenu(ctx, `⚠️ «${esc(t.title)}» testida hali savol yo'q. «📋 Mening testlarim» orqali savol qo'shing.`);
     await showMainMenu(ctx, `✅ «${esc(t.title)}» testi tayyor! Savollar: ${count} ta.`);
-    return ctx.reply(
-      `🔗 Test havolasi:\n<code>${link(ctx, t)}</code>\n\nShu havolani o'quvchilaringizga yuboring. Har bir o'quvchi yechganda natijasi sizga keladi.`,
-      { parse_mode: 'HTML', ...shareKb(ctx, t, [[Markup.button.callback('📋 Mening testlarim', 'tt_list')]]) },
-    );
+    return sendInvite(ctx, t);
   };
+
+  // Test kartochkasidan forward uchun taklif xabarini olish
+  bot.action(/^ttinv:(\d+)$/, async (ctx) => {
+    const t = await getTest({ id: Number(ctx.match[1]), teacher_tg: ctx.from.id });
+    if (!t) return ctx.answerCbQuery('Test topilmadi', { show_alert: true });
+    await ctx.answerCbQuery();
+    return sendInvite(ctx, t);
+  });
 
   // --- Mening testlarim ---
   bot.action('tt_list', async (ctx) => {
@@ -182,6 +220,8 @@ function register({ bot, menu, states, deepLinks }) {
       parse_mode: 'HTML',
       ...shareKb(ctx, t, [
         [Markup.button.callback('📊 Natijalar', `ttr:${id}`), Markup.button.callback("➕ Savol qo'shish", `ttq:${id}`)],
+        [Markup.button.callback("📨 O'quvchilarga forward uchun xabar", `ttinv:${id}`)],
+        [Markup.button.callback('📢 Kanalga post qilish', `ttp:${id}`)],
         t.sol_ref
           ? [Markup.button.callback('🎥 Yechimni almashtirish', `qws:tt:${id}`), Markup.button.callback('🗑 Yechim', `qwsd:tt:${id}`)]
           : [Markup.button.callback("🎥 Video yechim qo'shish", `qws:tt:${id}`)],
@@ -190,6 +230,87 @@ function register({ bot, menu, states, deepLinks }) {
       ]),
     });
   }
+
+  // ---------- 📢 Testni kanalga post qilish ----------
+  const postOptions = async (ctx, t) => {
+    const u = await getUser(ctx.from.id);
+    const rows = [];
+    if (config.CHANNEL_ID) rows.push([Markup.button.callback(`📢 Asosiy kanalga${isAdmin(ctx.from.id) ? ` (${config.CHANNEL_ID})` : " (admin tasdig'i bilan)"}`, `ttpm:${t.id}`)]);
+    if (u.teacher_channel && String(u.teacher_channel).toLowerCase() !== String(config.CHANNEL_ID || '').toLowerCase()) rows.push([Markup.button.callback(`📢 ${u.teacher_channel} ga yuborish`, `ttpc:${t.id}`)]);
+    rows.push([Markup.button.callback('⚙️ Boshqa kanalga yuborish', `ttch:${t.id}`)]);
+    rows.push([Markup.button.callback('⬅️ Testga qaytish', `tti:${t.id}`)]);
+    return rows;
+  };
+
+  bot.action(/^ttp:(\d+)$/, async (ctx) => {
+    const t = await getTest({ id: Number(ctx.match[1]), teacher_tg: ctx.from.id });
+    if (!t) return ctx.answerCbQuery('Test topilmadi', { show_alert: true });
+    const n = await qCount(t.id);
+    if (!n) return ctx.answerCbQuery("Testda hali savol yo'q", { show_alert: true });
+    await ctx.answerCbQuery();
+    const u = await getUser(ctx.from.id);
+    await ctx.reply(channelPost.ttText(t, `${u.first_name || ''} ${u.last_name || ''}`.trim(), n), { parse_mode: 'HTML', ...channelPost.ttKb(t.code, ctx.botInfo.username) });
+    return ctx.reply(
+      "👆 <b>Tayyor post.</b>\n\n• Uni istalgan kanal yoki guruhga <b>forward</b> qilishingiz mumkin — tugmalar saqlanadi.\n" +
+      "• Yoki pastdagi tugma bilan bot postni kanalga o'zi joylaydi.\n\n" +
+      "O'quvchi «📱 Testni ilovada ishlash» yoki «🤖 Botda ishlash» ni bosib, testni darhol yechadi.",
+      { parse_mode: 'HTML', ...Markup.inlineKeyboard(await postOptions(ctx, t)) },
+    );
+  });
+
+  const doPost = async (ctx, t, channel) => {
+    const r = await channelPost.postTeacherTest(ctx.telegram, ctx.botInfo.username, t, ctx.from.id, channel, { isAdminUser: isAdmin(ctx.from.id) });
+    if (r.error) return ctx.reply(`⚠️ ${r.error}`, Markup.inlineKeyboard([[Markup.button.callback('⚙️ Boshqa kanalga yuborish', `ttch:${t.id}`)], [Markup.button.callback('⬅️ Testga qaytish', `tti:${t.id}`)]]));
+    const rows = r.link ? [[Markup.button.url("👀 Postni ko'rish", r.link)]] : [];
+    rows.push([Markup.button.callback('⬅️ Testga qaytish', `tti:${t.id}`)]);
+    if (r.pending) return ctx.reply("⏳ Post <b>admin tasdig'iga</b> yuborildi. Tasdiqlangach asosiy kanalga chiqadi va sizga xabar keladi.", { parse_mode: 'HTML', ...Markup.inlineKeyboard(rows) });
+    return ctx.reply(`✅ Post ${esc(r.channel)} kanaliga yuborildi.`, Markup.inlineKeyboard(rows));
+  };
+
+  bot.action(/^ttpc:(\d+)$/, async (ctx) => {
+    const t = await getTest({ id: Number(ctx.match[1]), teacher_tg: ctx.from.id });
+    const u = await getUser(ctx.from.id);
+    if (!t || !u.teacher_channel) return ctx.answerCbQuery('Topilmadi', { show_alert: true });
+    await ctx.answerCbQuery();
+    return doPost(ctx, t, u.teacher_channel);
+  });
+
+  bot.action(/^ttpm:(\d+)$/, async (ctx) => {
+    const t = await getTest({ id: Number(ctx.match[1]), teacher_tg: ctx.from.id });
+    if (!t || !config.CHANNEL_ID) return ctx.answerCbQuery('Topilmadi', { show_alert: true });
+    await ctx.answerCbQuery();
+    return doPost(ctx, t, config.CHANNEL_ID);
+  });
+
+  bot.action(/^ttch:(\d+)$/, async (ctx) => {
+    await ctx.answerCbQuery();
+    ctx.session.form = { id: Number(ctx.match[1]) };
+    ctx.session.state = 'tt_channel';
+    return ctx.reply(
+      "📢 <b>Qaysi kanalga yuborilsin?</b>\n\nKanal manzilini yuboring, masalan: <code>@mening_kanalim</code>\n\n" +
+      "ℹ️ Bot (@" + ctx.botInfo.username + ") o'sha kanalda «Post yuborish» huquqi bilan <b>admin</b> bo'lishi kerak. Sizning kanal admini bo'lishingiz shart emas.",
+      { parse_mode: 'HTML', ...cancelKb() },
+    );
+  });
+
+  states.tt_channel = async (ctx) => {
+    const ch = channelPost.normChannel(textOf(ctx));
+    if (!ch) return ctx.reply("Kanal manzilini «@» bilan yozing, masalan: @mening_kanalim");
+    const id = ctx.session.form && ctx.session.form.id;
+    const t = id ? await getTest({ id, teacher_tg: ctx.from.id }) : null;
+    ctx.session.state = null;
+    ctx.session.form = null;
+    if (!t) return showMainMenu(ctx);
+    const r = await channelPost.postTeacherTest(ctx.telegram, ctx.botInfo.username, t, ctx.from.id, ch, { isAdminUser: isAdmin(ctx.from.id) });
+    if (r.error) {
+      await showMainMenu(ctx);
+      return ctx.reply(`⚠️ ${r.error}`, Markup.inlineKeyboard([[Markup.button.callback('🔁 Qayta urinish', `ttch:${t.id}`)], [Markup.button.callback('⬅️ Testga qaytish', `tti:${t.id}`)]]));
+    }
+    if (r.pending) return showMainMenu(ctx, "⏳ Post <b>admin tasdig'iga</b> yuborildi. Tasdiqlangach asosiy kanalga chiqadi va sizga xabar keladi.");
+    await db('users').where({ tg_id: ctx.from.id }).update({ teacher_channel: r.channel });
+    await showMainMenu(ctx, `✅ Post <b>${esc(r.channel)}</b> kanaliga yuborildi. Keyingi safar bu kanalga bir bosishda yuboriladi.`);
+    return r.link ? ctx.reply("👀 Postni ko'rish:", Markup.inlineKeyboard([[Markup.button.url('Ochish', r.link)]])) : null;
+  };
 
   bot.action(/^tti:(\d+)$/, async (ctx) => {
     await ctx.answerCbQuery();

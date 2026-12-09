@@ -1083,10 +1083,12 @@
     app.innerHTML = `<h1>📝 ${h(t.title)}</h1>
       <div class="card"><div>${t.open ? '🟢 Ochiq' : "🔒 Yopiq — o'quvchilar yecha olmaydi"}</div>
         <div class="muted">⏱ ${t.time_limit ? `${t.time_limit} daqiqa` : 'cheklanmagan'} · ❓ ${t.questions.length} savol · 👥 ${t.solved} yechgan</div>
-        <input readonly value="${h(t.link)}" onclick="this.select()" style="margin-top:10px">
+        <input readonly value="${h(t.appLink || t.link)}" onclick="this.select()" style="margin-top:10px">
+        <div class="muted" style="font-size:12px">📱 Bu havola mini ilovada aynan shu testni ochadi.</div>
         <div class="muted">🔑 Test kodi: <b>${h(t.code)}</b> (mini ilovada «O'qituvchi testini yechish» orqali kiritiladi)</div>
         <button class="btn" data-act="share">📤 O'quvchilarga yuborish</button>
-        <button class="btn sec" data-act="res">📊 Natijalar (${t.solved})</button></div>
+        <button class="btn sec" data-act="res">📊 Natijalar (${t.solved})</button>
+        ${t.questions.length ? '<button class="btn sec" data-act="post">📢 Kanalga post qilish</button>' : ''}</div>
       <h2>🎥 Video yechim (butun test uchun bitta)</h2>
       <div class="card">${t.sol_url === null ? '<div class="muted">Hali qo\'shilmagan. YouTube/Telegram havolasini kiriting — o\'quvchilar testni tugatgach ko\'radi. Video faylni botda «Testlarim» bo\'limidan yuborish mumkin.</div>'
         : t.sol_url ? `<div class="muted">✅ Hozir: ${h(t.sol_url)}</div>` : '<div class="muted">✅ Video fayl yuklangan (botda)</div>'}
@@ -1101,10 +1103,15 @@
       <button class="btn sec" data-act="toggle">${t.open ? '🔒 Testni yopish' : '🟢 Testni ochish'}</button>
       <button class="btn sec" data-act="del" style="color:var(--bad)">🗑 Testni o'chirish</button>`;
     actions.share = () => {
-      const url = `https://t.me/share/url?url=${encodeURIComponent(t.link)}&text=${encodeURIComponent(`📝 «${t.title}» testini yeching:`)}`;
+      // Inline rejim: chat tanlanadi va u yerga tugmali post yuboriladi (BotFather'da /setinline yoqilgan bo'lsa)
+      if (tg && tg.switchInlineQuery && tg.isVersionAtLeast && tg.isVersionAtLeast('6.7')) {
+        try { tg.switchInlineQuery(`tt_${t.code}`, ['users', 'groups', 'channels']); return; } catch (e) { /* eski versiya — havola bilan */ }
+      }
+      const url = `https://t.me/share/url?url=${encodeURIComponent(t.appLink || t.link)}&text=${encodeURIComponent(`📝 «${t.title}» testini yeching:`)}`;
       tg ? tg.openTelegramLink(url) : openLink(url);
     };
     actions.res = () => go(ttResultsScreen, id);
+    actions.post = () => go(ttPostScreen, t);
     actions.solsave = (a, el) => submitting(el, async () => {
       const u = val('t_sol').trim();
       if (!u) return toast('Havolani kiriting');
@@ -1177,6 +1184,30 @@
   }
 
   // ---------- 🔑 O'qituvchi testini kod bilan yechish ----------
+  // 📢 O'qituvchi testini kanalga post qilish
+  function ttPostScreen(t) {
+    app.innerHTML = `<h1>📢 Kanalga post</h1>
+      <div class="card"><b>${h(t.title)}</b><div class="muted">❓ ${t.questions.length} savol · ⏱ ${t.time_limit ? `${t.time_limit} daqiqa` : 'cheklanmagan'}</div>
+        <p class="muted" style="margin:8px 0 0">Postda «📱 Testni ilovada ishlash» va «🤖 Botda ishlash» tugmalari bo'ladi. O'quvchi bosib, testni darhol yechadi.</p></div>
+      ${t.mainChannel ? `<button class="btn" data-act="main">📢 Asosiy kanalga (${h(t.mainChannel)})</button>
+        ${ME.admin ? '' : `<div class="muted" style="margin:-2px 6px 8px;font-size:12px">⏳ Asosiy kanalga post admin tasdig'idan keyin chiqadi${t.dailyLimit ? ` · kuniga ${t.dailyLimit} tagacha` : ''}.</div>`}
+        <h2>Yoki boshqa kanalga</h2>` : ''}
+      <label class="lbl">Kanal manzili</label><input id="pc" placeholder="@mening_kanalim" value="${h(t.channel && t.channel !== t.mainChannel ? t.channel : '')}" autocapitalize="off">
+      <div class="muted" style="margin:-4px 6px 8px;font-size:12px">Bot (@${h(ME.bot)}) o'sha kanalda «Post yuborish» huquqi bilan <b>admin</b> bo'lishi kerak. Sizning kanal admini bo'lishingiz shart emas.</div>
+      <button class="btn ${t.mainChannel ? 'sec' : ''}" data-act="go">📢 Shu kanalga yuborish</button>`;
+    const send = (el, channel) => submitting(el, async () => {
+      if (!channel) return toast('Kanal manzilini kiriting');
+      const r = await api('/api/teacher/post', { test_id: t.id, channel });
+      if (r.pending) return doneCard('⏳', "Admin tasdig'iga yuborildi", 'Tasdiqlangach post asosiy kanalga chiqadi va botda sizga xabar keladi.');
+      t.channel = r.channel;
+      toast(`✅ ${r.channel} kanaliga yuborildi`);
+      if (r.link) openLink(r.link);
+    });
+    actions.go = (a, el) => send(el, val('pc').trim());
+    actions.main = (a, el) => send(el, t.mainChannel);
+    bind();
+  }
+
   function ttCodeScreen() {
     app.innerHTML = `<h1>🔑 O'qituvchi testini yechish</h1>
       <p class="muted" style="margin:0 6px 10px">O'qituvchingiz bergan test kodini yoki havolasini kiriting.</p>
@@ -1694,6 +1725,12 @@
   // To'lov hisobga olinadi: sotib olinmagan pullik testda «Sotib olish», aks holda «Testni boshlash».
   async function openStartParam() {
     const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('tgWebAppStartParam') || '';
+    const tc = /^tt_([a-f0-9]{6,20})$/i.exec(sp); // o'qituvchi testi
+    if (tc && sessionStorageGet('sp_done') !== sp) {
+      sessionStorageSet('sp_done', sp);
+      try { go(ttInfoScreen, await api(`/api/tt?code=${encodeURIComponent(tc[1])}`)); } catch (e) { toast(e.message || 'Test topilmadi'); }
+      return;
+    }
     const m = /^(tv|tp)_(\d+)$/.exec(sp);
     if (!m || sessionStorageGet('sp_done') === sp) return;
     sessionStorageSet('sp_done', sp); // qayta yuklanganda yana ochilmasin

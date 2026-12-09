@@ -26,6 +26,10 @@ function createBot(token) {
   // Faqat shaxsiy chatlar
   bot.use((ctx, next) => (ctx.chat && ctx.chat.type !== 'private' ? undefined : next()));
 
+  // 📤 Inline rejim: «O'quvchilarga yuborish» tugmasi istalgan chatga tugmali post yuboradi.
+  // (BotFather'da /setinline yoqilgan bo'lishi kerak.) Boshqa middleware'lardan oldin — chat yo'q update.
+  bot.on('inline_query', (ctx) => require('./channelPost').answerInline(ctx));
+
   // Sessiya (holatlar xotirada saqlanadi)
   bot.use(session({ defaultSession: () => ({}) }));
   bot.use((ctx, next) => {
