@@ -4,7 +4,7 @@
  *
  * Kuzatiladi: bot ctx.reply / replyWithPhoto / replyWithLocation orqali yuborgan
  * xabarlar va holat (state) davomida foydalanuvchi yozgan javoblar.
- * Kuzatilmaydi (o'chmaydi): test savollari, natijalar, video darslar va video yechimlar,
+ * Kuzatilmaydi (o'chmaydi): test savollari, natijalar, online darslar va video yechimlar,
  * adminlarga boradigan xabarlar.
  *
  * MUHIM: pastki menyu (reply keyboard) qaysi xabar bilan kelgan bo'lsa, o'sha xabar o'chirilsa,

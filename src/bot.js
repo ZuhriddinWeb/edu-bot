@@ -64,7 +64,7 @@ function createBot(token) {
     // O'qituvchi testi havolasi: /start tt_xxxx (ro'yxatdan o'tgach ham ochiladi)
     const tt = ((ctx.message && ctx.message.text) || '').match(/^\/start\s+tt_([a-f0-9]+)/i);
     if (tt) ctx.session.pendingTest = tt[1].toLowerCase();
-    // Kanal postidan kelgan havola: /start tv_12 (test) yoki /start tp_5 (videodars)
+    // Kanal postidan kelgan havola: /start tv_12 (test) yoki /start tp_5 (online dars)
     const pi = ((ctx.message && ctx.message.text) || '').match(/^\/start\s+(tv|tp)_(\d+)/);
     if (pi) ctx.session.pendingItem = { type: pi[1] === 'tv' ? 'variant' : 'topic', id: Number(pi[2]) };
     // Oxirgi faollik (har 5 daqiqada bir yangilanadi)

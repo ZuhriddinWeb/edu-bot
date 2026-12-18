@@ -210,7 +210,7 @@ module.exports = (h) => {
       };
     },
 
-    // 📢 Test / videodarsni kanalga post qilish
+    // 📢 Test / online darsni kanalga post qilish
     'POST /api/admin/post': async (me, q, b) => {
       mustAdmin(me);
       const type = b.type === 'topic' ? 'topic' : 'variant';

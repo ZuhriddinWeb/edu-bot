@@ -27,7 +27,7 @@ const CENTER_KINDS = {
 const FEATURES = {
   bot: "🤖 Bot (umuman, texnik ishlar rejimi)",
   tests: '📝 Test ishlash',
-  videos: '🎬 Videodarslar',
+  videos: '💻 Online darslar',
   books: '📚 Kitoblar',
   centers: "🏫 O'quv markaz / maktablar",
   teacher: "👨‍🏫 O'qituvchilar uchun",
@@ -66,7 +66,7 @@ for (const k of Object.keys(FEATURES)) DEFAULT_SETTINGS[`f_${k}`] = '1';
 
 const SETTING_HELP = {
   default_test_price: "Test varianti standart narxi (har bir variantga alohida ham qo'yiladi)",
-  default_video_price: 'Video mavzu standart narxi',
+  default_video_price: 'Online dars standart narxi',
   default_pdf_price: "Testning elektron varianti (PDF) standart narxi",
   book_price: "Kitob e'loni narxi",
   book_days: "Kitob e'loni muddati (kun)",
@@ -74,7 +74,7 @@ const SETTING_HELP = {
   center_days: "O'quv markaz/maktab e'loni muddati (kun)",
   min_topup: "Balansni to'ldirishning minimal summasi",
   start_bonus: "Start bonusi — to'liq ro'yxatdan o'tganga bir marta (0 — berilmaydi)",
-  cert_min_percent: "Mavzu (videodars testi) sertifikati uchun minimal natija (foiz)",
+  cert_min_percent: "Mavzu (online dars testi) sertifikati uchun minimal natija (foiz)",
   cert_test_min_percent: "Test varianti sertifikati uchun minimal natija (foiz)",
   tt_post_daily_limit: "Bitta o'qituvchi asosiy kanalga kuniga nechta test post qila oladi (0 — cheklovsiz)",
   name_change_days: "Foydalanuvchi ism-familiyasini necha kunda bir marta o'zgartira oladi (0 — cheklovsiz)",

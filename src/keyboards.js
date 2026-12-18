@@ -3,7 +3,8 @@ const config = require('./config');
 
 const BTN = {
   TESTS: '📝 Test ishlash',
-  VIDEOS: '🎬 Videodarslar va mavzulashtirilgan testlar',
+  VIDEOS: '💻 Online darslar va mavzulashtirilgan testlar',
+  VIDEOS_OLD: '🎬 Videodarslar va mavzulashtirilgan testlar', // eski tugma (yangilanmagan menyular uchun)
   BALANCE: '💰 Balans',
   BOOKS: '📚 Kitoblar qidirish',
   CENTERS: "🏫 O'quv markaz va xususiy maktab qidirish",
@@ -23,7 +24,8 @@ const BTN = {
   A_STATS: '📊 Statistika',
   A_USERS: '👥 Foydalanuvchilar',
   A_TEST: '➕ Test varianti',
-  A_VIDEO: '➕ Video mavzu',
+  A_VIDEO: '➕ Online dars',
+  A_VIDEO_OLD: '➕ Video mavzu', // eski admin tugmasi
   A_CONTENT: '🗂 Kontent',
   A_PRICES: '💵 Narxlar',
   A_FEATURES: "🎛 Bo'limlar",
@@ -38,6 +40,7 @@ const BTN = {
 const BTN_FEATURE = {
   [BTN.TESTS]: 'tests',
   [BTN.VIDEOS]: 'videos',
+  [BTN.VIDEOS_OLD]: 'videos',
   [BTN.BOOKS]: 'books',
   [BTN.CENTERS]: 'centers',
   [BTN.TEACHER]: 'teacher',

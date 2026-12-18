@@ -181,7 +181,7 @@ const routes = {
     await need('videos', me);
     const g = cats.find('video', q.grp);
     if (!g || !g.is_active) throw new ApiError(404, 'not_found');
-    wlog(me.tg, `Videodarslar: ${esc(g.name)}`);
+    wlog(me.tg, `Online darslar: ${esc(g.name)}`);
     const list = await db('topics').where({ grp: g.code, is_active: 1 }).orderBy('id');
     const owned = await purchasedIds(me.tg, 'topic');
     return Promise.all(list.map(async (t) => ({

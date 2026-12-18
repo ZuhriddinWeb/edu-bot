@@ -377,7 +377,7 @@
         ${ME.ad.btn_url ? `<button class="btn" data-act="adlink">${h(ME.ad.btn_text)}</button>` : ''}<div class="muted" style="text-align:right;font-size:11px;margin-top:6px">Reklama</div></div>` : ''}
       <div class="duo">
         ${f.tests ? `<button class="big main" data-act="open" data-arg="tests"><span class="chipi">${I.test}</span><div><div class="t">Test ishlash</div><div class="s">Sinflar bo'yicha variantlar</div></div><span class="deco">2+2</span></button>` : ''}
-        ${f.videos ? `<button class="big" data-act="open" data-arg="videos"><span class="chipi">${I.video}</span><div><div class="t">Video&shy;darslar</div><div class="s">Mavzu va takrorlash testi</div></div><span class="deco">▶</span></button>` : ''}
+        ${f.videos ? `<button class="big" data-act="open" data-arg="videos"><span class="chipi">${I.video}</span><div><div class="t">Online darslar</div><div class="s">Mavzu va takrorlash testi</div></div><span class="deco">▶</span></button>` : ''}
       </div>
       ${learn ? `<h2>O'qish va natijalar</h2><div class="list">${learn}</div>` : ''}
       ${market ? `<h2>Kitob va o'quv markazlar</h2><div class="list">${market}</div>` : ''}
@@ -500,9 +500,9 @@
     bind();
   }
 
-  // ---------- Videodarslar ----------
+  // ---------- Online darslar ----------
   async function videoGroups() {
-    app.innerHTML = `<h1>🎬 Videodarslar</h1><div class="list">${ME.videoGroups.map((g) =>
+    app.innerHTML = `<h1>💻 Online darslar</h1><div class="list">${ME.videoGroups.map((g) =>
       `<button class="row" data-act="vgrp" data-arg="${g.code}"><span class="grow title">${h(g.name)}</span><span class="chev">›</span></button>`).join('')}</div>`;
     bind();
   }
@@ -677,7 +677,7 @@
         <b class="${x.amount > 0 ? 'mark-ok' : ''}">${x.amount > 0 ? '+' : '−'}${money(Math.abs(x.amount))}</b></div>`).join('')}</div>` : '<div class="empty">Amallar yo\'q</div>'}`;
     actions.topup = () => go(topupScreen);
     actions.share = () => {
-      const url = `https://t.me/share/url?url=${encodeURIComponent(ME.refLink)}&text=${encodeURIComponent("O'quvchilar uchun testlar va videodarslar boti! Qo'shiling:")}`;
+      const url = `https://t.me/share/url?url=${encodeURIComponent(ME.refLink)}&text=${encodeURIComponent("O'quvchilar uchun testlar va online darslar boti! Qo'shiling:")}`;
       tg ? tg.openTelegramLink(url) : openLink(url);
     };
     actions.copy = async () => { try { await navigator.clipboard.writeText(ME.refLink); toast('📋 Nusxa olindi'); } catch (e) { toast('Havolani bosib, qo\'lda nusxa oling'); } };
@@ -1037,7 +1037,7 @@
       ? `<div class="list">${d.items.map((c) => `<button class="row" data-act="cert" data-arg="${c.id}"><span>${c.type === 'variant' ? '📝' : '🎬'}</span>
           <span class="grow"><div class="title">${h(c.title)}</div><div class="muted">${Math.round((c.correct / c.total) * 100)}% · ${h(c.date)}</div></span><span class="chev">›</span></button>`).join('')}</div>`
       : `<div class="card center"><p style="font-size:40px;margin:0">🎓</p><p>Hozircha sertifikat yo'q.</p>
-          <p class="muted">${d.min != null ? `📝 Test variantini <b>${d.minTest}%</b> dan, 🎬 videodars testini <b>${d.min}%</b> dan` : 'Testlarni yuqori natija bilan'} yuqori natija bilan yeching — sertifikat avtomatik beriladi.</p></div>`);
+          <p class="muted">${d.min != null ? `📝 Test variantini <b>${d.minTest}%</b> dan, 💻 online dars testini <b>${d.min}%</b> dan` : 'Testlarni yuqori natija bilan'} yuqori natija bilan yeching — sertifikat avtomatik beriladi.</p></div>`);
     actions.cert = (id) => go(certScreen, d.items.find((c) => String(c.id) === id));
     bind();
   }
@@ -1286,7 +1286,7 @@
         ${adRow('users', 'users', '', 'Foydalanuvchilar', `${s.users} ta · ${s.blocked} bloklangan`)}
         ${adRow('topups', 'wallet', 'y', "To'lov so'rovlari", s.pending ? `${s.pending} ta kutmoqda` : 'Kutilayotgan yo\'q')}
         ${adRow('cv', 'test', 'b', 'Test variantlari', `${s.vars} ta faol`)}
-        ${adRow('ct', 'video', 'b', 'Videodarslar', `${s.tops} ta faol`)}
+        ${adRow('ct', 'video', 'b', 'Online darslar', `${s.tops} ta faol`)}
         ${adRow('cats', 'school', 'g', "Sinf bo'limlari", "Alohida yoki birgalikdagi sinflar")}
       </div>
       <div class="list">
@@ -1426,14 +1426,14 @@
     bind();
   }
 
-  // ---------- Kontent: test variantlari / videodarslar ----------
+  // ---------- Kontent: test variantlari / online darslar ----------
   async function adContentScreen(type, filter = '') {
     loading();
     const d = await api(`/api/admin/content?type=${type}`);
     const items = filter ? d.items.filter((x) => x.group === filter) : d.items;
-    app.innerHTML = `<h1>${type === 'variant' ? 'Test variantlari' : 'Videodarslar'}</h1>
+    app.innerHTML = `<h1>${type === 'variant' ? 'Test variantlari' : 'Online darslar'}</h1>
       <div class="chips"><button class="${!filter ? 'on' : ''}" data-act="cf" data-arg="">Hammasi</button>${d.groups.map((g) => `<button class="${g.code === filter ? 'on' : ''}" data-act="cf" data-arg="${g.code}">${h(g.name)}</button>`).join('')}</div>
-      <button class="btn" data-act="new">${I.plus}${type === 'variant' ? 'Yangi test varianti' : 'Yangi video mavzu'}</button>
+      <button class="btn" data-act="new">${I.plus}${type === 'variant' ? 'Yangi test varianti' : 'Yangi online dars'}</button>
       <div style="height:10px"></div>
       ${items.length ? `<div class="list">${items.map((x) => `<button class="row" data-act="it" data-arg="${x.id}"><span class="chipi ${x.active ? 'b' : ''}">${I[type === 'variant' ? 'test' : 'video']}</span>
         <span class="grow"><div class="title">${x.active ? '' : '🙈 '}${h(x.title)}</div><div class="sub">${h(x.groupName)} · ${x.qcount} savol${x.pdf ? ' · PDF' : ''}</div></span><span class="badge">${x.price ? money(x.price) : 'bepul'}</span></button>`).join('')}</div>`
@@ -1450,7 +1450,7 @@
     const isT = type === 'topic';
     const ts = it && it.test_sol;
     const v = it || { title: '', group: preset || (groups[0] && groups[0].code), price: isT ? 5000 : 5000, time_limit: 0, description: '', pdf: null };
-    app.innerHTML = `<h1>${it ? 'Tahrirlash' : isT ? 'Yangi video mavzu' : 'Yangi test varianti'}</h1>
+    app.innerHTML = `<h1>${it ? 'Tahrirlash' : isT ? 'Yangi online dars' : 'Yangi test varianti'}</h1>
       <label class="lbl">Nomi</label><input id="f_title" maxlength="200" value="${h(v.title)}" placeholder="${isT ? "Masalan: Kasrlarni qo'shish" : 'Masalan: 1-variant'}">
       <label class="lbl">Sinf bo'limi</label><select id="f_group">${groups.map((g) => `<option value="${g.code}" ${g.code === v.group ? 'selected' : ''}>${h(g.name)}${g.active ? '' : ' (yashirin)'}</option>`).join('')}</select>
       <div class="two"><div><label class="lbl">Narxi (so'm, 0 — bepul)</label><input id="f_price" type="number" inputmode="numeric" value="${v.price}"></div>
@@ -1581,7 +1581,7 @@
     }).join('')}</div>
       <div class="add-row"><input id="n_${key}" placeholder="Yangi bo'lim: masalan 8-sinf yoki 9-11-sinf"><button class="btn" data-act="add" data-arg="${key}">${I.plus}</button></div>`;
     app.innerHTML = `<h1>Sinf bo'limlari</h1><p class="muted" style="margin:0 4px 6px">Sinflarni alohida («5-sinf») yoki birgalikda («6-7-sinf») qilib bo'lim yarating. Tartib foydalanuvchi menyusida ham shunday bo'ladi. «＋📂» — bo'lim ichiga ichki bo'lim qo'shish (masalan «Tanqidiy fikrlash»).</p>
-      ${sec('test', 'Test bo\'limlari')}${sec('video', 'Videodars bo\'limlari')}`;
+      ${sec('test', 'Test bo\'limlari')}${sec('video', 'Online dars bo\'limlari')}`;
     const all = [...d.test, ...d.video];
     const call = async (path, body) => { try { await api(path, body); adCatsScreen(); } catch (e) { say(e.message); } };
     actions.mv = (arg) => { const [id, dir] = arg.split(':'); call('/api/admin/cat/move', { id: Number(id), dir: Number(dir) }); };
@@ -1720,7 +1720,7 @@
   }
 
   // ---------- Ishga tushirish ----------
-  // Kanal postidagi «📱 Ilovada ishlash» havolasi: t.me/<bot>?startapp=tv_12 (test) yoki tp_5 (videodars).
+  // Kanal postidagi «📱 Ilovada ishlash» havolasi: t.me/<bot>?startapp=tv_12 (test) yoki tp_5 (online dars).
   // Bosh sahifa ostida shu test/dars sahifasi ochiladi; «Orqaga» bosh sahifaga qaytaradi.
   // To'lov hisobga olinadi: sotib olinmagan pullik testda «Sotib olish», aks holda «Testni boshlash».
   async function openStartParam() {
@@ -1740,7 +1740,7 @@
         const v = await api(`/api/variant?id=${m[2]}`);
         go(itemScreen, 'variant', v, v.category);
       } else {
-        if (!ME.features.videos) return toast("Videodarslar bo'limi vaqtincha o'chirilgan");
+        if (!ME.features.videos) return toast("Online darslar bo'limi vaqtincha o'chirilgan");
         go(itemScreen, 'topic', { id: Number(m[2]) }, null);
       }
     } catch (e) { toast(e.message || 'Topilmadi'); }

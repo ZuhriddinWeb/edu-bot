@@ -1,5 +1,5 @@
 /**
- * 📢 Test yoki videodarsni kanalga post qilish.
+ * 📢 Test yoki online darsni kanalga post qilish.
  *
  * Admin test varianti (yoki mavzu) sahifasida «📢 Kanalga post qilish» ni bosadi →
  * bot avval ko'rinishini ko'rsatadi → «✅ Kanalga yuborish» → post kanalga (CHANNEL_ID) chiqadi.
@@ -39,7 +39,7 @@ function postText(type, it, qcount) {
   const isT = type === 'variant';
   const group = isT ? cats.name('test', it.category) : cats.name('video', it.grp);
   return (
-    `${isT ? '📝 <b>Yangi test!</b>' : '🎬 <b>Yangi videodars!</b>'}\n\n` +
+    `${isT ? '📝 <b>Yangi test!</b>' : '💻 <b>Yangi online dars!</b>'}\n\n` +
     `<b>${esc(it.title)}</b>\n` +
     (group ? `📚 ${esc(group)}\n` : '') +
     (qcount ? `❓ ${qcount} ta savol${isT ? '' : ' (takrorlash testi)'}\n` : '') +
@@ -190,7 +190,7 @@ async function decide(telegram, botUsername, id, adminTg, approve) {
 }
 
 // ---------- 📤 Inline rejim: tugmali postni istalgan chatga yuborish ----------
-// So'rov: «tt_<kod>» (o'qituvchi testi), «tv_<id>» (test varianti), «tp_<id>» (videodars).
+// So'rov: «tt_<kod>» (o'qituvchi testi), «tv_<id>» (test varianti), «tp_<id>» (online dars).
 async function answerInline(ctx) {
   const q = String((ctx.inlineQuery && ctx.inlineQuery.query) || '').trim();
   const bot = ctx.botInfo.username;

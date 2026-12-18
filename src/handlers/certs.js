@@ -1,6 +1,6 @@
 /**
  * 🎓 Sertifikatlar — ikki xil dizayn:
- *  • Mavzu sertifikati (videodars testi) — zumrad ramkali dizayn, cert_min_percent (standart 80%)
+ *  • Mavzu sertifikati (online dars testi) — zumrad ramkali dizayn, cert_min_percent (standart 80%)
  *  • Test sertifikati (test varianti) — zamonaviy dizayn, cert_test_min_percent (standart 60%)
  * Har bir test/mavzu uchun bitta sertifikat; keyinroq yaxshiroq natija qilsa — yangilanadi.
  */
@@ -96,7 +96,7 @@ function register({ bot }) {
     const minT = await minFor('variant');
     const minV = await minFor('topic');
     if (!list.length) {
-      return safeEdit(ctx, `🎓 <b>Mening sertifikatlarim</b>\n\nHozircha sertifikat yo'q.\n📝 Test variantini <b>${minT}%</b> dan, 🎬 videodars testini <b>${minV}%</b> dan yuqori natija bilan yeching — sertifikat avtomatik beriladi.`, {
+      return safeEdit(ctx, `🎓 <b>Mening sertifikatlarim</b>\n\nHozircha sertifikat yo'q.\n📝 Test variantini <b>${minT}%</b> dan, 💻 online dars testini <b>${minV}%</b> dan yuqori natija bilan yeching — sertifikat avtomatik beriladi.`, {
         parse_mode: 'HTML', ...Markup.inlineKeyboard([[Markup.button.callback('⬅️ Yopish', 'close_msg')]]),
       });
     }

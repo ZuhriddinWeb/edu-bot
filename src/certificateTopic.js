@@ -1,5 +1,5 @@
 /**
- * Mavzu sertifikati (videodars + takrorlash testi) — zamonaviy "dark glass" dizayn.
+ * Mavzu sertifikati (online dars + takrorlash testi) — zamonaviy "dark glass" dizayn.
  * To'q zumrad fon, yorug' gradient dog'lar, shaffof (glass) kartochkalar, nurlanuvchi play-orb.
  * Shablon rasmi kerak emas: hammasi kod bilan chiziladi (1600x1131, A4 nisbati).
  *
@@ -157,7 +157,7 @@ function drawTopic(ctx, d) {
   // --- Yuqori chip
   ctx.font = `18px "${F.heavy}"`;
   tSpacing(ctx, 4);
-  const chipT = 'VIDEODARS  ·  MAVZU SERTIFIKATI';
+  const chipT = 'ONLINE DARS  ·  MAVZU SERTIFIKATI';
   const cw = ctx.measureText(chipT).width + 82;
   tSpacing(ctx, 0);
   glass(ctx, X, 104, cw, 50, 25);

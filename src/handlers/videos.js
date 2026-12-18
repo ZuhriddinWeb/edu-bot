@@ -1,4 +1,4 @@
-// 3-bo'lim: Videodarslar va mavzulashtirilgan testlar
+// 3-bo'lim: Online darslar va mavzulashtirilgan testlar
 const { Markup } = require('telegraf');
 const { db } = require('../db');
 const cats = require('../categories');
@@ -8,7 +8,7 @@ const { startQuiz } = require('../quiz');
 const { log } = require('../logger');
 
 const grpKb = () => Markup.inlineKeyboard(cats.list('video').map((g) => [Markup.button.callback(g.name, `vg:${g.code}`)]));
-const GRP_TEXT = "🎬 <b>Videodarslar va mavzulashtirilgan testlar</b>\n\nBo'limni tanlang:";
+const GRP_TEXT = "💻 <b>Online darslar va mavzulashtirilgan testlar</b>\n\nBo'limni tanlang:";
 
 async function showGroup(ctx, code) {
   const g = cats.find('video', code);
@@ -29,7 +29,7 @@ async function openTopic(ctx, id) {
   if (!(await hasAccess(ctx.from.id, 'topic', t))) {
     const u = await getUser(ctx.from.id);
     const text = `🎬 <b>${esc(t.title)}</b>\n\n${t.description ? esc(t.description) + '\n\n' : ''}` +
-      `Ichida: 📺 video dars${Number(cnt) ? ` + 📝 ${cnt} ta savolli takrorlash testi` : ''}\n` +
+      `Ichida: 📺 online dars${Number(cnt) ? ` + 📝 ${cnt} ta savolli takrorlash testi` : ''}\n` +
       `💵 Narxi: ${money(t.price)}\n💰 Balansingiz: ${money(u.balance)}`;
     return safeEdit(ctx, text, {
       parse_mode: 'HTML',
@@ -56,6 +56,8 @@ async function openTopic(ctx, id) {
 
 function register({ bot, menu }) {
   menu(BTN.VIDEOS, (ctx) => ctx.reply(GRP_TEXT, { parse_mode: 'HTML', ...grpKb() }));
+  // Eski menyu tugmasi bosilsa ham ochiladi (foydalanuvchi menyusi hali yangilanmagan bo'lishi mumkin)
+  menu(BTN.VIDEOS_OLD, (ctx) => ctx.reply(GRP_TEXT, { parse_mode: 'HTML', ...grpKb() }));
 
   bot.action('vg_back', async (ctx) => {
     await ctx.answerCbQuery();
@@ -79,7 +81,7 @@ function register({ bot, menu }) {
     if (r === 'nofunds') {
       return ctx.answerCbQuery(`Balansda mablag' yetarli emas. Kerak: ${money(t.price)}. «💰 Balans» bo'limidan to'ldiring.`, { show_alert: true });
     }
-    if (r === 'ok') log(ctx.from.id, `🛒 Video mavzu sotib oldi: ${esc(t.title)} — ${money(t.price)}`);
+    if (r === 'ok') log(ctx.from.id, `🛒 Online dars sotib oldi: ${esc(t.title)} — ${money(t.price)}`);
     await ctx.answerCbQuery(r === 'ok' ? '✅ Sotib olindi!' : 'Sizda bu mavzu bor');
     await ctx.deleteMessage().catch(() => {});
     return openTopic(ctx, t.id);

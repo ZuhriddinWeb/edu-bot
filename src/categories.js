@@ -1,5 +1,5 @@
 /**
- * Sinf bo'limlari (test bo'limlari va videodars bo'limlari) — admin boshqaradi.
+ * Sinf bo'limlari (test bo'limlari va online dars bo'limlari) — admin boshqaradi.
  * section: 'test' | 'video'. code — variants.category / topics.grp ustunida saqlanadigan kalit.
  * Tez ishlashi uchun xotirada kesh; har bir o'zgarishdan keyin reload() chaqiriladi.
  *

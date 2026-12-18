@@ -26,7 +26,7 @@ function register({ bot, menu, states }) {
   const adminState = (name, fn) => {
     states[name] = (ctx) => (isAdmin(ctx.from.id) ? fn(ctx) : showMainMenu(ctx));
   };
-  // 📢 Test / videodarsni kanalga post qilish
+  // 📢 Test / online darsni kanalga post qilish
   require('../channelPost').register({ bot, adminAction });
 
   const VERSION = require('../../package.json').version;
@@ -78,7 +78,7 @@ function register({ bot, menu, states }) {
     const bal = Number((await db('users').sum({ s: 'balance' }))[0].s) || 0;
     return ctx.reply(
       `📊 <b>Statistika</b>\n\n👥 Foydalanuvchilar: ${users}\n✅ Ro'yxatdan o'tgan: ${regs}\n🆕 Oxirgi 24 soatda qo'shilgan: ${today}\n🟢 Oxirgi 24 soatda faol: ${active}\n🚫 Bloklangan: ${blocked}\n🤝 Taklif orqali kelgan: ${refs}\n\n` +
-      `📝 Test variantlari: ${vars}\n🎬 Video mavzular: ${tops}\n👨‍🏫 O'qituvchi testlari: ${tts}\n❓ Jami savollar: ${qs}\n🧮 24 soatda yechilgan testlar: ${tests24}\n🛒 Xaridlar: ${buys}\n\n` +
+      `📝 Test variantlari: ${vars}\n💻 Online darslar: ${tops}\n👨‍🏫 O'qituvchi testlari: ${tts}\n❓ Jami savollar: ${qs}\n🧮 24 soatda yechilgan testlar: ${tests24}\n🛒 Xaridlar: ${buys}\n\n` +
       `📚 Faol kitob e'lonlari: ${books}\n🏫 Faol markaz/maktab e'lonlari: ${centers}\n📣 Faol reklamalar: ${ads}\n🎓 Berilgan sertifikatlar: ${certsCount}\n\n` +
       `💳 Admin to'ldirgan: ${money(topups)}\n🎁 Taklif bonuslari: ${money(bonus)}\n🎉 Start bonuslari: ${money(welcome)}\n💸 Sarflangan: ${money(spent)}\n💰 Foydalanuvchilar balansi: ${money(bal)}\n⏳ Kutilayotgan to'ldirish so'rovlari: ${pendingTopups}`,
       { parse_mode: 'HTML', ...Markup.inlineKeyboard([[Markup.button.callback(`⏳ Kutilayotgan to'lovlar (${pendingTopups})`, 'tu_list')]]) },
@@ -364,9 +364,10 @@ function register({ bot, menu, states }) {
   }
 
   // ================= Video mavzu qo'shish =================
-  adminMenu(BTN.A_VIDEO, (ctx) =>
-    ctx.reply("Qaysi bo'limga video mavzu qo'shasiz?", Markup.inlineKeyboard(cats.list('video', true).map((g) => [Markup.button.callback(`${g.is_active ? '' : '🙈 '}${g.name}`, `av_g:${g.code}`)]))),
-  );
+  const addVideo = (ctx) =>
+    ctx.reply("Qaysi bo'limga online dars qo'shasiz?", Markup.inlineKeyboard(cats.list('video', true).map((g) => [Markup.button.callback(`${g.is_active ? '' : '🙈 '}${g.name}`, `av_g:${g.code}`)])));
+  adminMenu(BTN.A_VIDEO, addVideo);
+  adminMenu(BTN.A_VIDEO_OLD, addVideo);
 
   adminAction(/^av_g:(\w+)$/, async (ctx) => {
     await ctx.answerCbQuery();
@@ -427,7 +428,7 @@ function register({ bot, menu, states }) {
       price: f.price, time_limit: f.time_limit, is_active: 1, created_at: now(),
     });
     ctx.session.form = null;
-    log(ctx.from.id, `🛠 Video mavzu yaratdi: ${esc(f.title)}`);
+    log(ctx.from.id, `🛠 Online dars yaratdi: ${esc(f.title)}`);
     await ctx.reply(`✅ Mavzu yaratildi: <b>${esc(f.title)}</b> (${grpName(f.grp)})\n\nEndi mavzu orqasidan keladigan <b>takrorlash testi</b> savollarini bittalab kiriting.`, { parse_mode: 'HTML' });
     return wizard.startWizard(ctx, { type: 'topic', id, back: 'admin' });
   });
@@ -435,7 +436,7 @@ function register({ bot, menu, states }) {
   // ================= Kontent boshqaruvi =================
   const contentKb = () => Markup.inlineKeyboard([
     [Markup.button.callback('📝 Test variantlari', 'ac_l:variant')],
-    [Markup.button.callback('🎬 Video mavzular', 'ac_l:topic')],
+    [Markup.button.callback('💻 Online darslar', 'ac_l:topic')],
   ]);
   adminMenu(BTN.A_CONTENT, (ctx) => ctx.reply('🗂 Kontent', contentKb()));
   adminAction('ac_home', async (ctx) => {
@@ -456,7 +457,7 @@ function register({ bot, menu, states }) {
     if (!items.length) return safeEdit(ctx, "Hali hech narsa qo'shilmagan.", Markup.inlineKeyboard([BACK_CONTENT]));
     const rows = items.map((it) => [Markup.button.callback(`${it.is_active ? '' : '🙈 '}[${itemGroup(type, it)}] ${it.title}`.slice(0, 60), `ac_i:${type}:${it.id}`)]);
     rows.push(BACK_CONTENT);
-    return safeEdit(ctx, type === 'variant' ? '📝 Test variantlari:' : '🎬 Video mavzular:', Markup.inlineKeyboard(rows));
+    return safeEdit(ctx, type === 'variant' ? '📝 Test variantlari:' : '💻 Online darslar:', Markup.inlineKeyboard(rows));
   });
 
   async function showItem(ctx, type, id, edit = true) {
@@ -672,7 +673,7 @@ function register({ bot, menu, states }) {
   });
 
   // ================= Sinf bo'limlari (qaysi sinflar birga / alohida) =================
-  const SECTION_NAME = { test: "📝 Test bo'limlari", video: "📺 Onlayn dars (videodars) bo'limlari" };
+  const SECTION_NAME = { test: "📝 Test bo'limlari", video: "💻 Online dars bo'limlari" };
 
   const catsHome = (ctx, edit) =>
     (edit ? safeEdit : (c, t, e) => c.reply(t, e))(ctx,
@@ -840,7 +841,7 @@ function register({ bot, menu, states }) {
     min_topup: "💳 Minimal to'ldirish summasi",
     default_test_price: '📝 Test narxi',
     default_pdf_price: '📄 Test PDF narxi',
-    default_video_price: '🎬 Video mavzu narxi',
+    default_video_price: '💻 Online dars narxi',
     book_price: "📚 Kitob e'loni narxi",
     book_days: "📚 Kitob e'loni muddati",
     center_price: "🏫 Markaz e'loni narxi",
