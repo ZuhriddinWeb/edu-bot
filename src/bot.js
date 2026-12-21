@@ -30,6 +30,20 @@ function createBot(token) {
   // (BotFather'da /setinline yoqilgan bo'lishi kerak.) Boshqa middleware'lardan oldin — chat yo'q update.
   bot.on('inline_query', (ctx) => require('./channelPost').answerInline(ctx));
 
+  // Tugma bosilishiga kech javob (bot qayta ishga tushayotganda navbatda qolgan bosishlar, sekin internet):
+  // Telegram «query is too old» deydi. Bu xato tugmaning asosiy ishini (testni boshlash va h.k.) to'xtatmasin.
+  bot.use((ctx, next) => {
+    if (ctx.callbackQuery) {
+      const orig = ctx.answerCbQuery.bind(ctx);
+      ctx.answerCbQuery = (...args) => orig(...args).catch((e) => {
+        const d = (e && e.response && e.response.description) || (e && e.message) || '';
+        if (/query is too old|query ID is invalid/i.test(d)) return false;
+        throw e;
+      });
+    }
+    return next();
+  });
+
   // Sessiya (holatlar xotirada saqlanadi)
   bot.use(session({ defaultSession: () => ({}) }));
   bot.use((ctx, next) => {
@@ -186,6 +200,7 @@ function createBot(token) {
     // Foydalanuvchi botni bloklagan / akkaunti o'chgan — bu xato emas, shunchaki qisqa yozib qo'yamiz
     const code = err && err.response && err.response.error_code;
     const desc = (err && err.response && err.response.description) || '';
+    if (/query is too old|query ID is invalid|message is not modified/i.test(desc)) return; // zararsiz, e'tibor bermaymiz
     if (code === 403 || /bot was blocked|user is deactivated|chat not found/i.test(desc)) {
       console.log(`[info] ${ctx.from ? ctx.from.id : '?'}: ${desc || 'xabar yetkazilmadi (403)'}`);
       return;
