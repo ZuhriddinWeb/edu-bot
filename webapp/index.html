@@ -249,6 +249,7 @@
   const haptic = (t = 'light') => { try { tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
 
   function toast(text) {
+    if (!text) return; // xato allaqachon boshqa oynada ko'rsatilgan
     document.querySelectorAll('.toast').forEach((x) => x.remove()); // oldingisini olib tashlaymiz
     const el = document.createElement('div');
     el.className = 'toast'; el.textContent = text;
@@ -261,7 +262,19 @@
     if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     const r = await fetch(path, opt);
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Error(data.error || 'Xatolik'); e.code = data.code; e.data = data; throw e; }
+    if (!r.ok) {
+      const e = new Error(data.error || 'Xatolik'); e.code = data.code; e.data = data;
+      // Botni bloklagan foydalanuvchi: botni ochib qayta ishga tushirishni taklif qilamiz
+      if (data.code === 'bot_blocked' && ME && ME.bot) {
+        confirmBox(`${data.error}\n\nBotni hozir ochasizmi?`).then((ok) => {
+          if (!ok) return;
+          const u = `https://t.me/${ME.bot}`;
+          if (tg && tg.openTelegramLink) tg.openTelegramLink(u); else openLink(u);
+        });
+        e.handled = true; e.message = '';
+      }
+      throw e;
+    }
     return data;
   }
 

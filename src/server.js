@@ -490,6 +490,16 @@ function startServer(bot) {
       return send(res, 200, await handler(me, q, body));
     } catch (e) {
       if (e instanceof ApiError) return send(res, e.status, { error: e.message, code: e.code, ...(e.extra || {}) });
+      // Bot foydalanuvchiga chatda xabar yubora olmadi (botni bloklagan yoki hali /start bosmagan) — bu server xatosi emas
+      const tgErr = e && e.response && e.response.error_code;
+      const desc = (e && e.response && e.response.description) || '';
+      if (tgErr === 403 || /bot was blocked|user is deactivated|chat not found|bot can't initiate/i.test(desc)) {
+        console.log(`[webapp] chatga yuborilmadi (${desc || tgErr})`);
+        return send(res, 409, {
+          error: "Bot sizga chatda xabar yubora olmayapti — botni bloklagan bo'lishingiz mumkin. Botni ochib «Qayta ishga tushirish» (Restart) ni bosing va yana urinib ko'ring.",
+          code: 'bot_blocked',
+        });
+      }
       console.error('[webapp]', e);
       return send(res, 500, { error: 'Server xatosi', code: 'server' });
     }
