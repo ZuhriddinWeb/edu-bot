@@ -832,7 +832,7 @@ function register({ bot, menu, states }) {
 
   // ================= Narxlar va sozlamalar =================
   const PRICE_KEYS = Object.keys(DEFAULT_SETTINGS).filter((k) => !k.startsWith('f_'));
-  const fmtVal = (k, v) => (k === 'cert_signer' ? String(v) : /^cert_.*percent$/.test(k) ? `${v}%` : k === 'payment_info' ? `${String(v).slice(0, 25)}…` : /_days$/.test(k) ? `${v} kun` : k === 'ad_interval_hours' ? `${v} soat` : money(v));
+  const fmtVal = (k, v) => (k === 'cert_signer' ? String(v) : /^cert_.*percent$/.test(k) ? `${v}%` : k === 'payment_info' ? `${String(v).slice(0, 25)}…` : /_days$/.test(k) ? `${v} kun` : k === 'ad_interval_hours' ? `${v} soat` : k === 'game_free_count' ? `${v} ta` : money(v));
 
   // Tugmalarda qirqilmasligi uchun qisqa nomlar (to'liq izoh tugma bosilganda chiqadi)
   const SHORT = {
@@ -851,6 +851,8 @@ function register({ bot, menu, states }) {
     cert_min_percent: '🎓 Mavzu sertifikati: min %',
     cert_test_min_percent: '🎓 Test sertifikati: min %',
     tt_post_daily_limit: "📢 O'qituvchi posti: kunlik limit",
+    game_free_count: "🎮 Bepul o'yinlar soni",
+    game_price: "🎮 Bitta o'yin narxi",
     cert_signer: '🎓 Sertifikatdagi imzo',
     payment_info: "💳 To'lov ma'lumoti (karta)",
   };

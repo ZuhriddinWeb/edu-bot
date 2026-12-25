@@ -202,6 +202,41 @@ async function migrate() {
     t.bigInteger('decided_at');
   });
 
+  // 🎮 Matematik o'yinlar: raundlar (savollar to'plami) va o'yinlar (har bir o'yinchining urinishi)
+  await createIfMissing('game_rounds', (t) => {
+    t.increments('id');
+    t.string('kind', 10).notNullable(); // duel | daily | target
+    t.string('level', 6).notNullable(); // easy | mid | hard
+    t.string('day', 10).index(); // kunlik turnir uchun (YYYY-MM-DD)
+    t.string('status', 10).notNullable().defaultTo('waiting'); // waiting | live | ghost | done | cancel
+    t.text('questions');
+    t.bigInteger('host_tg');
+    t.bigInteger('created_at');
+    t.bigInteger('start_at');
+  });
+  await createIfMissing('game_plays', (t) => {
+    t.increments('id');
+    t.integer('round_id').notNullable().index();
+    t.bigInteger('user_tg').notNullable().index();
+    t.string('kind', 10).notNullable();
+    t.string('level', 6).notNullable();
+    t.string('day', 10).index();
+    t.integer('opp_play_id');
+    t.string('opp_kind', 10); // live | ghost | bot | challenge
+    t.text('opp_data'); // robot raqib: ismi va javoblar vaqti
+    t.bigInteger('started_at');
+    t.bigInteger('finished_at');
+    t.integer('correct').notNullable().defaultTo(0);
+    t.integer('wrong').notNullable().defaultTo(0);
+    t.integer('time_ms').notNullable().defaultTo(0);
+    t.text('answers');
+    t.string('result', 6); // win | lose | draw
+    t.integer('cost').notNullable().defaultTo(0);
+    t.integer('free').notNullable().defaultTo(0);
+    t.string('code', 16).index(); // do'stni chaqirish havolasi
+    t.bigInteger('created_at');
+  });
+
   // O'qituvchilarning asosiy kanalga post so'rovlari (admin tasdig'i + kunlik cheklov)
   await createIfMissing('channel_posts', (t) => {
     t.increments('id');

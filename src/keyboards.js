@@ -12,6 +12,7 @@ const BTN = {
   TEACHER: "👨‍🏫 O'qituvchilar uchun",
   RATING: '🏆 Reyting',
   WEBAPP: '📱 Mini ilova',
+  GAMES: "🎮 Matematik o'yinlar",
   ADMIN: '🛠 Admin panel',
 
   CANCEL: '❌ Bekor qilish',
@@ -47,6 +48,7 @@ const BTN_FEATURE = {
   [BTN.RATING]: 'rating',
   [BTN.SUPPORT]: 'support',
   [BTN.WEBAPP]: 'webapp',
+  [BTN.GAMES]: 'games',
 };
 
 // on — { tests: true, ... }
@@ -55,6 +57,7 @@ const mainKb = (admin, on = {}) => {
   const rows = [
     [BTN.TESTS],
     [BTN.VIDEOS],
+    [BTN.GAMES],
     [BTN.BALANCE, BTN.BOOKS],
     [BTN.CENTERS],
     [BTN.TEACHER, BTN.RATING],

@@ -39,6 +39,7 @@ const FEATURES = {
   clean: "🧹 Chatni tozalash (eski menyu xabarlari o'chadi)",
   ads: "📣 Reklama ko'rsatish",
   certs: '🎓 Sertifikat berish',
+  games: "🎮 Matematik o'yinlar",
 };
 
 // Narxlar va sozlamalar (admin paneldagi «💵 Narxlar» orqali o'zgaradi)
@@ -58,6 +59,8 @@ const DEFAULT_SETTINGS = {
   cert_test_min_percent: '60',
   name_change_days: '30',
   tt_post_daily_limit: '2',
+  game_free_count: '3',
+  game_price: '500',
   cert_signer: 'Behruz Halimov',
   teacher_test_price: '0',
   payment_info: "💳 Karta: 8600 0000 0000 0000\n👤 Ism Familiya\n\nTo'lov qilgach, chek rasmini shu yerga yuboring.",
@@ -76,6 +79,8 @@ const SETTING_HELP = {
   start_bonus: "Start bonusi — to'liq ro'yxatdan o'tganga bir marta (0 — berilmaydi)",
   cert_min_percent: "Mavzu (online dars testi) sertifikati uchun minimal natija (foiz)",
   cert_test_min_percent: "Test varianti sertifikati uchun minimal natija (foiz)",
+  game_free_count: "Har bir o'quvchiga nechta bepul o'yin beriladi",
+  game_price: "Bepul o'yinlar tugagach, bitta o'yin narxi (balansdan yechiladi)",
   tt_post_daily_limit: "Bitta o'qituvchi asosiy kanalga kuniga nechta test post qila oladi (0 — cheklovsiz)",
   name_change_days: "Foydalanuvchi ism-familiyasini necha kunda bir marta o'zgartira oladi (0 — cheklovsiz)",
   cert_signer: "Sertifikatdagi imzo (ism familiya)",

@@ -35,6 +35,17 @@ Node.js 18+ kerak. Jadvallar va yangi ustunlar ishga tushganda avtomatik yaratil
 | ☎️ Admin bilan bog'lanish | Xabar adminga, admin javob qaytaradi |
 | 📱 Mini ilova | Yuqoridagilarning foydalanuvchi qismi chiroyli ilovada |
 
+## 🎮 Matematik o'yinlar (mini ilovada)
+- **⚔️ Tezkor hisob dueli** — raqib bilan bir xil 10 ta misol, 60 soniya. Shu paytda o'ynayotgan raqib bo'lmasa,
+  12 soniyadan keyin boshqa o'quvchining yozib olingan o'yini bilan, u ham bo'lmasa robot bilan bellashadi.
+  Tugagach «⚔️ Do'stimni chaqiraman» — do'st xuddi shu misollarni yechadi, natija chaqiruvchiga botda keladi.
+- **🏆 Kunlik turnir** — hamma uchun bir xil 30 ta misol, 60 soniya, kuniga har bir darajada 1 urinish, kunlik TOP-20.
+- **🧩 Sonlar jangi** — sonlarni + − × ÷ bilan birlashtirib nishon songa yetish, 2 daqiqa, kunlik reyting.
+- Darajalar: Oson (1–2-sinf), O'rta (3–4-sinf), Qiyin (Prezident maktablari).
+- To'lov: `game_free_count` (standart 3) ta bepul, keyin har bir o'yin `game_price` (standart 500 so'm) umumiy balansdan.
+- Javoblar va vaqt serverda tekshiriladi. Bo'limni admin «Bo'limlarni yoqish/o'chirish» dan o'chira oladi (`games`).
+- Do'st chaqiruvini tugmali post qilib yuborish uchun BotFather'da inline rejim (`/setinline`) yoqilgan bo'lishi kerak.
+
 ## Admin panel
 
 Admin panel **Mini ilovada** (pastki paneldagi «Admin» yoki bosh sahifadagi «Admin panel») va **botda** («🛠 Admin panel» yoki /admin) — ikkalasi bir xil ishlaydi.

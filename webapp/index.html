@@ -87,6 +87,126 @@
   .hero .acts .s { background: rgba(255,255,255,.16); color: #fff; }
 
   /* ---- asosiy ikki ish ---- */
+  /* ---------- 🎮 O'yinlar: tungi kosmos ----------
+     Siz — sariq raketa, raqib — pushti. Har bir o'yin — o'z sayyorasi. */
+  body.game { --bg: #1B1169; --card: #2B1F86; --line: #4435A6; --text: #FFFFFF; --hint: #C3BAF7; --chip: #3A2C99; --violet: #A796FF; --link: #FFD36B; --btn: #FFC23D; --btn-text: #2B1B00;
+    --me: #FFC23D; --op: #FF6FA8; --ink: #21125F; color: #fff; background: #1B1169; position: relative; isolation: isolate; min-height: 100vh; }
+  body.game::before { content: ''; position: fixed; inset: 0; z-index: -1; background:
+    radial-gradient(1.6px 1.6px at 12% 9%, #fff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 34% 21%, #fff 50%, transparent 52%), radial-gradient(1.8px 1.8px at 86% 14%, #FFE3A0 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 71% 33%, #fff 50%, transparent 52%), radial-gradient(1.5px 1.5px at 7% 47%, #fff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 93% 55%, #fff 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 22% 73%, #FFE3A0 50%, transparent 52%), radial-gradient(1.2px 1.2px at 58% 82%, #fff 50%, transparent 52%), radial-gradient(1.5px 1.5px at 82% 91%, #fff 50%, transparent 52%),
+    radial-gradient(90% 45% at 100% 0%, #5B36C9 0%, transparent 70%), radial-gradient(90% 50% at 0% 100%, #4A2BB5 0%, transparent 70%), #1B1169; }
+  .gscreen { display: flex; flex-direction: column; min-height: calc(var(--tg-viewport-stable-height, 100vh) - 46px); }
+  .gscreen .push { margin-top: auto; } .gscreen > .gres { margin: auto 0; }
+  body.game .btn.sec { background: #3D2DA6; color: #fff; }
+  .gsvg { display: block; }
+
+  /* bosh sahifadagi banner */
+  .gbanner { position: relative; overflow: hidden; display: block; width: 100%; border: 0; text-align: left; cursor: pointer; margin-top: 10px; border-radius: var(--r-lg); padding: 20px 150px 20px 18px; color: #fff; font: inherit; background: #2A1A8C; }
+  .gbanner .t { font: 700 17px/1.2 var(--display); } .gbanner .s { font-size: 13.5px; line-height: 1.4; color: #D5CDFF; margin-top: 6px; }
+  .gbanner .gsvg { position: absolute; right: -6px; top: 0; height: 100%; width: 168px; }
+
+  /* o'yinlar sahifasi */
+  .ghead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 4px 2px 16px; }
+  .ghead h1 { font-size: 25px; line-height: 1.12; margin: 0; }
+  .gfuel { flex: none; text-align: right; font-size: 12.5px; color: var(--hint); }
+  .gfuel .pips { display: flex; justify-content: flex-end; gap: 3px; margin-bottom: 3px; }
+  .gfuel b { display: block; color: #fff; font: 700 15px var(--display); margin-bottom: 2px; }
+  .lvl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 0 16px; background: #120A4E; border-radius: 18px; padding: 4px; }
+  .lvl button { border: 0; background: transparent; color: #fff; border-radius: 14px; padding: 9px 4px 8px; cursor: pointer; font: 700 14px var(--display); }
+  .lvl button small { display: block; font: 500 11.5px var(--body); color: var(--hint); margin-top: 2px; }
+  .lvl button.on { background: #fff; color: var(--ink); } .lvl button.on small { color: #5F529E; }
+  .gcard { position: relative; overflow: hidden; display: flex; flex-direction: column; width: 100%; text-align: left; border: 0; cursor: pointer; font: inherit; transition: transform .1s; }
+  .gcard:active { transform: scale(.98); }
+  .gcard .t { font: 700 16px/1.2 var(--display); } .gcard .s { font-size: 13.5px; line-height: 1.4; margin-top: 5px; }
+  .gcard.duel { background: #6A45F5; color: #fff; border-radius: 28px; padding: 0 18px 18px; margin-bottom: 12px; }
+  .gcard.duel .gsvg { width: calc(100% + 36px); margin: 0 -18px; } .gcard.duel .t { font-size: 21px; }
+  .gcard.duel .row2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 13px; color: #E2DAFF; }
+  .gcard .go { background: var(--me); color: #2B1B00; font: 700 14px var(--display); padding: 12px 20px; border-radius: 14px; flex: none; }
+  .gpair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .gpair .gcard { border-radius: 24px; padding: 0 14px 16px; }
+  .gpair .gsvg { width: calc(100% + 28px); margin: 0 -14px 2px; }
+  .gcard.daily { background: #FF9A2E; color: #3B1700; } .gcard.target { background: #22C7AE; color: #00302B; }
+  .gcard[disabled] { cursor: default; background: #4A3AA8; color: #D5CDFF; } .gcard[disabled] .gsvg { opacity: .45; }
+
+  /* avatar */
+  .gav { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 18px var(--display); color: #2B1B00; background: var(--me); flex: none; }
+  .gav.op { background: var(--op); color: #45001F; } .gav.xl { width: 92px; height: 92px; font-size: 38px; }
+
+  /* poyga yo'lagi */
+  .race { background: #120A4E; border-radius: 22px; padding: 12px 14px 10px; }
+  .race .lane, .race .lane.me { background: none; padding: 0; margin: 0; border: 0; border-radius: 0; } .race .lane { display: grid; grid-template-columns: 74px 1fr 34px; align-items: center; gap: 8px; height: 40px; }
+  .race .nm { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .race .sc { font: 700 19px var(--display); text-align: right; } .race .lane.me .sc { color: var(--me); } .race .lane.op .sc { color: var(--op); }
+  .race .trk { position: relative; height: 30px; }
+  .race .trk::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 2px; background: repeating-linear-gradient(90deg, #5B4CC0 0 5px, transparent 5px 11px); }
+  .race .trk i { position: absolute; left: 0; top: 13px; height: 4px; border-radius: 4px; background: var(--me); transition: width .45s cubic-bezier(.3,1.3,.5,1); } .race .lane.op .trk i { background: var(--op); }
+  .race .trk .rk { position: absolute; top: 3px; width: 42px; height: 24px; margin-left: -8px; transition: left .45s cubic-bezier(.3,1.3,.5,1); }
+  .gtime { display: flex; align-items: center; gap: 10px; margin: 12px 2px 0; font: 700 14px var(--display); font-variant-numeric: tabular-nums; }
+  .gtime .tb { flex: 1; height: 10px; border-radius: 10px; background: #120A4E; overflow: hidden; } .gtime .tb i { display: block; height: 100%; border-radius: 10px; background: #fff; transition: width .25s linear; }
+  .gtime.low { color: #FF9DA0; } .gtime.low .tb i { background: #FF6266; }
+
+  /* misol */
+  .gstage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 0; text-align: center; min-height: 170px; }
+  .gstage .cnt { font-size: 14px; color: var(--hint); margin-bottom: 12px; }
+  .gq { white-space: nowrap; font: 700 46px/1.25 var(--display); letter-spacing: -0.03em; } .gq.md { font-size: 37px; } .gq.lg { font-size: 30px; }
+  .gq .slot { display: inline-grid; place-items: center; min-width: 1.45em; height: 1.4em; padding: 0 .2em; border-radius: .34em; border: 3px dashed #8D7DF0; color: #C3BAF7; vertical-align: middle; line-height: 1; }
+  .gq .slot.ok { border: 3px solid #34D399; background: #34D399; color: #00301F; } .gq .slot.no { border: 3px solid #FF6266; background: #FF6266; color: #3D0003; }
+  .combo { height: 26px; margin-top: 14px; font-weight: 700; font-size: 14.5px; color: var(--me); }
+  .gopts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 6px; }
+  .gopts button, .tiles button { border: 0; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 6px 0 #B9ABF5; transition: transform .07s, box-shadow .07s; font-family: var(--display); font-weight: 700; }
+  .gopts button { border-radius: 22px; height: 84px; font-size: 29px; }
+  .gopts button:active, .tiles button:active { transform: translateY(5px); box-shadow: 0 1px 0 #B9ABF5; }
+  .gopts button.ok { background: #34D399; color: #00301F; box-shadow: 0 6px 0 #15966A; } .gopts button.no { background: #FF6266; color: #3D0003; box-shadow: 0 6px 0 #B9333A; }
+
+  /* qidirish va hisob */
+  .gradar { position: relative; width: 268px; height: 268px; margin: 0 auto; }
+  .gradar .o { position: absolute; border: 2px solid #5B4CC0; border-radius: 50%; } .gradar .o1 { inset: 0; } .gradar .o2 { inset: 46px; }
+  .gradar .o span { position: absolute; border-radius: 50%; } .gradar .o1 { animation: spin 14s linear infinite; } .gradar .o2 { animation: spin 9s linear infinite reverse; }
+  .gradar .gav { position: absolute; left: 88px; top: 88px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gver { flex: 1; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; align-items: center; text-align: center; }
+  .gver .p { display: flex; flex-direction: column; align-items: center; gap: 12px; } .gver .p b { font: 700 20px var(--display); } .gver .p small { font-size: 13.5px; color: var(--hint); margin-top: -8px; }
+  .gver .n { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); font: 700 66px/1 var(--display); }
+  .gver .n.pop { animation: gpop .35s ease-out; } @keyframes gpop { from { transform: scale(1.25); } to { transform: scale(1); } }
+
+  /* natija */
+  .gres { text-align: center; padding-top: 6px; } .gres .gsvg { margin: 0 auto; width: 100%; max-width: 330px; }
+  .gres .t { font: 700 29px/1.15 var(--display); margin: 4px 0 4px; } .gres .sub { color: var(--hint); font-size: 15px; }
+  .gboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 18px 0 12px; }
+  .gboard .p { display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; min-width: 0; } .gboard .p span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gboard .num { font: 700 46px/1 var(--display); letter-spacing: -0.03em; } .gboard .num em { font-style: normal; color: #7E6EE0; padding: 0 6px; }
+  .gbig { font: 700 74px/1 var(--display); letter-spacing: -0.04em; margin: 16px 0 6px; } .gbig small { font-size: 30px; color: var(--hint); letter-spacing: 0; }
+  .gdots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px auto 0; max-width: 330px; } .gdots i { width: 22px; height: 8px; border-radius: 8px; background: #4435A6; } .gdots i.ok { background: #34D399; } .gdots i.no { background: #FF6266; }
+  .gfacts { display: flex; justify-content: center; gap: 26px; margin: 18px 0 20px; font-size: 13.5px; color: var(--hint); } .gfacts b { display: block; color: #fff; font: 700 19px var(--display); margin-bottom: 1px; }
+  .gbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .gbtns .btn { margin: 0; } .gbtns .w { grid-column: 1 / -1; }
+
+  /* 🧩 sonlar jangi */
+  .tgt { position: relative; width: 236px; height: 158px; margin: 0 auto; display: grid; place-items: center; } .tgt .gsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tgt .n { position: relative; font: 700 60px/1 var(--display); letter-spacing: -0.03em; color: #00302B; } .tgt .n.w3 { font-size: 46px; }
+  .gexpr { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin: 12px 0 14px; font: 700 23px var(--display); } .gexpr span { min-width: 46px; height: 42px; padding: 0 8px; border-radius: 12px; display: grid; place-items: center; border: 2px dashed #6D5DD6; } .gexpr span.f { border: 0; background: #22C7AE; color: #00302B; }
+  .gexpr p { margin: 0; font: 500 14.5px/1.4 var(--body); color: var(--hint); }
+  .tiles { display: flex; gap: 12px; justify-content: center; min-height: 84px; margin-bottom: 20px; }
+  .tiles button { flex: 1 1 0; min-width: 0; max-width: 88px; height: 74px; padding: 0; border-radius: 22px; font-size: 29px; }
+  .tiles button.made { background: #C9F7EC; box-shadow: 0 6px 0 #6FD3C0; } .tiles button.sel { background: #22C7AE; color: #00302B; transform: translateY(5px); box-shadow: 0 1px 0 #0E8573; }
+  .ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .ops button { border: 0; border-radius: 18px; height: 60px; background: #4A38B8; color: #fff; font: 700 28px var(--display); cursor: pointer; }
+  .ops button.sel { background: var(--me); color: #2B1B00; } .ops button[disabled] { opacity: .28; cursor: default; }
+  .shake { animation: shake .4s; } @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+  /* reyting */
+  .gtabs { display: flex; gap: 18px; margin: 0 4px 16px; border-bottom: 2px solid #3A2C99; } .gtabs button { background: none; border: 0; padding: 0 0 10px; margin-bottom: -2px; color: var(--hint); font: 600 14.5px var(--body); cursor: pointer; border-bottom: 3px solid transparent; } .gtabs button.on { color: #fff; border-color: var(--me); }
+  .podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 8px; margin: 22px 0 0; text-align: center; }
+  .podium .p { display: flex; flex-direction: column; align-items: center; min-width: 0; } .podium .nm { font-weight: 600; font-size: 13.5px; margin: 7px 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .podium .st { width: 100%; border-radius: 18px 18px 0 0; padding: 12px 4px; background: #5B45D6; } .podium .st b { display: block; font: 700 25px/1.1 var(--display); } .podium .st small { font-size: 12.5px; }
+  .podium .p1 .st { height: 128px; background: var(--me); color: #2B1B00; } .podium .p2 .st { height: 98px; } .podium .p3 .st { height: 78px; background: #46329F; }
+  .podium .gav { background: #fff; color: var(--ink); } .podium .p1 .gav { width: 60px; height: 60px; font-size: 25px; }
+  .gtop { background: var(--card); border-radius: 0 0 22px 22px; overflow: hidden; } .gtop.solo { border-radius: 22px; }
+  .toprow { display: flex; align-items: center; gap: 12px; padding: 13px 16px; } .toprow + .toprow { border-top: 1px solid #3A2C99; }
+  .toprow .pl { width: 24px; font: 700 14px var(--display); color: var(--hint); } .toprow .nm { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .toprow .sc { font: 700 16px var(--display); } .toprow .tm { font-size: 13px; color: var(--hint); min-width: 48px; text-align: right; }
+  .toprow.me { background: var(--me); color: #2B1B00; } .toprow.me .pl, .toprow.me .tm { color: #5C4000; }
+  @media (max-width: 359px) { .gq { font-size: 40px; } .gq.md { font-size: 32px; } .gq.lg { font-size: 25px; } .tiles { gap: 9px; } .tiles button { font-size: 25px; } }
+  @media (max-height: 640px) { .gver .n { width: 104px; height: 104px; font-size: 52px; } .gver .gav.xl { width: 74px; height: 74px; font-size: 30px; } .ops button { height: 50px; } .gexpr { margin: 6px 0 8px; } .gopts button { height: 68px; } .gstage { min-height: 130px; padding: 10px 0; } .tgt { height: 124px; } .tiles { margin-bottom: 14px; } }
   .duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
   .big { position: relative; overflow: hidden; border: 0; text-align: left; border-radius: var(--r-lg); padding: 16px; min-height: 132px; color: var(--text); background: var(--card); cursor: pointer; font: inherit; display: flex; flex-direction: column; justify-content: space-between; }
   .big .t { font: 700 16px/1.2 var(--display); }
@@ -221,6 +341,7 @@
   // ---------- Ikonkalar (chiziqli SVG) ----------
   const svg = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const I = {
+    game: svg('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="18" cy="13.5" r=".9"/>'),
     test: svg('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'),
     video: svg('<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>'),
     trophy: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
@@ -287,10 +408,21 @@
   // ---------- navigatsiya ----------
   function go(screen, ...args) {
     if (quiz && screen !== quizScreen && screen !== resultScreen) stopQuizTimer();
+    stopGameTimers();
     stack.push([screen, args]);
     return render();
   }
   function back() {
+    if (gm && gm.st && gm.st.status === 'playing') {
+      return confirmBox("O'yindan chiqasizmi? Natijangiz hozirgi holatda yakunlanadi.").then(async (ok) => {
+        if (!ok) return;
+        const id = gm.st.id; stopGameTimers(); gm = null;
+        try { await api('/api/game/finish', { play: id }); } catch (e) { /* tarmoq */ }
+        stack.pop(); render();
+      });
+    }
+    if (gm && gm.st && gm.st.status === 'waiting') { const id = gm.st.id; gm = null; api('/api/game/cancel', { play: id }).catch(() => {}); }
+    stopGameTimers();
     if (quiz && quiz.running) {
       return confirmBox("Testdan chiqasizmi? Javoblaringiz saqlanmaydi.").then((ok) => {
         if (!ok) return;
@@ -320,10 +452,16 @@
     bar.querySelectorAll('button').forEach((b) => { b.onclick = () => { haptic(); stack.length = 0; go(tabs[Number(b.dataset.tab)].fn); }; });
   }
 
+  const pageBg = () => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   async function render() {
     const [screen, args] = stack[stack.length - 1];
     if (tg) { stack.length > 1 ? tg.BackButton.show() : tg.BackButton.hide(); tg.MainButton.hide(); }
     drawTabbar(screen);
+    const inGame = [gamesHome, gameRun, gameTopScreen, challengeScreen].includes(screen);
+    if (inGame !== document.body.classList.contains('game')) {
+      document.body.classList.toggle('game', inGame);
+      if (tg && tg.setHeaderColor) { try { tg.setHeaderColor(inGame ? '#1B1169' : pageBg()); tg.setBackgroundColor(inGame ? '#1B1169' : pageBg()); } catch (e) { /* eski versiya */ } }
+    }
     window.scrollTo(0, 0);
     try { await screen(...args); }
     catch (e) { app.innerHTML = `<div class="card center"><p>⚠️ ${h(e.message)}</p><button class="btn sec" data-back>⬅️ Orqaga</button></div>`; bind(); }
@@ -392,6 +530,7 @@
         ${f.tests ? `<button class="big main" data-act="open" data-arg="tests"><span class="chipi">${I.test}</span><div><div class="t">Test ishlash</div><div class="s">Sinflar bo'yicha variantlar</div></div><span class="deco">2+2</span></button>` : ''}
         ${f.videos ? `<button class="big" data-act="open" data-arg="videos"><span class="chipi">${I.video}</span><div><div class="t">Online darslar</div><div class="s">Mavzu va takrorlash testi</div></div><span class="deco">▶</span></button>` : ''}
       </div>
+      ${f.games ? `<button class="gbanner" data-act="open" data-arg="games">${ART.banner}<div class="t">Matematik o'yinlar</div><div class="s">Do'stlaringiz bilan bellashing va reytingda yuqoriga chiqing</div></button>` : ''}
       ${learn ? `<h2>O'qish va natijalar</h2><div class="list">${learn}</div>` : ''}
       ${market ? `<h2>Kitob va o'quv markazlar</h2><div class="list">${market}</div>` : ''}
       ${more ? `<h2>Boshqa</h2><div class="list">${more}</div>` : ''}`;
@@ -407,9 +546,389 @@
     const map = {
       tests: testsCats, videos: videoGroups, rating: ratingScreen, balance: balanceScreen, books: booksScreen, centers: centersScreen,
       teacher: teacherScreen, support: supportScreen, certs: certsScreen, ttcode: ttCodeScreen, pdfs: pdfsScreen, admin: adminScreen,
+      games: gamesHome,
     };
     if (map[k]) return go(map[k]);
   };
+
+  // =====================================================================
+  // 🎮 MATEMATIK O'YINLAR (barcha javoblar va vaqt serverda tekshiriladi)
+  // =====================================================================
+  let gm = null; // joriy o'yin: { st, offset, idx, lock, timers }
+  let gameLevel = (() => { try { return localStorage.getItem('gLevel') || 'easy'; } catch (e) { return 'easy'; } })();
+  const GLV = { easy: ['Oson', '1–2-sinf'], mid: ["O'rta", '3–4-sinf'], hard: ['Qiyin', 'Prezident maktabi'] };
+  // ---------- o'yin rasmlari (SVG) ----------
+  const rocketG = (c, flame = true) => `${flame ? '<path d="M13 18 1 10q4 8 0 16z" fill="#FF8A3D"/><path d="M13 18 6 13q2 5 0 10z" fill="#FFE08A"/>' : ''}<path d="M12 9 7 0h9l9 9zM12 27l-5 9h9l9-9z" fill="${c}"/><path d="M12 8h26q17 2 25 10-8 8-25 10H12q-4-10 0-20z" fill="#fff"/><path d="M47 9.800q10 3 16 8.200-6 5.200-16 8.200 3.500-8.200 0-16.400z" fill="${c}"/><circle cx="34" cy="18" r="5.500" fill="#2A1A8C"/><circle cx="35.500" cy="16.500" r="1.600" fill="#fff"/>`;
+  const rocketSvg = (c) => `<svg viewBox="0 0 64 36" width="42" height="24" aria-hidden="true">${rocketG(c)}</svg>`;
+  const C_ME = '#FFC23D'; const C_OP = '#FF6FA8';
+  const starP = (x, y, r, c) => { let d = ''; for (let i = 0; i < 10; i += 1) { const a = (Math.PI / 5) * i - Math.PI / 2; const q = i % 2 ? r * 0.48 : r; d += `${i ? 'L' : 'M'}${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}`; } return `<path d="${d}z" fill="${c}" stroke="${c}" stroke-width="${r * 0.22}" stroke-linejoin="round"/>`; };
+  const ART = {
+    duel: `<svg class="gsvg" viewBox="0 0 360 168" aria-hidden="true"><circle cx="180" cy="112" r="47" fill="#4A28C6"/><path d="M147 78.500a47 47 0 0 0 0 67A47 47 0 0 0 200 154.500 56 56 0 0 1 147 78.500z" fill="#3F1FB4"/><circle cx="196" cy="98" r="7" fill="#3F1FB4"/><circle cx="184" cy="128" r="5" fill="#3F1FB4"/><circle cx="210" cy="122" r="4" fill="#3F1FB4"/>
+      <path d="M-10 142Q60 128 112 84" stroke="#FFC23D" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/><path d="M370 142Q300 128 248 84" stroke="#FF9CC4" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>
+      <g transform="translate(84 74) rotate(-24) scale(1.35)">${rocketG(C_ME)}</g><g transform="translate(276 74) scale(-1 1) rotate(-24) scale(1.35)">${rocketG(C_OP)}</g>
+      ${starP(180, 40, 19, '#FFFFFF')}<circle cx="40" cy="38" r="3" fill="#BCA9FF"/><circle cx="318" cy="30" r="4" fill="#BCA9FF"/><circle cx="246" cy="22" r="2.500" fill="#fff"/><circle cx="112" cy="22" r="2.500" fill="#fff"/></svg>`,
+    daily: `<svg class="gsvg" viewBox="0 0 180 134" aria-hidden="true"><ellipse cx="90" cy="98" rx="60" ry="13" fill="none" stroke="#FFE3B8" stroke-width="5" transform="rotate(-12 90 98)"/><circle cx="90" cy="97" r="33" fill="#F57A12"/><circle cx="76" cy="88" r="5" fill="#DB6204"/><circle cx="105" cy="112" r="6" fill="#DB6204"/><path d="M31.500 110.500C40 122 80 117 110 106 138 96 152 86 148.500 85.500" fill="none" stroke="#FFE3B8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M71 22h38v14a19 19 0 0 1-38 0z" fill="#FFF3D0"/><path d="M71 26H59q0 16 14 18M109 26h12q0 16-14 18" fill="none" stroke="#FFF3D0" stroke-width="5" stroke-linecap="round"/><path d="M86 53h8v9h9v7H77v-7h9z" fill="#FFF3D0"/>${starP(90, 35, 8, '#F57A12')}</svg>`,
+    target: `<svg class="gsvg" viewBox="0 0 180 134" aria-hidden="true"><circle cx="90" cy="92" r="36" fill="#0FA890"/><circle cx="108" cy="102" r="6" fill="#0B8F7A"/><circle cx="78" cy="112" r="5" fill="#0B8F7A"/><circle cx="82" cy="84" r="4" fill="#0B8F7A"/>
+      <g font-family="Unbounded,Onest,sans-serif" font-weight="700" text-anchor="middle"><g transform="rotate(-9 50 48)"><rect x="29" y="31" width="42" height="42" rx="13" fill="#0B8F7A"/><rect x="29" y="26" width="42" height="42" rx="13" fill="#fff"/><text x="50" y="55" font-size="22" fill="#00302B">8</text></g><g transform="rotate(8 130 48)"><rect x="109" y="31" width="42" height="42" rx="13" fill="#0B8F7A"/><rect x="109" y="26" width="42" height="42" rx="13" fill="#fff"/><text x="130" y="55" font-size="22" fill="#00302B">3</text></g><circle cx="90" cy="36" r="16" fill="#FFC23D"/><path d="M84 30l12 12M96 30 84 42" stroke="#2B1B00" stroke-width="4" stroke-linecap="round"/></g></svg>`,
+    ring: `<svg class="gsvg" viewBox="0 0 236 158" aria-hidden="true"><ellipse cx="118" cy="82" rx="112" ry="27" fill="none" stroke="#7FE9D8" stroke-width="7" transform="rotate(-13 118 82)"/><circle cx="118" cy="79" r="68" fill="#22C7AE"/><circle cx="78" cy="42" r="9" fill="#19B09A"/><circle cx="158" cy="120" r="8" fill="#19B09A"/><circle cx="92" cy="126" r="5" fill="#19B09A"/><path d="M9 107Q36 128 118 107 200 86 227 57" fill="none" stroke="#7FE9D8" stroke-width="7" stroke-linecap="round" opacity="0"/></svg>`,
+    win: `<svg class="gsvg" viewBox="0 0 330 190" aria-hidden="true"><defs><radialGradient id="gwr" gradientUnits="userSpaceOnUse" cx="165" cy="100" r="150"><stop offset=".4" stop-color="#5A3CD6"/><stop offset=".62" stop-color="#5A3CD6" stop-opacity="0"/></radialGradient></defs><g fill="url(#gwr)">${Array.from({ length: 12 }, (_, i) => `<path d="M165 100 156 -70h18z" transform="rotate(${i * 30} 165 100)"/>`).join('')}</g>${starP(165, 102, 66, '#FFC23D')}<path d="M165 48l14 34 -14 20z" fill="#FFE08A"/>
+      <g transform="translate(58 142) rotate(-32) scale(1.050)">${rocketG(C_ME)}</g>${[[46, 40, '#FF6FA8', 20], [92, 20, '#34D399', -30], [252, 26, '#7FE9D8', 40], [292, 66, '#FFC23D', 12], [280, 146, '#FF6FA8', -20], [226, 168, '#34D399', 30], [22, 96, '#7FE9D8', 60]].map(([x, y, c, r]) => `<rect x="${x}" y="${y}" width="14" height="7" rx="2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}</svg>`,
+    lose: `<svg class="gsvg" viewBox="0 0 330 170" aria-hidden="true"><defs><linearGradient id="gfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4430B8"/><stop offset=".3" stop-color="#4430B8" stop-opacity="0"/></linearGradient></defs><circle cx="165" cy="238" r="110" fill="url(#gfl)"/><g transform="translate(142 128) rotate(-90) scale(1.500)">${rocketG(C_ME, false)}</g>${starP(262, 36, 11, '#FFC23D')}<circle cx="60" cy="50" r="4" fill="#C3BAF7"/><circle cx="92" cy="22" r="3" fill="#fff"/></svg>`,
+    draw: `<svg class="gsvg" viewBox="0 0 330 160" aria-hidden="true"><path d="M20 52h210M20 116h210" stroke="#5B4CC0" stroke-width="4" stroke-dasharray="9 9"/><g transform="translate(150 28) scale(1.350)">${rocketG(C_ME)}</g><g transform="translate(150 92) scale(1.350)">${rocketG(C_OP)}</g><path d="M262 18v124" stroke="#fff" stroke-width="7" stroke-dasharray="11 11"/></svg>`,
+    banner: `<svg class="gsvg" viewBox="0 0 168 116" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="138" cy="112" r="58" fill="#FF9A2E"/><circle cx="116" cy="88" r="8" fill="#F57A12"/><circle cx="150" cy="78" r="5" fill="#F57A12"/><path d="M4 98Q34 92 58 62" stroke="#FFC23D" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10" fill="none"/><g transform="translate(46 54) rotate(-28) scale(1.150)">${rocketG(C_ME)}</g>${starP(140, 26, 9, '#fff')}<circle cx="36" cy="24" r="2.500" fill="#C3BAF7"/><circle cx="98" cy="14" r="2" fill="#fff"/></svg>`,
+  };
+  const ini = (n) => h(String(n || '?').replace(/^[^\p{L}]+/u, '').slice(0, 1).toUpperCase() || '?');
+  const isRec = (op) => op && (op.kind === 'ghost' || op.kind === 'challenge');
+  function stopGameTimers() {
+    if (!gm) return;
+    (gm.timers || []).forEach((t) => clearInterval(t));
+    gm.timers = [];
+  }
+  const srvNow = () => Date.now() + (gm ? gm.offset : 0);
+  const lvlChips = () => `<div class="lvl">${Object.entries(GLV).map(([k, [n, hnt]]) => `<button class="${k === gameLevel ? 'on' : ''}" data-act="glv" data-arg="${k}">${n}<small>${hnt}</small></button>`).join('')}</div>`;
+
+  async function gamesHome() {
+    const d = await api('/api/game/info');
+    const pip = `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${starP(10, 10.5, 7.5, C_ME)}</svg>`;
+    const fuel = d.freeLeft === null ? '<b>Bepul</b>admin uchun'
+      : d.freeLeft > 0 ? `<div class="pips">${pip.repeat(Math.min(5, d.freeLeft))}</div>${d.freeLeft} ta bepul o'yin`
+        : `<b>${money(d.price)}</b>bitta o'yin`;
+    const done = d.dailyDone.includes(gameLevel);
+    app.innerHTML = `<div class="ghead"><h1>Matematik o'yinlar</h1><div class="gfuel">${fuel}</div></div>
+      ${lvlChips()}
+      <button class="gcard duel" data-act="gduel">${ART.duel}<div class="t">Tezkor hisob dueli</div><div class="s">Raqibingiz bilan bir xil 10 ta misol. Kim marraga birinchi yetadi?</div>
+        <div class="row2"><span>${d.week.win + d.week.lose + d.week.draw ? `Shu hafta ${d.week.win} g'alaba, ${d.week.lose} mag'lubiyat` : 'Birinchi duelingizni boshlang'}</span><span class="go">O'ynash</span></div></button>
+      <div class="gpair">
+        <button class="gcard daily" data-act="gdaily" ${done ? 'disabled' : ''}>${ART.daily}<div class="t">Kunlik turnir</div><div class="s">${done ? 'Bugun qatnashdingiz. Ertaga yangi turnir!' : '60 soniyada nechta misol yecha olasiz?'}</div></button>
+        <button class="gcard target" data-act="gtarget">${ART.target}<div class="t">Sonlar jangi</div><div class="s">Sonlarni birlashtirib, nishonga yeting</div></button>
+      </div>
+      <button class="btn sec" data-act="gtop">Reytinglar</button>`;
+    actions.glv = (k) => { gameLevel = k; try { localStorage.setItem('gLevel', k); } catch (e) { /* yo'q */ } gamesHome(); };
+    const start = (path, label) => async (a, el) => {
+      const lv = GLV[gameLevel][0];
+      if (d.freeLeft === 0 && !(await confirmBox(`${label} (${lv}).\n\nBalansingizdan ${money(d.price)} yechiladi. Boshlaymizmi?`))) return;
+      try { const st = await api(path, { level: gameLevel }); go(gameRun, st); } catch (e) { gameErr(e); }
+    };
+    actions.gduel = start('/api/game/duel/find', 'Tezkor hisob dueli');
+    actions.gdaily = start('/api/game/daily/start', 'Kunlik turnir');
+    actions.gtarget = start('/api/game/target/start', 'Sonlar jangi');
+    actions.gtop = () => go(gameTopScreen, 'daily');
+    bind();
+  }
+
+  function gameErr(e) {
+    if (e.code === 'nofunds') {
+      return confirmBox(`${e.message}\n\nBalansni to'ldirasizmi?`).then((ok) => ok && go(topupScreen));
+    }
+    toast(e.message);
+  }
+
+  // O'yin ekrani: holatga qarab (kutish → 3-2-1 → o'yin → natija)
+  function gameRun(st) {
+    gm = { st, offset: st.now - Date.now(), idx: (st.answered || []).length, lock: false, timers: [], tiles: null };
+    drawGame();
+  }
+
+  function applyState(st) {
+    if (!gm || gm.st.id !== st.id) return;
+    const prev = gm.st.status; const prevRes = gm.st.result;
+    gm.st = st; gm.offset = st.now - Date.now();
+    if (st.kind !== 'target') gm.idx = Math.max(gm.idx, (st.answered || []).length);
+    if (prev !== st.status || (st.status === 'finished' && st.result !== prevRes)) drawGame();
+    else if (st.status === 'playing') drawBars();
+  }
+
+  function poll(ms) {
+    const t = setInterval(async () => {
+      if (!gm) return clearInterval(t);
+      try { applyState(await api(`/api/game/state?play=${gm.st.id}`)); } catch (e) { /* tarmoq */ }
+    }, ms);
+    gm.timers.push(t);
+  }
+
+  function drawGame() {
+    if (!gm) return;
+    stopGameTimers();
+    const st = gm.st;
+    if (st.status === 'waiting') {
+      const left = Math.max(1, Math.ceil((12000 - (st.waited || 0)) / 1000));
+      const wt = document.getElementById('gwait');
+      if (wt) wt.textContent = left; // aylanma animatsiya uzilmasin — faqat soniyani yangilaymiz
+      else app.innerHTML = `<div class="gscreen"><div class="gstage"><div class="gradar"><div class="o o1"><span style="width:26px;height:26px;background:#FF6FA8;left:24px;top:24px"></span><span style="width:14px;height:14px;background:#22C7AE;right:8px;bottom:62px"></span></div><div class="o o2"><span style="width:18px;height:18px;background:#FF9A2E;right:12px;top:14px"></span></div><div class="gav xl">${ini(ME.user.first_name)}</div></div>
+        <h1 style="margin:26px 0 8px">Raqib qidirilmoqda</h1><p class="muted" style="max-width:290px">Hech kim topilmasa, <b id="gwait" style="color:#fff">${left}</b> soniyadan keyin boshqa o'quvchining yozib olingan o'yini bilan bellashasiz.</p></div>
+        <button class="btn sec push" data-act="gcancel">Bekor qilish</button></div>`;
+      actions.gcancel = async () => { const id = st.id; gm = null; try { await api('/api/game/cancel', { play: id }); } catch (e) { /* */ } back(); };
+      bind(); poll(1000); return;
+    }
+    if (st.status === 'countdown') {
+      const op = st.opponent;
+      const gname = st.kind === 'daily' ? 'Kunlik turnir' : 'Sonlar jangi';
+      app.innerHTML = `<div class="gscreen"><div class="gver">
+        <div class="p"><div class="gav xl">${ini(ME.user.first_name)}</div><b>${h(ME.user.first_name)}</b></div>
+        <div class="n" id="gcd">3</div>
+        <div class="p">${op ? `<div class="gav op xl">${ini(op.name)}</div><b>${h(op.name)}</b>${isRec(op) ? "<small>yozib olingan o'yin</small>" : ''}` : `<b>${gname}</b><small>${st.kind === 'daily' ? "60 soniya, iloji boricha ko'p misol" : 'Barcha sonlardan foydalanib nishonga yeting'}</small>`}</div>
+      </div></div>`;
+      const t = setInterval(() => {
+        const left = st.startAt - srvNow();
+        const el = document.getElementById('gcd');
+        if (left <= 0) { clearInterval(t); gm.st = { ...st, status: 'playing' }; return drawGame(); }
+        const n = String(Math.min(3, Math.ceil(left / 1000)));
+        if (el && el.textContent !== n) { el.textContent = n; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); haptic(); }
+      }, 150);
+      gm.timers.push(t); return;
+    }
+    if (st.status === 'finished') return drawResult();
+    // playing
+    if (st.kind === 'target') return drawTarget();
+    return drawQuestion();
+  }
+
+  // Poyga yo'lagi: har bir javob raketani bir qadam oldinga suradi, hisob — to'g'ri javoblar
+  function raceData() {
+    const st = gm.st;
+    const total = (st.kind === 'target' ? st.puzzles : st.questions).length;
+    const ans = st.answered || [];
+    const op = st.opponent;
+    return { me: ans.length / total, meOk: ans.filter((a) => a.ok).length, op: op ? op.answered / total : null, opOk: op ? op.correct : 0 };
+  }
+  const at = (f) => `calc((100% - 34px) * ${Math.min(1, f).toFixed(3)})`;
+  function barsHtml() {
+    const r = raceData(); const op = gm.st.opponent; const p = gm.pos || { me: 0, op: 0 };
+    const lane = (cls, name, f, ok, c) => `<div class="lane ${cls}"><span class="nm">${h(name)}</span><span class="trk"><i style="width:${at(f)}"></i><span class="rk" style="left:${at(f)}">${rocketSvg(c)}</span></span><span class="sc">${ok}</span></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(drawBars)); // eski joydan yangisiga silliq uchadi
+    return `<div><div class="race" id="gbars">${lane('me', 'Siz', p.me, r.meOk, C_ME)}${op ? lane('op', op.name, p.op, r.opOk, C_OP) : ''}</div>
+      <div class="gtime" id="gtime"><span id="gtimer">0:00</span><div class="tb"><i id="gtb"></i></div></div></div>`;
+  }
+  function drawBars() {
+    const el = document.getElementById('gbars'); if (!el || !gm) return;
+    const r = raceData();
+    for (const k of ['me', 'op']) {
+      const l = el.querySelector(`.lane.${k}`); if (!l) continue;
+      l.querySelector('i').style.width = at(r[k]); l.querySelector('.rk').style.left = at(r[k]);
+      l.querySelector('.sc').textContent = k === 'me' ? r.meOk : r.opOk;
+    }
+    gm.pos = { me: r.me, op: r.op || 0 };
+  }
+  function gtick() {
+    if (!gm) return;
+    const left = gm.st.startAt + gm.st.limit - srvNow();
+    const el = document.getElementById('gtimer');
+    if (el) {
+      const s = Math.max(0, Math.ceil(left / 1000));
+      el.textContent = `${Math.floor(s / 60)}:${pad(s % 60)}`;
+      document.getElementById('gtb').style.width = `${Math.max(0, Math.min(100, (left / gm.st.limit) * 100))}%`;
+      document.getElementById('gtime').classList.toggle('low', left < 10000);
+    }
+    if (left <= 0 && !gm.finishing) gameFinish();
+  }
+  async function gameFinish() {
+    if (!gm || gm.finishing) return;
+    gm.finishing = true;
+    try { const st = await api('/api/game/finish', { play: gm.st.id }); gm.finishing = false; gm.st = st; drawGame(); } catch (e) { gm.finishing = false; toast(e.message); }
+  }
+  function startPlayingTimers() {
+    gm.timers.push(setInterval(gtick, 250));
+    if (gm.st.opponent && gm.st.opponent.kind === 'live') poll(1500);
+    else if (gm.st.opponent) gm.timers.push(setInterval(async () => { try { applyState(await api(`/api/game/state?play=${gm.st.id}`)); } catch (e) { /* */ } }, 2000));
+    gtick();
+  }
+
+  function drawQuestion() {
+    stopGameTimers();
+    const st = gm.st;
+    const q = st.questions[gm.idx];
+    if (!q) return gameFinish();
+    // Noma'lum son misol ichida bo'lsa («? + 9 = 12») oxiriga «= ?» qo'shilmaydi
+    const full = q.text.includes('?') ? q.text : `${q.text} = ?`;
+    let streak = 0;
+    for (const a of (st.answered || []).slice().sort((x, y) => y.i - x.i)) { if (!a.ok) break; streak += 1; }
+    app.innerHTML = `<div class="gscreen">${barsHtml()}
+      <div class="gstage"><div class="cnt">${gm.idx + 1}-misol, jami ${st.questions.length} ta</div>
+        <div class="gq ${full.length > 14 ? 'lg' : full.length > 10 ? 'md' : ''}">${h(full).replace('?', '<span class="slot" id="gslot">?</span>')}</div>
+        <div class="combo">${streak >= 3 ? `Ketma-ket ${streak} ta to'g'ri!` : ''}</div></div>
+      <div class="gopts">${q.options.map((o, i) => `<button data-act="gans" data-arg="${i}">${o}</button>`).join('')}</div></div>`;
+    actions.gans = async (i, el) => {
+      if (gm.lock) return;
+      gm.lock = true;
+      const btns = app.querySelectorAll('.gopts button');
+      const qi = gm.idx; // shu savol indeksi (so'rov vaqtida holat yangilansa ham adashmaslik uchun)
+      try {
+        const r = await api('/api/game/answer', { play: st.id, i: qi, c: Number(i) });
+        if (r.ok === null) {
+          gm.lock = false;
+          if (r.answeredCount != null) gm.idx = r.answeredCount;
+          applyState(await api(`/api/game/state?play=${st.id}`));
+          return gm && gm.st.status === 'playing' ? drawQuestion() : undefined;
+        }
+        if (r.timeUp || (r.done && r.state && !r.ok && r.ok !== false)) { gm.st = r.state; gm.lock = false; return drawGame(); }
+        el.classList.add(r.ok ? 'ok' : 'no');
+        const slot = document.getElementById('gslot');
+        if (slot) { slot.textContent = q.options[i]; slot.classList.add(r.ok ? 'ok' : 'no'); }
+        if (!r.ok && btns[r.correct]) btns[r.correct].classList.add('ok');
+        haptic(r.ok ? 'light' : 'heavy');
+        if (!(gm.st.answered || []).some((a) => a.i === qi)) gm.st.answered = [...(gm.st.answered || []), { i: qi, ok: r.ok }];
+        drawBars();
+        setTimeout(() => {
+          gm.lock = false;
+          if (r.done) { gm.st = r.state; return drawGame(); }
+          gm.idx = Math.max(gm.idx, qi + 1); drawQuestion();
+        }, r.ok ? 260 : 650);
+      } catch (e) { gm.lock = false; toast(e.message); }
+    };
+    bind();
+    startPlayingTimers();
+  }
+
+  // 🧩 Sonlar jangi: plitkalarni tanlash → amal → plitka
+  function drawTarget() {
+    stopGameTimers();
+    const st = gm.st;
+    const solved = new Set((st.answered || []).map((a) => a.i));
+    if (gm.pi == null || solved.has(gm.pi)) {
+      const order = st.puzzles.map((_, i) => i);
+      const start = gm.pi == null ? 0 : gm.pi + 1;
+      gm.pi = [...order.slice(start), ...order.slice(0, start)].find((i) => !solved.has(i));
+      gm.tiles = null;
+    }
+    if (gm.pi == null) return gameFinish();
+    const p = st.puzzles[gm.pi];
+    if (!gm.tiles) gm.tiles = { vals: p.nums.slice(), used: new Set(), steps: [], selA: null, op: null };
+    const T = gm.tiles;
+    const live = T.vals.map((v, i) => ({ v, i })).filter((x) => !T.used.has(x.i));
+    const OP = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+    const expr = T.selA === null
+      ? `<p>${T.steps.length ? 'Davom eting — barcha sonlar ishlatilsin' : 'Sonni, keyin amalni, keyin ikkinchi sonni bosing'}</p>`
+      : `<span class="f">${T.vals[T.selA]}</span><span class="${T.op ? 'f' : ''}">${T.op ? OP[T.op] : ''}</span><span></span>`;
+    app.innerHTML = `<div class="gscreen">${barsHtml()}
+      <div class="gstage" style="padding-bottom:0"><div class="tgt">${ART.ring}<div class="n ${p.target > 99 ? 'w3' : ''}">${p.target}</div></div>
+        <div class="gexpr">${expr}</div></div>
+      <div class="tiles" id="gtiles">${live.map((x) => `<button class="${T.selA === x.i ? 'sel' : ''} ${x.i >= p.nums.length ? 'made' : ''}" data-act="gtile" data-arg="${x.i}">${x.v}</button>`).join('')}</div>
+      <div class="ops">${p.ops.concat(['+', '-', '*', '/'].filter((o) => !p.ops.includes(o))).map((o) => `<button class="${T.op === o ? 'sel' : ''}" data-act="gop" data-arg="${o}" ${p.ops.includes(o) ? '' : 'disabled'}>${OP[o]}</button>`).join('')}</div>
+      <div class="gbtns"><button class="btn sec" data-act="gundo">Qaytarish</button><button class="btn sec" data-act="gskip">Boshqa jumboq</button></div></div>`;
+    actions.gtile = (i) => {
+      i = Number(i);
+      if (T.selA === null || T.op === null) { T.selA = T.selA === i ? null : i; return drawTarget(); }
+      if (i === T.selA) { T.selA = null; T.op = null; return drawTarget(); }
+      const a = T.vals[T.selA]; const b = T.vals[i];
+      let v = null;
+      if (T.op === '+') v = a + b; else if (T.op === '*') v = a * b;
+      else if (T.op === '-') { if (a - b < 0) return toast('Kattadan kichikni ayiring'); v = a - b; }
+      else if (T.op === '/') { if (!b || a % b) return toast("Bo'linmaydi — butun son chiqishi kerak"); v = a / b; }
+      T.steps.push([T.selA, T.op, i]); T.used.add(T.selA); T.used.add(i); T.vals.push(v); T.selA = null; T.op = null;
+      haptic();
+      if (T.steps.length === p.nums.length - 1) return checkTarget(v === p.target);
+      drawTarget();
+    };
+    actions.gop = (o) => { if (T.selA === null) return toast('Avval sonni tanlang'); T.op = T.op === o ? null : o; drawTarget(); };
+    actions.gundo = () => {
+      const s = T.steps.pop(); if (!s) return;
+      T.vals.pop(); T.used.delete(s[0]); T.used.delete(s[2]); T.selA = null; T.op = null; drawTarget();
+    };
+    actions.gskip = () => { gm.tiles = null; const cur = gm.pi; const order = st.puzzles.map((_, i) => i); gm.pi = [...order.slice(cur + 1), ...order.slice(0, cur + 1)].find((i) => !solved.has(i) && i !== cur); if (gm.pi == null) gm.pi = cur; drawTarget(); };
+    bind();
+    startPlayingTimers();
+  }
+  async function checkTarget(good) {
+    const T = gm.tiles;
+    if (!good) {
+      haptic('heavy');
+      drawTarget();
+      const el2 = document.getElementById('gtiles'); if (el2) el2.classList.add('shake');
+      toast("Nishon chiqmadi — qaytadan urinib ko'ring");
+      return setTimeout(() => { if (gm && gm.tiles === T) { gm.tiles = null; drawTarget(); } }, 700);
+    }
+    try {
+      const r = await api('/api/game/solve', { play: gm.st.id, i: gm.pi, steps: T.steps });
+      if (r.done && r.state) { gm.st = r.state; return drawGame(); }
+      if (r.ok) { toast('Zo\'r!'); haptic('medium'); gm.st.answered = [...(gm.st.answered || []), { i: gm.pi, ok: true }]; }
+      gm.tiles = null; drawTarget();
+    } catch (e) { toast(e.message); }
+  }
+
+  function drawResult() {
+    const st = gm.st;
+    // «Orqaga» qaytilganda o'yin qaytadan boshlanmasin — ekran tarixida yakuniy holatni saqlaymiz
+    if (stack.length && stack[stack.length - 1][0] === gameRun) stack[stack.length - 1][1] = [st];
+    const op = st.opponent;
+    const isDuel = st.kind === 'duel' || st.kind === 'challenge';
+    const total = st.kind === 'target' ? (st.puzzles || []).length : (st.questions || []).length;
+    const wait = isDuel && !st.result;
+    if (wait) poll(1500);
+    const fin = st.opponentFinal || (op ? { correct: op.correct } : null);
+    const [art, title, sub] = wait ? [ART.draw, "Raqib hali o'ynayapti", 'U tugatishi bilan natija chiqadi']
+      : isDuel ? {
+        win: [ART.win, "G'alaba!", fin && fin.correct === st.correct ? 'Hisob teng, lekin siz tezroq edingiz' : "Raqibingizdan ko'proq to'g'ri topdingiz"],
+        lose: [ART.lose, "Yana bir urinib ko'ring", fin && fin.correct === st.correct ? 'Hisob teng, raqib biroz tezroq edi' : `${fin ? fin.correct - st.correct : ''} ta misol yetmadi`],
+        draw: [ART.draw, 'Durang!', 'Kuchlaringiz teng ekan'],
+      }[st.result]
+        : [st.correct ? ART.win : ART.lose, st.kind === 'daily' ? 'Turnir yakunlandi' : st.correct === total ? 'Hammasini yechdingiz!' : 'Vaqt tugadi', st.kind === 'daily' ? '' : 'Bugungi eng yaxshi natijangiz reytingga tushadi'];
+    const ans = st.answered || [];
+    const n = st.kind === 'daily' ? ans.length : total;
+    const dots = st.kind === 'target' ? '' : `<div class="gdots">${Array.from({ length: n }, (_, i) => { const a = ans.find((x) => x.i === i); return `<i class="${a ? (a.ok ? 'ok' : 'no') : ''}"></i>`; }).join('')}</div>`;
+    app.innerHTML = `<div class="gscreen"><div class="gres">${art}<div class="t">${title}</div><div class="sub">${sub}</div>
+        ${isDuel && fin ? `<div class="gboard"><div class="p"><span class="gav">${ini(ME.user.first_name)}</span><span>Siz</span></div><div class="num">${st.correct}<em>:</em>${fin.correct}</div><div class="p"><span class="gav op">${ini(op ? op.name : '?')}</span><span>${h(op ? op.name : 'Raqib')}</span></div></div>`
+    : `<div class="gbig">${st.correct}<small> ${st.kind === 'target' ? 'jumboq' : "to'g'ri"}</small></div>`}
+        ${dots}
+        <div class="gfacts"><div><b>${(st.time_ms / 1000).toFixed(1)} s</b>vaqtingiz</div>${isDuel && fin && fin.time_ms && !wait ? `<div><b>${(fin.time_ms / 1000).toFixed(1)} s</b>raqib vaqti</div>` : ''}${st.rank ? `<div><b>${st.rank.place}-o'rin</b>${st.rank.total} kishi ichida</div>` : ''}<div><b>${GLV[st.level][0]}</b>daraja</div></div>
+      </div>
+      <div class="gbtns push">
+        ${isDuel && st.result ? "<button class=\"btn w\" data-act=\"gshare\">Do'stimni chaqiraman</button>" : ''}
+        <button class="btn ${isDuel && st.result ? 'sec' : 'w'}" data-act="gagain">Yana o'ynash</button>
+        <button class="btn sec ${isDuel && st.result ? '' : 'w'}" data-act="gtop">Reyting</button>
+      </div></div>`;
+    actions.gagain = () => { gm = null; stack.pop(); if (stack.length && stack[stack.length - 1][0] === gamesHome) return render(); stack.length = 0; stack.push([homeScreen, []]); go(gamesHome); };
+    actions.gtop = () => go(gameTopScreen, st.kind === 'challenge' ? 'duel' : st.kind, st.level);
+    actions.gshare = async () => {
+      try {
+        const r = await api('/api/game/share', { play: st.id });
+        if (tg && tg.switchInlineQuery && tg.isVersionAtLeast && tg.isVersionAtLeast('6.7')) {
+          try { tg.switchInlineQuery(`gc_${r.code}`, ['users', 'groups']); return; } catch (e) { /* eski versiya */ }
+        }
+        const url = `https://t.me/share/url?url=${encodeURIComponent(r.link)}&text=${encodeURIComponent(`⚔️ Men matematik duelda ${r.correct} ta to'g'ri topdim. Meni yenga olasanmi?`)}`;
+        tg ? tg.openTelegramLink(url) : openLink(url);
+      } catch (e) { toast(e.message); }
+    };
+    bind();
+    if (isDuel && st.result === 'win') haptic('heavy');
+  }
+
+  async function gameTopScreen(kind = 'daily', level = gameLevel) {
+    const d = await api(`/api/game/top?kind=${kind}&level=${level}`);
+    const unit = kind === 'duel' ? "g'alaba" : kind === 'target' ? 'jumboq' : "to'g'ri";
+    const top3 = d.rows.length >= 3 ? d.rows.slice(0, 3) : [];
+    const rest = d.rows.slice(top3.length);
+    const pod = (r, k) => `<div class="p p${k}"><span class="gav">${ini(r.name)}</span><span class="nm">${r.me ? 'Siz' : h(r.name)}</span><div class="st"><b>${r.score}</b><small>${unit}</small></div></div>`;
+    app.innerHTML = `<h1>Reytinglar</h1>
+      <div class="gtabs">${[['daily', 'Kunlik turnir'], ['target', 'Sonlar jangi'], ['duel', 'Hafta duellari']].map(([k, n]) => `<button class="${k === kind ? 'on' : ''}" data-act="tk" data-arg="${k}">${n}</button>`).join('')}</div>
+      <div class="lvl">${Object.entries(GLV).map(([k, [n, hnt]]) => `<button class="${k === level ? 'on' : ''}" data-act="tl" data-arg="${k}">${n}<small>${hnt}</small></button>`).join('')}</div>
+      ${top3.length ? `<div class="podium">${pod(top3[1], 2)}${pod(top3[0], 1)}${pod(top3[2], 3)}</div>` : ''}
+      ${rest.length ? `<div class="gtop ${top3.length ? '' : 'solo'}">${rest.map((r, i) => `<div class="toprow ${r.me ? 'me' : ''}"><span class="pl">${i + 1 + top3.length}</span><span class="nm">${r.me ? 'Siz' : h(r.name)}</span><span class="sc">${r.score}</span>${r.time_ms ? `<span class="tm">${(r.time_ms / 1000).toFixed(1)} s</span>` : ''}</div>`).join('')}</div>` : ''}
+      ${d.rows.length ? '' : `<div class="empty">${kind === 'duel' ? "Bu hafta hali g'alabalar yo'q." : "Bugun hali hech kim o'ynamadi."} Birinchi bo'ling!</div>`}`;
+    actions.tk = (k) => gameTopScreen(k, level);
+    actions.tl = (l) => gameTopScreen(kind, l);
+    bind();
+  }
+
+  // Do'st chaqiruvi (startapp=gc_<kod>)
+  async function challengeScreen(code) {
+    const d = await api(`/api/game/challenge?code=${encodeURIComponent(code)}`);
+    if (d.own) {
+      app.innerHTML = `<div class="gscreen"><div class="gres">${ART.duel}<div class="t">Bu sizning chaqiruvingiz</div><p class="sub">Havolani do'stlaringizga yuboring. Ular xuddi shu misollarni yechadi, natija botda sizga keladi.</p></div><button class="btn push" data-act="ghome">O'yinlarga o'tish</button></div>`;
+      actions.ghome = () => { stack.length = 0; stack.push([homeScreen, []]); go(gamesHome); };
+      return bind();
+    }
+    app.innerHTML = `<div class="gscreen"><div class="gres">${ART.duel}<div class="t">${h(d.name)} sizni duelga chaqirdi</div>
+        <p class="sub">10 ta misoldan <b style="color:#fff">${d.correct}</b> tasini to'g'ri topgan. Siz yenga olasizmi?</p>
+        <div class="gfacts"><div><b>${GLV[d.level][0]}</b>daraja</div><div><b>${d.freeLeft === null || d.freeLeft > 0 ? 'Bepul' : money(d.price)}</b>${d.freeLeft ? `yana ${d.freeLeft} ta bor` : d.freeLeft === null ? 'admin uchun' : 'balansdan'}</div></div></div>
+      <div class="gbtns push"><button class="btn w" data-act="gacc">Qabul qilaman</button><button class="btn sec w" data-act="ghome">Boshqa o'yinlar</button></div></div>`;
+    actions.gacc = async () => {
+      if (d.freeLeft === 0 && !(await confirmBox(`Balansingizdan ${money(d.price)} yechiladi. Boshlaymizmi?`))) return;
+      try { const st = await api('/api/game/duel/challenge', { code }); go(gameRun, st); } catch (e) { gameErr(e); }
+    };
+    actions.ghome = () => { stack.length = 0; stack.push([homeScreen, []]); go(gamesHome); };
+    bind();
+  }
 
   // ---------- Testlar ----------
   async function testsCats() {
@@ -1737,7 +2256,14 @@
   // Bosh sahifa ostida shu test/dars sahifasi ochiladi; «Orqaga» bosh sahifaga qaytaradi.
   // To'lov hisobga olinadi: sotib olinmagan pullik testda «Sotib olish», aks holda «Testni boshlash».
   async function openStartParam() {
-    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('tgWebAppStartParam') || '';
+    const qs = new URLSearchParams(location.search);
+    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || qs.get('tgWebAppStartParam') || (qs.get('screen') === 'games' ? 'games' : '');
+    const gc = /^gc_([a-f0-9]{6,20})$/i.exec(sp); // o'yin: do'st chaqiruvi
+    if ((gc || sp === 'games') && sessionStorageGet('sp_done') !== sp) {
+      sessionStorageSet('sp_done', sp);
+      if (!ME.features.games) return toast("O'yinlar bo'limi vaqtincha o'chirilgan");
+      return gc ? go(challengeScreen, gc[1]) : go(gamesHome);
+    }
     const tc = /^tt_([a-f0-9]{6,20})$/i.exec(sp); // o'qituvchi testi
     if (tc && sessionStorageGet('sp_done') !== sp) {
       sessionStorageSet('sp_done', sp);

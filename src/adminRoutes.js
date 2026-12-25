@@ -10,7 +10,7 @@ const {
   now, DAY, esc, money, fmtDate, getUser, getSetting, setSetting, isOn, isAdmin, addBalance, sleep, ITEM_TABLE,
 } = require('./utils');
 
-const TX_NAMES = { referral: "Do'st taklifi", welcome: 'Start bonusi', admin: "To'ldirish / admin", purchase: 'Xarid', book: "Kitob e'loni", center: "Markaz e'loni", teacher: "O'qituvchi testi" };
+const TX_NAMES = { referral: "Do'st taklifi", welcome: 'Start bonusi', admin: "To'ldirish / admin", purchase: 'Xarid', book: "Kitob e'loni", center: "Markaz e'loni", teacher: "O'qituvchi testi", game: "Matematik o'yin" };
 
 module.exports = (h) => {
   const { ApiError, wlog, fileUrl, bot, qCount } = h;

@@ -173,6 +173,25 @@ function createBot(token) {
     return ctx.reply("📱 Mini ilovani ochish uchun pastdagi tugmani bosing.\n\nYoki chat pastidagi chap burchakdagi «📱 Ilova» tugmasidan ham ochish mumkin.",
       Markup.inlineKeyboard([[Markup.button.webApp('📱 Mini ilovani ochish', WEBAPP_URL)]]));
   });
+  // 🎮 Matematik o'yinlar — mini ilovada ochiladi
+  menu(BTN.GAMES, async (ctx) => {
+    const { WEBAPP_URL } = require('./config');
+    const { Markup } = require('telegraf');
+    if (!WEBAPP_URL) return showMainMenu(ctx, "🎮 O'yinlar mini ilovada ishlaydi, u hozircha sozlanmagan.");
+    const { getNum } = require('./utils');
+    const free = await getNum('game_free_count');
+    const price = await getNum('game_price');
+    const url = `${WEBAPP_URL}${WEBAPP_URL.includes('?') ? '&' : '?'}screen=games`;
+    return ctx.reply(
+      "🎮 <b>Matematik o'yinlar</b>\n\n" +
+      "⚔️ <b>Tezkor hisob dueli</b> — raqib bilan bir xil misollar, kim tez va to'g'ri?\n" +
+      "🏆 <b>Kunlik turnir</b> — hamma uchun bir xil misollar, bugungi TOP-20\n" +
+      "🧩 <b>Sonlar jangi</b> — sonlarni birlashtirib nishon songa yeting\n\n" +
+      "Darajalar: Oson (1–2-sinf), O'rta (3–4-sinf), Qiyin (Prezident maktablari).\n\n" +
+      `🎁 Dastlabki <b>${free} ta o'yin bepul</b>, keyin har biri ${require('./utils').money(price)} (balansdan).`,
+      { parse_mode: 'HTML', ...Markup.inlineKeyboard([[Markup.button.webApp("🎮 O'yinlarni ochish", url)]]) },
+    );
+  });
   require('./handlers/admin').register(deps);
   require('./handlers/adminAds').register(deps);
 

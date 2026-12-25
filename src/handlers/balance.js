@@ -7,7 +7,7 @@ const { showMainMenu } = require('../menu');
 
 const refLink = (ctx) => `https://t.me/${ctx.botInfo.username}?start=ref_${ctx.from.id}`;
 
-const TX_NAMES = { referral: '👥 Taklif bonusi', welcome: '🎁 Start bonusi', admin: '💳 Admin', purchase: '🛒 Xarid', book: "📚 Kitob e'loni", center: "🏫 Markaz e'loni", teacher: "👨‍🏫 O'qituvchi testi" };
+const TX_NAMES = { referral: '👥 Taklif bonusi', welcome: '🎁 Start bonusi', admin: '💳 Admin', purchase: '🛒 Xarid', book: "📚 Kitob e'loni", center: "🏫 Markaz e'loni", teacher: "👨‍🏫 O'qituvchi testi", game: "🎮 Matematik o'yin" };
 
 function register({ bot, menu, states, deepLinks }) {
   const balanceView = async (ctx, edit) => {

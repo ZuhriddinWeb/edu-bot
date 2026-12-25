@@ -209,6 +209,24 @@ async function answerInline(ctx) {
         });
       }
     }
+    m = /^gc_([a-f0-9]{6,20})$/i.exec(q); // 🎮 o'yin: do'stni duelga chaqirish
+    if (m) {
+      const p = await db('game_plays').where({ code: m[1].toLowerCase() }).first();
+      if (p && p.finished_at) {
+        const u = await db('users').where({ tg_id: p.user_tg }).first();
+        const name = u ? `${u.first_name || ''}`.trim() : '';
+        const lv = { easy: 'Oson', mid: "O'rta", hard: 'Qiyin' }[p.level] || '';
+        results.push({
+          type: 'article', id: `gc_${p.code}`, title: '⚔️ Do\'stni matematik duelga chaqirish',
+          description: `${p.correct} ta to'g'ri · ${lv} daraja`,
+          input_message_content: {
+            message_text: `⚔️ <b>Matematik duel!</b>\n\n${esc(name)} 10 ta misoldan <b>${p.correct}</b> tasini to'g'ri yechdi (${lv} daraja).\n\nSiz uni yenga olasizmi? 👇`,
+            parse_mode: 'HTML',
+          },
+          reply_markup: { inline_keyboard: [[{ text: '⚔️ Qabul qilaman', url: `https://t.me/${bot}?startapp=gc_${p.code}` }]] },
+        });
+      }
+    }
     m = /^(tv|tp)_(\d+)$/.exec(q);
     if (m) {
       const type = m[1] === 'tv' ? 'variant' : 'topic';

@@ -414,6 +414,9 @@ const routes = {
 const extra = require('./webappRoutes')({ ApiError, need, wlog, fileUrl, bot: () => botRef, qCount });
 Object.assign(routes, extra.routes);
 // Admin panel (faqat ADMIN_IDS)
+// 🎮 Matematik o'yinlar
+Object.assign(routes, require('./gameRoutes')({ ApiError, need, wlog, bot: () => botRef }).routes);
+
 const admin = require('./adminRoutes')({ ApiError, wlog, fileUrl, bot: () => botRef, qCount });
 Object.assign(routes, admin.routes);
 
