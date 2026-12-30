@@ -237,6 +237,49 @@ async function migrate() {
     t.bigInteger('created_at');
   });
 
+  // ♟ Shaxmat / shashka: ikki o'quvchi o'rtasidagi o'yinlar
+  await createIfMissing('board_games', (t) => {
+    t.increments('id');
+    t.string('game', 10).notNullable(); // chess | draughts
+    t.string('mode', 8).notNullable(); // rand | friend
+    t.string('code', 16).notNullable().unique();
+    t.string('status', 8).notNullable().index(); // waiting | live | done | cancel | moved
+    t.bigInteger('host_tg').notNullable().index();
+    t.bigInteger('guest_tg'); // qayta bellashuv: faqat shu o'quvchi kira oladi
+    t.bigInteger('white_tg').index();
+    t.bigInteger('black_tg').index();
+    t.text('moves');
+    t.integer('n').notNullable().defaultTo(0); // yurishlar soni
+    t.integer('w_ms').notNullable().defaultTo(0);
+    t.integer('b_ms').notNullable().defaultTo(0);
+    t.bigInteger('turn_at');
+    t.bigInteger('w_seen'); // oxirgi so'rov vaqti (kutishda — chaqirgan o'quvchiniki)
+    t.bigInteger('b_seen');
+    t.integer('offer').notNullable().defaultTo(0); // durang taklifi: 1 | -1
+    t.integer('w_off').notNullable().defaultTo(-99);
+    t.integer('b_off').notNullable().defaultTo(-99);
+    t.integer('result'); // 1 | -1 | 0
+    t.string('why', 12);
+    t.integer('rated').notNullable().defaultTo(0);
+    t.integer('w_delta').notNullable().defaultTo(0);
+    t.integer('b_delta').notNullable().defaultTo(0);
+    t.string('day', 10);
+    t.integer('next_id'); // qayta bellashuv
+    t.bigInteger('created_at');
+    t.bigInteger('finished_at');
+  });
+  await createIfMissing('board_ratings', (t) => {
+    t.increments('id');
+    t.bigInteger('user_tg').notNullable();
+    t.string('game', 10).notNullable();
+    t.integer('points').notNullable().defaultTo(0);
+    t.integer('win').notNullable().defaultTo(0);
+    t.integer('lose').notNullable().defaultTo(0);
+    t.integer('draw').notNullable().defaultTo(0);
+    t.bigInteger('updated_at');
+    t.unique(['user_tg', 'game']);
+  });
+
   // ♟ Kun masalasi (1 yurishda mot): har bir o'quvchining kunlik urinishi
   await createIfMissing('puzzle_solves', (t) => {
     t.increments('id');

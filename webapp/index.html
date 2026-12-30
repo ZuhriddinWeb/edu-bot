@@ -232,6 +232,12 @@
   .pl2 .r { margin-left: auto; text-align: right; font-size: 13px; color: var(--hint); }
   .btip { margin: 12px 2px 14px; min-height: 42px; font-size: 14.5px; line-height: 1.45; color: #DDD6FF; } .btip b { color: #fff; }
   .gbtns.three { grid-template-columns: repeat(3, 1fr); } .gbtns.three .btn { padding-left: 4px; padding-right: 4px; font-size: 14px; } .gbtns .btn[disabled] { opacity: .4; }
+  .opt { display: flex; align-items: center; gap: 14px; width: 100%; border: 3px solid transparent; text-align: left; font: inherit; color: #fff; background: #2B1F86; border-radius: 22px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }
+  .opt.on { border-color: var(--me); background: #37299C; } .opt b { display: block; font: 700 15.5px/1.25 var(--display); } .opt small { display: block; color: var(--hint); font-size: 13.5px; line-height: 1.35; margin-top: 3px; } .opt.on small { color: #DDD6FF; }
+  .opt .oi { width: 50px; height: 50px; border-radius: 16px; flex: none; display: grid; place-items: center; } .opt .oi svg { width: 36px; height: 36px; }
+  .pl2 .ck { margin-left: auto; min-width: 82px; text-align: center; font: 700 20px/1 var(--display); background: #120A4E; padding: 10px 12px; border-radius: 13px; font-variant-numeric: tabular-nums; } .pl2.on .ck { background: #fff; color: var(--ink); } .pl2 .ck.low, .pl2.on .ck.low { background: #C4283A; color: #fff; }
+  .pl2 .off { color: #FFB3B8; } .offer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .offer .btn { margin: 0; }
+  .rankb { background: #2B1F86; border-radius: 22px; padding: 16px; margin: 18px 0 0; text-align: left; } .rt { display: flex; justify-content: space-between; gap: 10px; font: 700 15.5px var(--display); } .rt span { color: var(--me); text-align: right; } .rankb .tb { height: 12px; border-radius: 12px; background: #120A4E; margin: 12px 0 8px; overflow: hidden; } .rankb .tb i { display: block; height: 100%; border-radius: 12px; background: var(--me); } .rankb small { color: var(--hint); font-size: 13.5px; }
   .promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; } .promo button { border: 0; border-radius: 16px; background: #A9BCFF; height: 60px; display: grid; place-items: center; cursor: pointer; } .promo svg { width: 46px; height: 46px; stroke-width: 4; }
   .days { display: flex; justify-content: space-between; margin: 4px 4px 0; font-size: 13px; color: var(--hint); text-align: center; } .days i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #120A4E; margin-bottom: 4px; } .days .ok i { background: var(--me); } .days .now:not(.ok) i { background: none; border: 3px solid var(--me); } .days svg { width: 21px; }
   .brules { background: #2B1F86; border-radius: 22px; padding: 14px 16px; margin: 0 0 16px; font-size: 14.5px; line-height: 1.5; color: #DDD6FF; } .brules summary { font: 700 14.5px var(--display); color: #fff; cursor: pointer; } .brules p { margin: 9px 0 0; } .brules b { color: #fff; }
@@ -454,6 +460,9 @@
     }
     if (gm && gm.st && gm.st.status === 'waiting') { const id = gm.st.id; gm = null; api('/api/game/cancel', { play: id }).catch(() => {}); }
     stopGameTimers();
+    // Raqib qidirishdan chiqilsa — bekor (pul qaytadi); do'st kutilayotgan bo'lsa, chaqiruv qoladi
+    if (bwait && stack.length && stack[stack.length - 1][0] === boardWait) { if (bwait.mode === 'rand') api('/api/board/cancel', { id: bwait.id }).catch(() => {}); bwait = null; }
+    if (bd && bd.net && bd.net.status === 'live' && stack[stack.length - 1][0] === boardScreen) toast("O'yin davom etyapti, soat to'xtamaydi");
     if (quiz && quiz.running) {
       return confirmBox("Testdan chiqasizmi? Javoblaringiz saqlanmaydi.").then((ok) => {
         if (!ok) return;
@@ -488,7 +497,7 @@
     const [screen, args] = stack[stack.length - 1];
     if (tg) { stack.length > 1 ? tg.BackButton.show() : tg.BackButton.hide(); tg.MainButton.hide(); }
     drawTabbar(screen);
-    const inGame = [gamesHome, gameRun, gameTopScreen, challengeScreen, boardSetup, boardScreen, boardResult, puzzleScreen].includes(screen);
+    const inGame = [gamesHome, gameRun, gameTopScreen, challengeScreen, boardSetup, boardScreen, boardResult, puzzleScreen, boardWait, boardInvite, netResult, boardTop].includes(screen);
     if (inGame !== document.body.classList.contains('game')) {
       document.body.classList.toggle('game', inGame);
       if (tg && tg.setHeaderColor) { try { tg.setHeaderColor(inGame ? '#1B1169' : pageBg()); tg.setBackgroundColor(inGame ? '#1B1169' : pageBg()); } catch (e) { /* eski versiya */ } }
@@ -628,10 +637,11 @@
     const done = d.dailyDone.includes(gameLevel);
     app.innerHTML = `<div class="ghead"><h1>Matematik o'yinlar</h1><div class="gfuel">${fuel}</div></div>
       ${lvlChips()}
+      ${d.board ? `<button class="grow1 hot" data-act="gboard" data-arg="${d.board.game}"><span class="oi" style="background:var(--me)"><svg viewBox="0 0 100 100" fill="#2B1B00">${PSH[6]}</svg></span><span><b>${BNAME[d.board.game]} davom etyapti</b><small>Raqibingiz kutmoqda, soat yuryapti</small></span></button>` : ''}
       <button class="gcard duel slim" data-act="gduel"><div><div class="t">Tezkor hisob dueli</div><div class="s">10 ta misol. Kim marraga birinchi yetadi?</div>${d.week.win + d.week.lose + d.week.draw ? `<div class="w">Shu hafta ${d.week.win} g'alaba, ${d.week.lose} mag'lubiyat</div>` : ''}</div>${ART.duel.replace('viewBox="0 0 360 168"', 'viewBox="70 10 220 155"')}</button>
       <div class="gpair">
-        <button class="gcard ches" data-act="gboard" data-arg="chess">${ART.chess}<div class="t">Shaxmat</div><div class="s">Robot bilan, bepul</div></button>
-        <button class="gcard shas" data-act="gboard" data-arg="draughts">${ART.draughts}<div class="t">Shashka</div><div class="s">Robot bilan, bepul</div></button>
+        <button class="gcard ches" data-act="gboard" data-arg="chess">${ART.chess}<div class="t">Shaxmat</div><div class="s">Robot, do'st yoki raqib bilan</div></button>
+        <button class="gcard shas" data-act="gboard" data-arg="draughts">${ART.draughts}<div class="t">Shashka</div><div class="s">Robot, do'st yoki raqib bilan</div></button>
       </div>
       <div class="gpair">
         <button class="gcard daily" data-act="gdaily" ${done ? 'disabled' : ''}>${ART.daily}<div class="t">Kunlik turnir</div><div class="s">${done ? 'Bugun qatnashdingiz. Ertaga yangi turnir!' : '60 soniyada nechta misol yecha olasiz?'}</div></button>
@@ -1065,7 +1075,7 @@
   // ---------- o'yin holati ----------
   let bd = null; // { game, level, me: 1|-1, states: [..], moves: [..], seen, last, over, sel, path, busy, tok }
   function bdSave() {
-    if (!bd) return;
+    if (!bd || bd.net) return; // jonli o'yin serverda saqlanadi
     lsSet(bdKey(bd.game), bd.over || !bd.moves.length ? null : { v: 1, level: bd.level, me: bd.me, moves: bd.moves });
   }
   const mvId = (G, s, m) => (m.m !== undefined ? m.m : G.moves(s).findIndex((x) => x.from === m.from && x.path.join() === m.path.join()));
@@ -1096,31 +1106,224 @@
   }
 
   // ---------- raqib tanlash ----------
+  const costOf = (d) => (d.freeLeft === null ? 'bepul' : d.freeLeft > 0 ? `yana ${d.freeLeft} ta bepul` : money(d.price));
   async function boardSetup(game) {
-    await loadEngine();
+    // Internet uzilsa ham robot bilan o'ynash mumkin bo'lsin
+    const [d] = await Promise.all([api(`/api/board/info?game=${game}`).catch(() => null), loadEngine()]);
     const saved = bdLoad(game);
     let level = Number(lsGet(`bdl_${game}`)) || 1; let first = lsGet(`bdf_${game}`) === -1 ? -1 : 1;
+    let mode = d ? lsGet('bdm') || 'bot' : 'bot';
+    const horse = `<svg viewBox="0 0 100 100" fill="#2B1B00">${PSH[2].replace('class="d"', 'fill="#FFC23D"')}</svg>`;
+    const opt = (k, bg, icon, t, s) => `<button class="opt ${mode === k ? 'on' : ''}" data-act="bmode" data-arg="${k}" aria-pressed="${mode === k}"><span class="oi" style="background:${bg}">${icon}</span><span><b>${t}</b><small>${s}</small></span></button>`;
     const draw = () => {
-      app.innerHTML = `<div class="gscreen"><div class="ghead" style="margin-bottom:8px"><h1>${BNAME[game]}</h1><div class="gfuel"><b>Bepul</b>robot bilan</div></div>
-        ${saved ? `<button class="grow1 hot" data-act="bcont"><span class="oi" style="background:var(--me)"><svg viewBox="0 0 100 100" fill="#2B1B00">${PSH[2].replace('class="d"', 'fill="#FFC23D"')}</svg></span><span><b>O'yinni davom ettirish</b><small>${BLV[saved.level][0]} robot, ${Math.ceil(saved.moves.length / 2)}-yurish</small></span></button>` : ''}
-        <div class="blab">Robotning kuchi</div>
+      app.innerHTML = `<div class="gscreen"><div class="ghead" style="margin-bottom:12px"><h1>${BNAME[game]}</h1>${d ? `<div class="gfuel"><b>${d.rating.title}</b>${d.rating.level}-daraja</div>` : ''}</div>
+        ${d && d.live ? `<button class="grow1 hot" data-act="blive"><span class="oi" style="background:var(--me)">${horse}</span><span><b>O'yiningiz davom etyapti</b><small>${h(d.live.opponent.name)} bilan, soat yuryapti</small></span></button>` : ''}
+        ${d && d.waiting ? `<button class="grow1 hot" data-act="bwaitgo"><span class="oi" style="background:var(--me)">${horse}</span><span><b>Do'stingiz kutilmoqda</b><small>Havolani qayta yuborish yoki bekor qilish</small></span></button>` : ''}
+        ${opt('bot', '#FFC23D', ROBOT.replace(/#45001F/g, '#2B1B00').replace(/#FFD0E2/g, '#FFC23D'), 'Robot bilan', "Bepul, vaqt cheklanmagan")}
+        ${mode === 'bot' ? `${saved ? `<button class="grow1 hot" data-act="bcont"><span class="oi" style="background:var(--me)">${horse}</span><span><b>O'yinni davom ettirish</b><small>${BLV[saved.level][0]} robot, ${Math.ceil(saved.moves.length / 2)}-yurish</small></span></button>` : ''}
         <div class="lvl">${Object.entries(BLV).map(([k, [n, t]]) => `<button class="${Number(k) === level ? 'on' : ''}" data-act="blv" data-arg="${k}">${n}<small>${t}</small></button>`).join('')}</div>
-        <div class="blab">Kim birinchi yuradi?</div>
-        <div class="lvl two"><button class="${first === 1 ? 'on' : ''}" data-act="bfirst" data-arg="1">Men<small>${game === 'chess' ? 'oq donalar' : 'sariq donalar'}</small></button><button class="${first === -1 ? 'on' : ''}" data-act="bfirst" data-arg="-1">Robot<small>${game === 'chess' ? 'menda qora donalar' : 'pushti donalar'}</small></button></div>
-        <details class="brules"><summary>Qanday o'ynaladi?</summary>${RULES[game]}</details>
+        <div class="lvl two"><button class="${first === 1 ? 'on' : ''}" data-act="bfirst" data-arg="1">Men boshlayman<small>${game === 'chess' ? 'oq donalar' : 'birinchi yurish menda'}</small></button><button class="${first === -1 ? 'on' : ''}" data-act="bfirst" data-arg="-1">Robot boshlaydi<small>${game === 'chess' ? 'menda qora donalar' : 'keyin men yuraman'}</small></button></div>` : ''}
+        ${d ? `${opt('rand', '#FF6FA8', `<svg viewBox="0 0 64 48"><g transform="translate(2 7)">${rocketG('#8E1449')}</g></svg>`, 'Raqib topish', `Boshqa o'quvchi bilan, har kimga 5 daqiqa, ${costOf(d)}`)}
+        ${opt('friend', '#22C7AE', '<svg viewBox="0 0 48 48" fill="#00302B"><circle cx="17" cy="17" r="7"/><path d="M5 38c0-16 24-16 24 0z"/><circle cx="34" cy="19" r="5.500"/><path d="M32 38c0-6-1-9-3-11 7-3 15 1 15 11z"/></svg>', "Do'stni chaqirish", `Havola yuborasiz, do'stingizga bepul, sizga ${costOf(d)}`)}` : ''}
+        <details class="brules" style="margin-top:4px"><summary>Qanday o'ynaladi?</summary>${RULES[game]}${d ? "<p><b>Raqib bilan:</b> soat ikkalangiz birinchi yurishni qilgach yuradi. Vaqti tugagan yutqazadi. G'alaba uchun +15, durang uchun +5 ochko, mag'lubiyatda 5 ochko kamayadi.</p>" : ''}</details>
         ${game === 'chess' ? puzzleRow() : ''}
-        <button class="btn push" data-act="bstart">${saved ? "Yangi o'yin boshlash" : 'Boshlash'}</button></div>`;
+        <div class="gbtns push"><button class="btn w" data-act="bstart">${mode === 'rand' ? 'Raqib topish' : mode === 'friend' ? "Do'stimni chaqiraman" : saved ? "Yangi o'yin boshlash" : 'Boshlash'}</button>${d ? '<button class="btn sec w" data-act="btop">TOP-20 reyting</button>' : ''}</div></div>`;
       bind();
     };
+    actions.bmode = (k) => { mode = k; lsSet('bdm', k); draw(); };
     actions.blv = (k) => { level = Number(k); lsSet(`bdl_${game}`, level); draw(); };
     actions.bfirst = (k) => { first = Number(k); lsSet(`bdf_${game}`, first); draw(); };
     actions.bcont = () => { bd = saved; go(boardScreen, game); };
     actions.bpuz = () => go(puzzleScreen);
-    actions.bstart = async () => {
+    actions.btop = () => go(boardTop, game);
+    actions.blive = () => netOpen(d.live);
+    actions.bwaitgo = () => go(boardWait, d.waiting);
+    actions.bstart = async (a, el) => {
+      if (mode !== 'bot') {
+        if (el.disabled) return;
+        const has = d.live || (mode === 'friend' && d.waiting); // tayyor o'yinga qaytadi, pul yechilmaydi
+        if (!has && d.freeLeft === 0 && !(await confirmBox(`Balansingizdan ${money(d.price)} yechiladi. O'yin boshlanmasa, qaytariladi. Davom etamizmi?`))) return;
+        el.disabled = true;
+        try { const st = await api(mode === 'rand' ? '/api/board/find' : '/api/board/invite', { game }); if (st.status === 'live') netOpen(st); else go(boardWait, st); } catch (e) { gameErr(e); } finally { el.disabled = false; }
+        return;
+      }
       if (saved && !(await confirmBox("Tugallanmagan o'yiningiz o'chadi. Yangisini boshlaymizmi?"))) return;
       startBoard(game, level, first); go(boardScreen, game);
     };
     draw();
+  }
+
+  // ---------- jonli o'yin: ikki o'quvchi ----------
+  let bwait = null; // raqib/do'st kutilmoqda
+  let netT = null;
+  const topScreen = () => stack.length && stack[stack.length - 1][0];
+  async function boardWait(st) {
+    bwait = st; const rand = st.mode === 'rand'; const t0 = Date.now() - (st.waited || 0);
+    const draw = (slow) => {
+      app.innerHTML = `<div class="gscreen"><div class="gstage"><div class="gradar"><div class="o o1"><span style="width:26px;height:26px;background:#FF6FA8;left:24px;top:24px"></span><span style="width:14px;height:14px;background:#22C7AE;right:8px;bottom:62px"></span></div><div class="o o2"><span style="width:18px;height:18px;background:#FF9A2E;right:12px;top:14px"></span></div><div class="gav xl">${ini(ME.user.first_name)}</div></div>
+        <h1 style="margin:26px 0 8px">${rand ? 'Raqib qidirilmoqda' : st.rematch ? 'Raqibning javobi kutilmoqda' : "Do'stingiz kutilmoqda"}</h1><p class="muted" style="max-width:300px">${rand ? (slow ? "Hozircha bo'sh raqib yo'q. Kutib turing yoki robot bilan o'ynang." : `${BNAME[st.game]} o'ynamoqchi bo'lgan o'quvchi topilishi bilan o'yin boshlanadi.`) : st.rematch ? "Raqibingiz natija sahifasida «Qabul qilaman» ni bossa, o'yin boshlanadi. 3 daqiqada javob bo'lmasa, chaqiruv bekor bo'ladi." : "Havolani yuboring. Do'stingiz kirishi bilan o'yin boshlanadi. Ilovani yopsangiz, bot sizga xabar beradi. Chaqiruv 1 soat amal qiladi."}</p></div>
+        <div class="gbtns push">${st.rematch ? '' : rand ? (slow ? '<button class="btn w" data-act="wbot">Robot bilan o\'ynash</button>' : '') : '<button class="btn w" data-act="wshare">Havolani yuborish</button>'}<button class="btn sec w" data-act="wcancel">Bekor qilish</button></div></div>`;
+      actions.wshare = () => {
+        const url = `https://t.me/share/url?url=${encodeURIComponent(st.link)}&text=${encodeURIComponent(`♟ Seni ${st.game === 'chess' ? 'shaxmatga' : 'shashkaga'} chaqiraman! Havolani bos, bellashamiz.`)}`;
+        tg ? tg.openTelegramLink(url) : openLink(url);
+      };
+      const cancel = async () => {
+        const id = bwait.id; bwait = null;
+        try { const r = await api('/api/board/cancel', { id }); if (!r.ok && r.state && r.state.status === 'live') { toast('Raqib topildi!'); netOpen(r.state); return false; } } catch (e) { /* server o'zi bekor qiladi */ }
+        return true;
+      };
+      actions.wcancel = async () => { if (await cancel()) back(); };
+      actions.wbot = async () => { if (await cancel()) { startBoard(st.game, Number(lsGet(`bdl_${st.game}`)) || 1, 1); stack.pop(); go(boardScreen, st.game); } };
+      bind();
+    };
+    let slow = Date.now() - t0 > 25000; draw(slow);
+    const loop = async () => {
+      if (!bwait || topScreen() !== boardWait || bwait.id !== st.id) return;
+      try {
+        const n = await api(`/api/board/state?id=${st.id}`);
+        if (!bwait || topScreen() !== boardWait) return;
+        if (n.status === 'live') { bwait = null; haptic('heavy'); return netOpen(n); }
+        if (n.status === 'cancel') { bwait = null; toast(n.why === 'expired' ? 'Chaqiruv muddati tugadi' : 'Qidiruv to\'xtatildi'); return back(); }
+        if (n.id !== st.id) { bwait = n; st = n; }
+      } catch (e) { /* tarmoq: qayta uriniladi */ }
+      if (rand && !slow && Date.now() - t0 > 25000) { slow = true; draw(true); }
+      setTimeout(loop, 1200);
+    };
+    setTimeout(loop, 1000);
+  }
+
+  // Havola orqali kelgan do'st (startapp=gb_<kod>)
+  async function boardInvite(code) {
+    const d = await api(`/api/board/invite?code=${encodeURIComponent(code)}`);
+    if (d.state && d.state.status === 'live') return netOpen(d.state);
+    if (d.state && d.state.status === 'waiting') { stack.pop(); return go(boardWait, d.state); }
+    const open = d.status === 'waiting';
+    app.innerHTML = `<div class="gscreen"><div class="gres">${ART[d.game]}<div class="t">${open ? `${h(d.name)} sizni ${d.game === 'chess' ? 'shaxmatga' : 'shashkaga'} chaqirdi` : 'Bu chaqiruv tugagan'}</div>
+        <p class="sub">${open ? "Har kimga 5 daqiqa beriladi. Vaqti tugagan yutqazadi." : "O'yin boshlanib bo'lgan yoki muddati o'tgan. Do'stingizdan yangi havola so'rang yoki uni o'zingiz chaqiring."}</p>
+        ${open ? '<div class="gfacts"><div><b>Bepul</b>sizga</div><div><b>5:00</b>har kimga</div></div>' : ''}</div>
+      <div class="gbtns push">${open ? '<button class="btn w" data-act="iacc">Qabul qilaman</button>' : `<button class="btn w" data-act="iown">${BNAME[d.game]} sahifasi</button>`}<button class="btn sec w" data-act="bother">Boshqa o'yinlar</button></div></div>`;
+    boardEndActions();
+    actions.iown = () => { stack.pop(); go(boardSetup, d.game); };
+    actions.iacc = (a, el) => submitting(el, async () => { const st = await api('/api/board/join', { code }); haptic('heavy'); await netOpen(st); });
+    bind();
+  }
+
+  function netBuild(st) {
+    const G = ENG[st.game]; const b = bdNew(st.game, 0, st.me);
+    for (const id of st.moves) { const l = G.moves(b.states[b.states.length - 1]); bdApply(b, st.game === 'chess' ? l.find((x) => x.m === id) : l[id]); }
+    b.net = { ...st, at: Date.now() }; return b;
+  }
+  async function netOpen(st) {
+    await loadEngine();
+    bwait = null; bd = netBuild(st);
+    stack.length = 0; stack.push([homeScreen, []], [gamesHome, []], [boardSetup, [st.game]]);
+    return go(boardScreen, st.game);
+  }
+  const clk = (ms) => { const s = Math.ceil(Math.max(0, ms) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  function netMs(c) { // c tomonning qolgan vaqti
+    const n = bd.net; const v = c > 0 ? n.ms.w : n.ms.b;
+    return n.running && !bd.over && bdNow().t === c ? v - (Date.now() - n.at) : v;
+  }
+  function netClocks() {
+    for (const [id, c] of [['ck_op', -bd.me], ['ck_me', bd.me]]) { const el = document.getElementById(id); if (el) { const v = netMs(c); el.textContent = clk(v); el.classList.toggle('low', v < 30000); } }
+    const f = document.getElementById('ck_first'); if (f) f.textContent = Math.max(0, Math.ceil((bd.net.firstLeft - (Date.now() - bd.net.at)) / 1000));
+  }
+  function netStart() {
+    clearInterval(netT); const { tok } = bd; let last = Date.now(); let flying = false;
+    netClocks();
+    const timer = setInterval(async () => {
+      if (!bdLive(tok) || !bd.net || bd.net.status !== 'live') return clearInterval(timer);
+      netClocks();
+      const gap = bd.over ? 700 : bdNow().t === bd.me ? 2500 : 900;
+      if (flying || bd.sending || Date.now() - last < gap) return;
+      flying = true;
+      try { const st = await api(`/api/board/state?id=${bd.net.id}`); if (bdLive(tok) && !bd.sending) netSync(st); } catch (e) { /* tarmoq uzildi: qayta uriniladi */ }
+      flying = false; last = Date.now();
+    }, 250);
+    netT = timer;
+  }
+  const netSig = (n) => [n.status, n.offer, n.canOffer, n.opponent && n.opponent.online, n.running, n.firstLeft === null].join();
+  function netSync(st) {
+    if (!bd || !bd.net || st.id !== bd.net.id) return;
+    if (st.status === 'cancel') { bd.net = { ...bd.net, ...st, at: Date.now() }; clearInterval(netT); return go(netResult); }
+    const G = ENG[bd.game]; const before = bd.moves.length; const sig = netSig(bd.net); const { tok } = bd;
+    if (st.moves.length < before || bd.moves.some((m, i) => m !== st.moves[i])) { bd = netBuild(st); bd.tok = tok; drawBoard(); } else {
+      for (const id of st.moves.slice(before)) { const l = G.moves(bdNow()); bdApply(bd, bd.game === 'chess' ? l.find((x) => x.m === id) : l[id]); }
+      bd.net = { ...st, at: Date.now() };
+      if (st.moves.length > before) { drawBoard(); const v = bd.views[bd.views.length - 1]; slide([v.from, ...v.path]); haptic('medium'); } else if (netSig(bd.net) !== sig) drawBoard();
+    }
+    if (st.status === 'done') {
+      bd.over = { win: st.result, why: st.why }; clearInterval(netT); drawBoard();
+      setTimeout(() => { if (bdLive(tok)) go(netResult); }, 1600);
+    }
+    netClocks();
+  }
+  async function netSend(tok) {
+    const b = bd; b.sending = true; const n = b.moves.length - 1;
+    b.net.ms[b.me > 0 ? 'w' : 'b'] = Math.max(0, b.net.ms[b.me > 0 ? 'w' : 'b'] - (b.net.running ? Date.now() - b.net.at : 0)); b.net.at = Date.now(); if (n >= 1) b.net.running = true;
+    for (;;) {
+      try {
+        const r = await api('/api/board/move', { id: b.net.id, n, m: b.moves[n] });
+        b.sending = false;
+        if (bd === b && bdLive(tok)) netSync(r.state);
+        return;
+      } catch (e) {
+        if (e.code) { b.sending = false; try { const st = await api(`/api/board/state?id=${b.net.id}`); if (bd === b && bdLive(tok)) netSync(st); } catch (x) { /* keyingi so'rovda */ } return; }
+        if (bd !== b || !bdLive(tok)) { b.sending = false; return; }
+        toast('Internet uzildi, qayta yuborilyapti…'); // yurish yo'qolmaydi
+        await new Promise((z) => { setTimeout(z, 1500); });
+      }
+    }
+  }
+  async function netResult() {
+    if (!bd || !bd.net) return actionsHome();
+    let st = bd.net; const { game } = bd;
+    if (st.status === 'cancel') {
+      app.innerHTML = `<div class="gscreen"><div class="gres">${ART[game]}<div class="t">O'yin bekor bo'ldi</div><div class="sub">${st.why === 'nostart' ? 'Birinchi yurish o\'z vaqtida qilinmadi.' : "O'yin boshlanmasdan tark etildi."} Bepul o'yin yoki pul egasiga qaytarildi.</div></div><div class="gbtns push"><button class="btn w" data-act="nset">Yangi raqib topish</button><button class="btn sec w" data-act="bother">Boshqa o'yinlar</button></div></div>`;
+      boardEndActions(); actions.nset = () => { bd = null; actionsTo(game); }; return bind();
+    }
+    const win = st.result === st.me; const drawn = st.result === 0; const R = st.rating; const used = 300000 - (st.me > 0 ? st.ms.w : st.ms.b); const nm = h(st.opponent.name);
+    const why = { mate: win ? `${nm} mot bo'ldi` : `${nm} mot qildi`, time: win ? 'Raqibning vaqti tugadi' : 'Vaqtingiz tugadi', resign: win ? "Raqib taslim bo'ldi" : "Siz taslim bo'ldingiz", agreed: 'Ikkalangiz durangga rozi bo\'ldingiz', timedraw: 'Vaqt tugadi, lekin mot qilishga donalar yetmaydi' }[st.why] || WHY[st.why];
+    const draw = () => {
+      const nx = st.next; const ask = nx && !nx.mine && nx.status === 'waiting';
+      app.innerHTML = `<div class="gscreen"><div class="gres">${drawn ? ART[game] : win ? winArt(game) : loseArt(game)}<div class="t">${drawn ? 'Durang!' : win ? 'Siz yutdingiz!' : "Yana bir urinib ko'ring"}</div><div class="sub">${why}</div>
+        <div class="rankb"><div class="rt"><b>${R.title}</b><span>${R.level}-daraja</span></div><div class="tb"><i style="width:${R.pct}%"></i></div><small>${R.wins ? `${R.level + 1}-darajagacha yana ${R.wins} ta g'alaba` : 'Eng yuqori daraja!'}</small></div>
+        <div class="gfacts"><div><b>${st.rated ? `${st.delta > 0 ? '+' : ''}${st.delta}` : '0'}</b>ochko</div><div><b>${clk(used)}</b>vaqtingiz</div><div><b>${Math.ceil(st.n / 2)}</b>yurish</div></div>
+        ${st.rated ? '' : `<p class="sub" style="font-size:13.5px">${st.n < 6 ? "Juda qisqa o'yin reytingga kirmaydi." : 'Bir xil raqib bilan kuniga 3 ta o\'yin reytingga kiradi.'}</p>`}
+        ${ask ? `<p class="sub"><b style="color:#fff">${nm} yana o'ynamoqchi!</b></p>` : ''}</div>
+      <div class="gbtns push"><button class="btn w" data-act="nre">${ask ? 'Qabul qilaman' : `${nm} bilan yana o'ynash`}</button><button class="btn sec" data-act="nview">Doskani ko'rish</button><button class="btn sec" data-act="btop">TOP-20</button><button class="btn sec w" data-act="bother">Boshqa o'yinlar</button></div></div>`;
+      boardEndActions();
+      actions.nview = () => { stack.pop(); render(); };
+      actions.btop = () => go(boardTop, game);
+      actions.nre = async (a, el) => {
+        if (el.disabled) return; el.disabled = true;
+        try {
+          if (!ask) { const i = await api(`/api/board/info?game=${game}`); if (i.freeLeft === 0 && !(await confirmBox(`Balansingizdan ${money(i.price)} yechiladi. O'yin boshlanmasa, qaytariladi. Davom etamizmi?`))) return; }
+          const r = await api('/api/board/invite', { rematch: st.id });
+          if (r.status === 'live') return netOpen(r);
+          stack.length = 0; stack.push([homeScreen, []], [gamesHome, []], [boardSetup, [game]]); go(boardWait, r);
+        } catch (e) { gameErr(e); } finally { el.disabled = false; }
+      };
+      bind();
+    };
+    draw(); if (win) haptic('heavy');
+    const t0 = Date.now();
+    const loop = async () => {
+      if (topScreen() !== netResult || !bd || !bd.net || bd.net.id !== st.id || Date.now() - t0 > 180000) return;
+      try { const n = await api(`/api/board/state?id=${st.id}`); if (topScreen() === netResult && JSON.stringify(n.next) !== JSON.stringify(st.next)) { st = n; draw(); haptic('medium'); } } catch (e) { /* tarmoq */ }
+      setTimeout(loop, 2500);
+    };
+    setTimeout(loop, 2000);
+  }
+  const actionsTo = (game) => { stack.length = 0; stack.push([homeScreen, []], [gamesHome, []]); return go(boardSetup, game); };
+
+  async function boardTop(game) {
+    const d = await api(`/api/board/top?game=${game}`);
+    app.innerHTML = `<h1>TOP-20</h1><div class="gtabs">${Object.entries(BNAME).map(([k, n]) => `<button class="${k === game ? 'on' : ''}" data-act="bt" data-arg="${k}">${n}</button>`).join('')}</div>
+      <div class="rankb" style="margin:0 0 16px"><div class="rt"><b>${d.my.title}</b><span>${d.my.level}-daraja, ${d.my.points} ochko</span></div><div class="tb"><i style="width:${d.my.pct}%"></i></div><small>${d.my.win} g'alaba, ${d.my.draw} durang, ${d.my.lose} mag'lubiyat</small></div>
+      ${d.rows.length ? `<div class="gtop solo">${d.rows.map((r, i) => `<div class="toprow ${r.me ? 'me' : ''}"><span class="pl">${i + 1}</span><span class="nm">${r.me ? 'Siz' : h(r.name)}</span><span class="tm">${r.level}-daraja</span><span class="sc">${r.score}</span></div>`).join('')}</div>` : "<div class=\"empty\">Hali hech kim ochko to'plamadi. Raqib toping va birinchi bo'ling!</div>"}`;
+    actions.bt = (k) => { stack[stack.length - 1][1] = [k]; boardTop(k); };
+    bind();
   }
   function startBoard(game, level, me) {
     bd = bdNew(game, level, me); bdSave();
@@ -1134,6 +1337,7 @@
     if (!bd || bd.game !== game) { bd = bdLoad(game); if (!bd) { stack.pop(); return go(boardSetup, game); } }
     bd.busy = false; bd.tok = Math.random();
     drawBoard();
+    if (bd.net) return netStart();
     robotTurn();
   }
   const bdNow = () => bd.states[bd.states.length - 1];
@@ -1142,6 +1346,12 @@
     const s = bdNow(); const mine = s.t === bd.me;
     if (bd.over) return bdWhy();
     if (bd.promo) return `<b>Piyoda oxirgi qatorga yetdi!</b> Qaysi donaga aylantirasiz?<div class="promo">${[5, 4, 3, 2].map((p) => `<button data-act="bpromo" data-arg="${p}" aria-label="${PNAME[p]}">${pcSvg(p * bd.me)}</button>`).join('')}</div>`;
+    if (bd.net) {
+      const n = bd.net;
+      if (n.offer === 'opp') return `<b>${h(n.opponent.name)} durang taklif qildi.</b><div class="offer"><button class="btn" data-act="nyes">Roziman</button><button class="btn sec" data-act="nno">Yo'q</button></div>`;
+      if (!mine) return n.firstLeft !== null ? `Raqibning birinchi yurishi kutilmoqda: <b id="ck_first"></b> soniya` : n.opponent.online ? (n.offer === 'me' ? 'Durang taklif qildingiz. Javob kutilmoqda…' : "Raqib o'ylayapti…") : '<b>Raqib aloqada emas.</b> Uning vaqti yurib turibdi.';
+      if (n.firstLeft !== null && !bd.path.length && bd.sel === null) return `<b>Birinchi yurishingizni qiling:</b> <b id="ck_first"></b> soniya qoldi. Siz ${bd.game === 'chess' ? (bd.me > 0 ? 'oq' : 'qora') : 'sariq'} donalar bilan o'ynaysiz.`;
+    }
     if (!mine) return "Robot o'ylayapti…";
     if (bd.hint) return '<b>Maslahat:</b> yashil katakdagi donani ikkinchi yashil katakka yuring.';
     if (bd.game === 'chess') {
@@ -1155,9 +1365,9 @@
   }
   const WHY = {
     mate: 'Mot', stalemate: "Pat: yuradigan yurish qolmadi", fifty: '50 yurishda hech narsa olinmadi', repeat: 'Holat uch marta takrorlandi', material: 'Mot qilishga donalar yetmaydi',
-    all: 'Hamma donalar olindi', blocked: "Yuradigan yo'l qolmadi", fifteen: '15 yurish davomida faqat damkalar yurdi', resign: "Siz taslim bo'ldingiz",
+    all: 'Hamma donalar olindi', blocked: "Yuradigan yo'l qolmadi", fifteen: '15 yurish davomida faqat damkalar yurdi', resign: "Siz taslim bo'ldingiz", time: 'Vaqt tugadi', timedraw: 'Vaqt tugadi, mot qilishga donalar yetmaydi', agreed: 'Kelishuv bilan',
   };
-  const bdWhy = () => `<b>${bd.over.win === 0 ? 'Durang.' : bd.over.win === bd.me ? 'Siz yutdingiz!' : 'Robot yutdi.'}</b> ${WHY[bd.over.why]}.`;
+  const bdWhy = () => `<b>${bd.over.win === 0 ? 'Durang.' : bd.over.win === bd.me ? 'Siz yutdingiz!' : bd.net ? 'Raqib yutdi.' : 'Robot yutdi.'}</b> ${bd.net && bd.over.why === 'resign' && bd.over.win === bd.me ? "Raqib taslim bo'ldi" : WHY[bd.over.why]}.`;
   function drawBoard() {
     const s = bdNow(); const { game } = bd; const G = ENG[game]; const mine = s.t === bd.me && !bd.over;
     const list = mine ? G.moves(s) : [];
@@ -1180,11 +1390,22 @@
     const cnt = (t) => s.b.filter((p) => p * t > 0).length;
     const canUndo = mine && bd.moves.length > (bd.me === 1 ? 1 : 2);
     const row = (robot) => `<div class="pl2 ${(robot ? !mine : mine) && !bd.over ? 'on' : ''}"><span class="gav ${robot ? 'op' : ''}">${robot ? ROBOT : ini(ME.user.first_name)}</span><div><b>${robot ? 'Robot' : h(ME.user.first_name || 'Siz')}</b><small>${bd.over ? (robot ? BLV[bd.level][0] : "O'yin tugadi") : robot ? (mine ? BLV[bd.level][0] : "O'ylayapti…") : mine ? 'Sizning yurishingiz' : 'Kuting'}</small></div><div class="r">${cnt(robot ? -bd.me : bd.me)} ta dona</div></div>`;
-    app.innerHTML = `<div class="gscreen">${row(true)}
+    const net = bd.net; const op = net && net.opponent;
+    const nrow = (o) => `<div class="pl2 ${(o ? !mine : mine) && !bd.over ? 'on' : ''}"><span class="gav ${o ? 'op' : ''}">${ini(o ? op.name : ME.user.first_name)}</span><div><b>${h(o ? op.name : ME.user.first_name || 'Siz')}</b><small>${o ? (op.online || bd.over ? `${op.title}, ${op.level}-daraja` : '<span class="off">Aloqada emas</span>') : bd.over ? "O'yin tugadi" : mine ? 'Sizning yurishingiz' : 'Kuting'}</small></div><span class="ck" id="${o ? 'ck_op' : 'ck_me'}"></span></div>`;
+    app.innerHTML = `<div class="gscreen">${net ? nrow(true) : row(true)}
       <div class="bdw">${boardHtml({ game, s: show, flip: bd.me < 0, me: bd.me, last: v ? [v.from, v.to] : [], sel, dots: mine ? dots : [], hint: bd.hint, must, gone, chk: game === 'chess' && G.inCheck(s) ? G.kingSq(s) : -1 })}</div>
-      ${row(false)}<div class="btip" aria-live="polite">${bdTip()}</div>
-      <div class="gbtns push ${bd.over ? '' : 'three'}">${bd.over ? '<button class="btn w" data-act="bagain">Qayta o\'ynash</button><button class="btn sec w" data-act="bother">Boshqa o\'yinlar</button>'
+      ${net ? nrow(false) : row(false)}<div class="btip" aria-live="polite">${bdTip()}</div>
+      <div class="gbtns push ${bd.over || net ? '' : 'three'}">${net ? (bd.over ? '<button class="btn w" data-act="nres">Natija</button>' : `<button class="btn sec" data-act="ndraw" ${net.canOffer && !net.offer ? '' : 'disabled'}>Durang</button><button class="btn sec" data-act="nquit">Taslim</button>`) : bd.over ? '<button class="btn w" data-act="bagain">Qayta o\'ynash</button><button class="btn sec w" data-act="bother">Boshqa o\'yinlar</button>'
     : `<button class="btn sec" data-act="bundo" ${canUndo ? '' : 'disabled'}>Qaytarish</button><button class="btn sec" data-act="bhint" ${mine ? '' : 'disabled'}>Maslahat</button><button class="btn sec" data-act="bquit">Taslim</button>`}</div></div>`;
+    if (net) {
+      const post = async (path, body) => { const { tok } = bd; try { const st = await api(path, { id: net.id, ...body }); if (bdLive(tok) && !bd.sending) netSync(st); } catch (e) { toast(e.message); } };
+      actions.nres = () => { if (bd.net.status !== 'live') go(netResult); };
+      actions.ndraw = async () => { if (await confirmBox('Raqibga durang taklif qilasizmi?')) post('/api/board/draw', {}); };
+      actions.nyes = () => post('/api/board/draw', {});
+      actions.nno = () => post('/api/board/draw', { no: true });
+      actions.nquit = async () => { if (await confirmBox(net.running ? "Taslim bo'lasizmi? Raqib yutgan hisoblanadi." : "O'yindan chiqasizmi? O'yin bekor bo'ladi.")) post('/api/board/resign', {}); };
+      setTimeout(() => { if (bd && bd.net) netClocks(); }, 0);
+    }
     actions.bundo = () => {
       if (bd.busy) return;
       const keep = bd.moves.length - 2; const b = bdNew(bd.game, bd.level, bd.me);
@@ -1246,11 +1467,12 @@
     haptic('medium');
     bdApply(bd, m); bdSave(); drawBoard();
     slide(path || [m.from, ...(m.path || [m.to])]);
+    if (bd.net) return netSend(bd.tok);
     if (bd.over) return finishBoard();
     robotTurn();
   }
   async function robotTurn() {
-    if (!bd || bd.over || bdNow().t === bd.me || bd.busy) return;
+    if (!bd || bd.net || bd.over || bdNow().t === bd.me || bd.busy) return;
     bd.busy = true; const { tok, game } = bd; const s = bdNow(); const t = Date.now();
     const m = await think(game, s, bd.level, bd.seen, 900);
     await new Promise((r) => { setTimeout(r, Math.max(0, 550 - (Date.now() - t))); });
@@ -2680,9 +2902,10 @@
   // To'lov hisobga olinadi: sotib olinmagan pullik testda «Sotib olish», aks holda «Testni boshlash».
   async function openStartParam() {
     const qs = new URLSearchParams(location.search);
-    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || qs.get('tgWebAppStartParam') || (/^(games|shaxmat|shashka|masala)$/.test(qs.get('screen') || '') ? qs.get('screen') : '');
+    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || qs.get('tgWebAppStartParam') || (/^(games|shaxmat|shashka|masala|gb_[a-f0-9]{6,20})$/.test(qs.get('screen') || '') ? qs.get('screen') : '');
     const gc = /^gc_([a-f0-9]{6,20})$/i.exec(sp); // o'yin: do'st chaqiruvi
-    const gs = { games: [gamesHome], shaxmat: [boardSetup, 'chess'], shashka: [boardSetup, 'draughts'], masala: [puzzleScreen] }[sp];
+    const gb = /^gb_([a-f0-9]{6,20})$/i.exec(sp); // shaxmat/shashka: do'st chaqiruvi
+    const gs = gb ? [boardInvite, gb[1]] : { games: [gamesHome], shaxmat: [boardSetup, 'chess'], shashka: [boardSetup, 'draughts'], masala: [puzzleScreen] }[sp];
     if ((gc || gs) && sessionStorageGet('sp_done') !== sp) {
       sessionStorageSet('sp_done', sp);
       if (!ME.features.games) return toast("O'yinlar bo'limi vaqtincha o'chirilgan");

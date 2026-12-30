@@ -43,6 +43,9 @@ Node.js 18+ kerak. Jadvallar va yangi ustunlar ishga tushganda avtomatik yaratil
 - **🧩 Sonlar jangi** — sonlarni + − × ÷ bilan birlashtirib nishon songa yetish, 2 daqiqa, kunlik reyting.
 - **♟ Shaxmat va ruscha shashka** — robot bilan, 3 xil kuch, bepul. Robot o'quvchining telefonida o'ylaydi (`/board.js`),
   serverga yuk tushmaydi. Tugallanmagan o'yin telefonda saqlanadi. Natija reytingga kirmaydi.
+- **♟ Ikki kishilik o'yin** (`src/boardOnline.js`) — «Raqib topish» yoki do'stga havola (`?startapp=gb_<kod>`). Har kimga 5 daqiqa,
+  yurish va soatni server tekshiradi. To'lov: tasodifiy o'yinda har kim o'zi uchun, do'st chaqirilganda faqat chaqirgan; bepul o'yinlar soni umumiy.
+  Boshlanmagan o'yin puli qaytadi. Daraja: g'alaba +15, durang +5, mag'lubiyat −5; bir xil raqib bilan kuniga 3 ta o'yin reytingga kiradi.
 - **👑 Kun masalasi** — 1 yurishda mot, har kuni yangisi (365 ta, `src/puzzles.js`), ketma-ket kunlar yulduzi. Javobni server tekshiradi.
 - Havolalar: `?startapp=games`, `?startapp=shaxmat`, `?startapp=shashka`, `?startapp=masala`.
 - Darajalar: Oson (1–2-sinf), O'rta (3–4-sinf), Qiyin (Prezident maktablari).

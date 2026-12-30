@@ -156,7 +156,7 @@ module.exports = (h) => {
   // O'yinchiga ko'rsatiladigan holat
   async function view(playId, me) {
     let play = await db('game_plays').where({ id: Number(playId), user_tg: me.tg }).first();
-    if (!play) throw new ApiError(404, 'not_found', "O'yin topilmadi");
+    if (!play || !['duel', 'challenge', 'daily', 'target'].includes(play.kind)) throw new ApiError(404, 'not_found', "O'yin topilmadi");
     let round = await db('game_rounds').where({ id: play.round_id }).first();
     const t = nowMs();
     if (!play.started_at && round.status === 'waiting' && t - Number(round.created_at) > WAIT_LIVE) {
@@ -222,6 +222,7 @@ module.exports = (h) => {
         freeLeft: fl === Infinity ? null : fl, price: await getNum('game_price'), balance: me.u.balance,
         levels: G.LEVELS, games: G.GAMES, dailyDone: today.map((r) => r.level),
         puzzleDone: !!(await db('puzzle_solves').where({ user_tg: me.tg, day, solved: 1 }).first()),
+        board: (await db('board_games').where({ status: 'live' }).where((w) => w.where('white_tg', me.tg).orWhere('black_tg', me.tg)).orderBy('id', 'desc').limit(1).select('id', 'game'))[0] || null,
         week: { win: mine.filter((r) => r.result === 'win').length, lose: mine.filter((r) => r.result === 'lose').length, draw: mine.filter((r) => r.result === 'draw').length },
       };
     },
@@ -428,5 +429,5 @@ module.exports = (h) => {
     },
   };
 
-  return { routes };
+  return { routes, pay, refund, freeLeft, userName };
 };

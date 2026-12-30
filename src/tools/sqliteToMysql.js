@@ -15,7 +15,7 @@ const config = require('../config');
 // Ko'chirish tartibi (barcha jadvallar)
 const TABLES = [
   'users', 'settings', 'categories', 'variants', 'topics', 'questions', 'purchases', 'results',
-  'transactions', 'books', 'centers', 'teacher_tests', 'quiz_attempts', 'ads', 'topups', 'certificates', 'game_rounds', 'game_plays', 'puzzle_solves',
+  'transactions', 'books', 'centers', 'teacher_tests', 'quiz_attempts', 'ads', 'topups', 'certificates', 'game_rounds', 'game_plays', 'puzzle_solves', 'board_games', 'board_ratings',
 ];
 
 async function run(file, force) {

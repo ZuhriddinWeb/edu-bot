@@ -31,10 +31,10 @@ async function openGames(ctx) {
     "⚔️ <b>Tezkor hisob dueli</b> — raqib bilan bir xil misollar, kim tez va to'g'ri?\n" +
     "🏆 <b>Kunlik turnir</b> — hamma uchun bir xil misollar, bugungi TOP-20\n" +
     "🧩 <b>Sonlar jangi</b> — sonlarni birlashtirib nishon songa yeting\n" +
-    "♟ <b>Shaxmat va shashka</b> — robot bilan, 3 xil kuch, bepul\n" +
+    "♟ <b>Shaxmat va shashka</b> — robot bilan bepul, boshqa o'quvchi yoki do'st bilan jonli\n" +
     "👑 <b>Kun masalasi</b> — 1 yurishda mot qiling, har kuni yangisi, bepul\n\n" +
     "Misollar darajasi: Oson (1–2-sinf), O'rta (3–4-sinf), Qiyin (Prezident maktablari).\n\n" +
-    `🎁 Duel, turnir va Sonlar jangida dastlabki <b>${free} ta o'yin bepul</b>, keyin har biri ${money(price)} (balansdan).`,
+    `🎁 Duel, turnir, Sonlar jangi va jonli shaxmat/shashkada dastlabki <b>${free} ta o'yin bepul</b>, keyin har biri ${money(price)} (balansdan).`,
     { parse_mode: 'HTML', ...Markup.inlineKeyboard(rows) },
   );
 }
@@ -43,11 +43,12 @@ async function caption() {
   const free = await getNum('game_free_count');
   return (
     "🚀 <b>O'quvchilar, matematik bellashuvga tayyormisiz?</b>\n\n" +
-    "Mini ilovamizda <b>3 ta yangi o'yin</b> ochildi:\n\n" +
+    "Mini ilovamizda <b>5 ta o'yin</b> bor:\n\n" +
     "⚔️ <b>Tezkor hisob dueli</b>\nRaqibing bilan bir xil 10 ta misol. Kimning raketasi marraga birinchi yetadi?\n\n" +
     "🏆 <b>Kunlik turnir</b>\n60 soniyada nechta misol yecha olasan? Har kuni yangi TOP-20!\n\n" +
     "🧩 <b>Sonlar jangi</b>\nSonlarni birlashtir va nishonga yet.\n\n" +
-    "👫 Do'stingni duelga chaqir va uni yengib ko'r!\n" +
+    "♟ <b>Shaxmat va shashka</b>\nRobot bilan mashq qil, do'stingni chaqir yoki yangi raqib top.\n\n" +
+    "👫 Do'stingni bellashuvga chaqir va uni yengib ko'r!\n" +
     "📚 1-sinfdan Prezident maktabiga tayyorlanayotganlargacha: 3 xil daraja.\n" +
     (free > 0 ? `\n🎁 Birinchi <b>${free} ta o'yin bepul!</b>\n` : '') +
     "\n👇 Tugmani bos va o'yinni boshla"

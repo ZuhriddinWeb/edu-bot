@@ -415,9 +415,11 @@ const extra = require('./webappRoutes')({ ApiError, need, wlog, fileUrl, bot: ()
 Object.assign(routes, extra.routes);
 // Admin panel (faqat ADMIN_IDS)
 // 🎮 Matematik o'yinlar
-Object.assign(routes, require('./gameRoutes')({ ApiError, need, wlog, bot: () => botRef }).routes);
+const gameApi = require('./gameRoutes')({ ApiError, need, wlog, bot: () => botRef });
+Object.assign(routes, gameApi.routes);
 const board = require('./boardRoutes')({ ApiError, need, wlog });
 Object.assign(routes, board.routes);
+Object.assign(routes, require('./boardOnline')({ ApiError, need, wlog, bot: () => botRef, pay: gameApi.pay, refund: gameApi.refund, freeLeft: gameApi.freeLeft, userName: gameApi.userName }).routes);
 
 const admin = require('./adminRoutes')({ ApiError, wlog, fileUrl, bot: () => botRef, qCount });
 Object.assign(routes, admin.routes);
