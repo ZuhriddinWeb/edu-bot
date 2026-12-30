@@ -33,6 +33,7 @@ const BTN = {
   A_CATS: '📂 Sinflar',
   A_ADS: '📣 Reklama',
   A_LISTINGS: "📋 E'lonlar",
+  A_RESULTS: '📄 Test natijalari',
   A_BROADCAST: '📢 Xabar yuborish',
   A_EXIT: '⬅️ Asosiy menyu',
 };
@@ -77,7 +78,8 @@ const adminKb = () =>
     [BTN.A_CONTENT, BTN.A_CATS],
     [BTN.A_ADS, BTN.A_LISTINGS],
     [BTN.A_PRICES, BTN.A_FEATURES],
-    [BTN.A_BROADCAST, BTN.A_EXIT],
+    [BTN.A_RESULTS, BTN.A_BROADCAST],
+    [BTN.A_EXIT],
   ]).resize();
 
 const cancelKb = () => Markup.keyboard([[BTN.CANCEL]]).resize();

@@ -2118,8 +2118,10 @@
     const avg = d.items.length ? Math.round(d.items.reduce((s, r) => s + (r.correct / r.total) * 100, 0) / d.items.length) : 0;
     app.innerHTML = `<h1>📊 ${h(d.title)}</h1>
       <div class="card">👥 Yechganlar: <b>${d.items.length}</b>${d.items.length ? ` · 📈 O'rtacha: <b>${avg}%</b>` : ''}</div>
+      ${d.items.length ? '<button class="btn" data-act="rpdf">📄 PDF ni Telegramga yuborish</button>' : ''}
       ${d.items.length ? `<div class="list">${d.items.map((r, i) => `<div class="row"><span class="medal">${['🥇', '🥈', '🥉'][i] || i + 1}</span>
         <span class="grow"><div class="title">${h(r.name)}</div><div class="muted">${date(r.at)}</div></span><b>${r.correct}/${r.total}</b></div>`).join('')}</div>` : '<div class="empty">Hali hech kim yechmagan</div>'}`;
+    actions.rpdf = (a, el) => submitting(el, async () => { await api('/api/teacher/results/pdf', { id }); haptic('medium'); toast('✅ PDF bot chatiga yuborildi'); });
     bind();
   }
 
@@ -2227,6 +2229,7 @@
         ${adRow('topups', 'wallet', 'y', "To'lov so'rovlari", s.pending ? `${s.pending} ta kutmoqda` : 'Kutilayotgan yo\'q')}
         ${adRow('cv', 'test', 'b', 'Test variantlari', `${s.vars} ta faol`)}
         ${adRow('ct', 'video', 'b', 'Online darslar', `${s.tops} ta faol`)}
+        ${adRow('tt', 'test', 'r', "O'qituvchi testlari natijasi", `${s.tts} ta test · PDF`)}
         ${adRow('cats', 'school', 'g', "Sinf bo'limlari", "Alohida yoki birgalikdagi sinflar")}
       </div>
       <div class="list">
@@ -2249,11 +2252,23 @@
     <span class="grow"><div class="title">${title}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</span><span class="chev">›</span></button>`;
   actions.go = (k) => {
     const m = {
-      users: [adUsersScreen], topups: [adTopupsScreen, 'pending'], cv: [adContentScreen, 'variant'], ct: [adContentScreen, 'topic'], cats: [adCatsScreen],
+      tt: [adTtScreen, 0], users: [adUsersScreen], topups: [adTopupsScreen, 'pending'], cv: [adContentScreen, 'variant'], ct: [adContentScreen, 'topic'], cats: [adCatsScreen],
       ads: [adAdsScreen], listings: [adListingsScreen, 'books', 'active'], broadcast: [adBroadcastScreen], settings: [adSettingsScreen, 'settings'], features: [adSettingsScreen, 'features'],
     }[k];
     if (m) go(...m);
   };
+
+  // ---------- O'qituvchi testlari natijasi ----------
+  async function adTtScreen(page) {
+    loading();
+    const d = await api(`/api/admin/tt?page=${page}`);
+    app.innerHTML = `<h1>O'qituvchi testlari</h1>
+      ${d.items.length ? `<div class="list">${d.items.map((t) => `<button class="row" data-act="ttr" data-arg="${t.id}"><span class="grow"><div class="title">${h(t.title)}</div><div class="sub">${h(t.teacher)} · ${t.date}</div></span><span class="badge">${t.solved} ta</span><span class="chev">›</span></button>`).join('')}</div>` : '<div class="empty">Hali test yo\'q</div>'}
+      ${d.pages > 1 ? `<p class="muted center">${d.page + 1} / ${d.pages}-sahifa</p>${d.page < d.pages - 1 ? '<button class="btn sec" data-act="ttp" data-arg="1">Keyingi testlar</button>' : ''}${d.page > 0 ? '<button class="btn sec" data-act="ttp" data-arg="-1">Oldingi testlar</button>' : ''}` : ''}`;
+    actions.ttr = (id) => go(ttResultsScreen, Number(id));
+    actions.ttp = (k) => { const n = d.page + Number(k); stack[stack.length - 1][1] = [n]; adTtScreen(n); };
+    bind();
+  }
 
   // ---------- Foydalanuvchilar ----------
   async function adUsersScreen(query = '', mode = '') {

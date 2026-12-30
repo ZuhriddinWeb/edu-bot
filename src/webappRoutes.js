@@ -10,6 +10,7 @@ const crypto = require('crypto');
 const { Markup } = require('telegraf');
 const config = require('./config');
 const { db } = require('./db');
+const report = require('./resultsReport');
 const REGIONS = require('./regions');
 const cats = require('./categories');
 const { CENTER_KINDS } = require('./constants');
@@ -359,14 +360,19 @@ module.exports = (h) => {
       return { ok: true };
     },
 
+    // O'qituvchi o'z testini, admin istalgan testni ko'radi. Hamma o'quvchi, cheklovsiz
     'GET /api/teacher/results': async (me, q) => {
-      const t = await db('teacher_tests').where({ id: Number(q.id), teacher_tg: me.tg }).first();
+      const t = await report.findTest(Number(q.id), me.tg);
       if (!t) throw new ApiError(404, 'not_found');
-      const rows = await db('results').join('users', 'users.tg_id', 'results.user_tg')
-        .where({ 'results.owner_type': 'tt', 'results.owner_id': t.id })
-        .orderBy([{ column: 'results.correct', order: 'desc' }, { column: 'results.id', order: 'asc' }]).limit(200)
-        .select('users.first_name', 'users.last_name', 'results.correct', 'results.total', 'results.created_at');
-      return { title: t.title, items: rows.map((r) => ({ name: `${r.first_name || ''} ${r.last_name || ''}`.trim(), correct: r.correct, total: r.total, at: Number(r.created_at) })) };
+      return { title: report.clean(t.title), items: await report.allResults(t.id) };
+    },
+    // PDF hisobot foydalanuvchining bot bilan chatiga yuboriladi
+    'POST /api/teacher/results/pdf': async (me, q, body) => {
+      const t = await report.findTest(Number(body.id), me.tg);
+      if (!t) throw new ApiError(404, 'not_found', 'Test topilmadi');
+      const n = await report.sendPdf(bot().telegram, me.tg, t, bot().botInfo && bot().botInfo.username);
+      if (n === 0) throw new ApiError(400, 'empty', 'Bu testni hali hech kim yechmagan');
+      return { ok: true };
     },
 
     // O'quvchi: o'qituvchi testini kod bo'yicha ochish

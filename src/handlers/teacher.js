@@ -10,6 +10,7 @@ const { startQuiz } = require('../quiz');
 const { showMainMenu } = require('../menu');
 const wizard = require('../questionWizard');
 const { log } = require('../logger');
+const report = require('../resultsReport');
 
 const timeKb = () => Markup.keyboard([['0', '10', '15'], ['20', '30', '45'], [BTN.CANCEL]]).resize();
 
@@ -327,19 +328,10 @@ function register({ bot, menu, states, deepLinks }) {
     const id = Number(ctx.match[1]);
     const t = await getTest({ id, teacher_tg: ctx.from.id });
     if (!t) return ctx.reply('Test topilmadi.', Markup.inlineKeyboard([[Markup.button.callback('⬅️ Testlarim', 'tt_list')]]));
-    const rows = await db('results')
-      .join('users', 'users.tg_id', 'results.user_tg')
-      .where({ 'results.owner_type': 'tt', 'results.owner_id': id })
-      .orderBy([{ column: 'results.correct', order: 'desc' }, { column: 'results.id', order: 'asc' }])
-      .limit(100)
-      .select('users.first_name', 'users.last_name', 'results.correct', 'results.total', 'results.created_at');
-    const back = Markup.inlineKeyboard([[Markup.button.callback('⬅️ Testga qaytish', `tti:${id}`)]]);
-    if (!rows.length) return safeEdit(ctx, `📊 «${esc(t.title)}» — hali hech kim yechmagan.`, { parse_mode: 'HTML', ...back });
-    const avg = Math.round(rows.reduce((s, r) => s + (r.correct / r.total) * 100, 0) / rows.length);
-    const lines = rows.map((r, i) => `${i + 1}. ${esc(r.first_name)} ${esc(r.last_name)} — <b>${r.correct}/${r.total}</b> (${Math.round((r.correct / r.total) * 100)}%)`);
-    let text = `📊 <b>${esc(t.title)}</b>\n👥 Yechganlar: ${rows.length}\n📈 O'rtacha: ${avg}%\n\n${lines.join('\n')}`;
-    if (text.length > 4000) text = `${text.slice(0, 3990)}\n…`;
-    return safeEdit(ctx, text, { parse_mode: 'HTML', ...back });
+    const rows = await report.allResults(id); // cheklovsiz: nechta o'quvchi yechgan bo'lsa, hammasi
+    const back = [Markup.button.callback('⬅️ Testga qaytish', `tti:${id}`)];
+    if (!rows.length) return safeEdit(ctx, `📊 «${esc(t.title)}» — hali hech kim yechmagan.`, { parse_mode: 'HTML', ...Markup.inlineKeyboard([back]) });
+    return safeEdit(ctx, report.summary(report.clean(t.title), rows), { parse_mode: 'HTML', ...Markup.inlineKeyboard([[report.pdfBtn(id, rows.length)], back]) });
   });
 
   bot.action(/^ttq:(\d+)$/, async (ctx) => {

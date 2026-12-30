@@ -33,6 +33,9 @@ module.exports = (h) => {
   const typeOf = (v) => (v === 'topic' ? 'topic' : 'variant');
 
   const routes = {
+    // ================= O'qituvchi testlari natijasi =================
+    'GET /api/admin/tt': async (me, q) => { mustAdmin(me); return require('./resultsReport').adminList(Number(q.page) || 0); },
+
     // ================= Statistika =================
     'GET /api/admin/stats': async (me) => {
       mustAdmin(me);

@@ -28,6 +28,8 @@ function register({ bot, menu, states }) {
   };
   // 📢 Test / online darsni kanalga post qilish
   require('../channelPost').register({ bot, adminAction });
+  // 📄 O'qituvchi testlari natijasi: to'liq ro'yxat va PDF
+  require('../resultsReport').register({ bot, adminMenu, adminAction });
 
   const VERSION = require('../../package.json').version;
   const openPanel = (ctx, text = "🛠 <b>Admin panel</b>") => {

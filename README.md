@@ -187,3 +187,9 @@ webapp/index.html     mini ilova interfeysi
 
 - Botdagi chala formalar va davom etayotgan testlar xotirada saqlanadi — bot qayta ishga tushsa ular boshidan boshlanadi. Ma'lumotlar (natijalar, balans, kontent) bazada saqlanadi.
 - Bitta testni qayta yechish mumkin; reytingda faqat eng yaxshi natija hisoblanadi. O'qituvchi testlari esa bir marta yechiladi va javoblar ko'rsatilmaydi.
+
+## 📄 Test natijalari (PDF)
+O'qituvchi testini nechta o'quvchi yechgan bo'lsa, hammasi PDF da chiqadi (cheklovsiz). Telegram xabarida faqat birinchi 30 ta ko'rinadi.
+- O'qituvchi: «📋 Mening testlarim» → test → «📊 Natijalar» → «📄 To'liq ro'yxat PDF».
+- Admin: admin panel → «📄 Test natijalari» (botda) yoki «O'qituvchi testlari natijasi» (mini ilovada) — hamma o'qituvchilarning testlari.
+Kod: `src/resultsReport.js`, shriftlar: `assets/Report-*.ttf`.
