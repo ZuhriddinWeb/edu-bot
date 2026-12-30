@@ -221,6 +221,7 @@ module.exports = (h) => {
       return {
         freeLeft: fl === Infinity ? null : fl, price: await getNum('game_price'), balance: me.u.balance,
         levels: G.LEVELS, games: G.GAMES, dailyDone: today.map((r) => r.level),
+        puzzleDone: !!(await db('puzzle_solves').where({ user_tg: me.tg, day, solved: 1 }).first()),
         week: { win: mine.filter((r) => r.result === 'win').length, lose: mine.filter((r) => r.result === 'lose').length, draw: mine.filter((r) => r.result === 'draw').length },
       };
     },

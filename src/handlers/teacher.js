@@ -87,6 +87,11 @@ async function openPending(ctx) {
   const pi = ctx.session && ctx.session.pendingItem;
   if (pi) {
     ctx.session.pendingItem = null;
+    if (pi.type === 'games') {
+      if (await require('../utils').isOn('games')) await require('../gamePost').openGames(ctx);
+      else await ctx.reply("🎮 O'yinlar bo'limi vaqtincha o'chirilgan.");
+      return true;
+    }
     if (pi.type === 'variant') await require('./tests').showVariant(ctx, pi.id);
     else await require('./videos').openTopic(ctx, pi.id);
     return true;

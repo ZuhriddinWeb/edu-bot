@@ -80,6 +80,7 @@ function createBot(token) {
     if (tt) ctx.session.pendingTest = tt[1].toLowerCase();
     // Kanal postidan kelgan havola: /start tv_12 (test) yoki /start tp_5 (online dars)
     const pi = ((ctx.message && ctx.message.text) || '').match(/^\/start\s+(tv|tp)_(\d+)/);
+    if (/^\/start\s+games$/.test((ctx.message && ctx.message.text) || '')) ctx.session.pendingItem = { type: 'games' }; // o'yin posti
     if (pi) ctx.session.pendingItem = { type: pi[1] === 'tv' ? 'variant' : 'topic', id: Number(pi[2]) };
     // Oxirgi faollik (har 5 daqiqada bir yangilanadi)
     if (!u.last_seen || now() - u.last_seen > 5 * 60 * 1000) {
@@ -174,24 +175,8 @@ function createBot(token) {
       Markup.inlineKeyboard([[Markup.button.webApp('📱 Mini ilovani ochish', WEBAPP_URL)]]));
   });
   // 🎮 Matematik o'yinlar — mini ilovada ochiladi
-  menu(BTN.GAMES, async (ctx) => {
-    const { WEBAPP_URL } = require('./config');
-    const { Markup } = require('telegraf');
-    if (!WEBAPP_URL) return showMainMenu(ctx, "🎮 O'yinlar mini ilovada ishlaydi, u hozircha sozlanmagan.");
-    const { getNum } = require('./utils');
-    const free = await getNum('game_free_count');
-    const price = await getNum('game_price');
-    const url = `${WEBAPP_URL}${WEBAPP_URL.includes('?') ? '&' : '?'}screen=games`;
-    return ctx.reply(
-      "🎮 <b>Matematik o'yinlar</b>\n\n" +
-      "⚔️ <b>Tezkor hisob dueli</b> — raqib bilan bir xil misollar, kim tez va to'g'ri?\n" +
-      "🏆 <b>Kunlik turnir</b> — hamma uchun bir xil misollar, bugungi TOP-20\n" +
-      "🧩 <b>Sonlar jangi</b> — sonlarni birlashtirib nishon songa yeting\n\n" +
-      "Darajalar: Oson (1–2-sinf), O'rta (3–4-sinf), Qiyin (Prezident maktablari).\n\n" +
-      `🎁 Dastlabki <b>${free} ta o'yin bepul</b>, keyin har biri ${require('./utils').money(price)} (balansdan).`,
-      { parse_mode: 'HTML', ...Markup.inlineKeyboard([[Markup.button.webApp("🎮 O'yinlarni ochish", url)]]) },
-    );
-  });
+  menu(BTN.GAMES, (ctx) => require('./gamePost').openGames(ctx));
+  require('./gamePost').register(deps);
   require('./handlers/admin').register(deps);
   require('./handlers/adminAds').register(deps);
 

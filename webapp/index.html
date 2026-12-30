@@ -205,6 +205,37 @@
   .toprow { display: flex; align-items: center; gap: 12px; padding: 13px 16px; } .toprow + .toprow { border-top: 1px solid #3A2C99; }
   .toprow .pl { width: 24px; font: 700 14px var(--display); color: var(--hint); } .toprow .nm { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .toprow .sc { font: 700 16px var(--display); } .toprow .tm { font-size: 13px; color: var(--hint); min-width: 48px; text-align: right; }
   .toprow.me { background: var(--me); color: #2B1B00; } .toprow.me .pl, .toprow.me .tm { color: #5C4000; }
+  /* ♟ shaxmat va shashka */
+  .gcard.duel.slim { display: grid; grid-template-columns: 1fr 142px; align-items: center; padding: 14px 6px 14px 18px; }
+  .gcard.duel.slim .gsvg { width: 142px; margin: 0; } .gcard.duel.slim .t { font-size: 18px; } .gcard.duel.slim .w { font-size: 13px; color: #E2DAFF; margin-top: 8px; }
+  .gcard.ches { background: #4A6BF0; color: #fff; } .gcard.shas { background: #FF7FAF; color: #3D0520; }
+  .grow1 { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; text-align: left; font: inherit; color: #fff; background: #2B1F86; border-radius: 22px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer; }
+  .grow1 .oi { width: 50px; height: 50px; border-radius: 16px; flex: none; display: grid; place-items: center; background: #A9BCFF; } .grow1 .oi svg { width: 38px; height: 38px; }
+  .grow1 b { display: block; font: 700 15.5px/1.25 var(--display); } .grow1 small { display: block; color: var(--hint); font-size: 13.5px; margin-top: 3px; }
+  .grow1.hot { background: #fff; color: var(--ink); } .grow1.hot small { color: #5F529E; }
+  .bdw { position: relative; width: min(100%, calc(var(--tg-viewport-stable-height, 100vh) - 268px)); min-width: min(100%, 262px); margin: 12px auto; }
+  .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .board .sq { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .board .sq:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .board .lt { background: #DDD6FF; } .board .dk { background: #8B78E6; }
+  .board u { position: absolute; text-decoration: none; font: 700 9.5px/1 var(--body); pointer-events: none; } .board .rk { left: 3px; top: 3px; } .board .fl { right: 3px; bottom: 3px; }
+  .board .lt u { color: #7460D6; } .board .dk u { color: #E4DEFF; }
+  .board .last.lt { background: #FFE7A8; } .board .last.dk { background: #E9BE5A; } .board .last u { color: #6B4300; }
+  .board .sel { background: #FFC23D; } .board .hint { background: #5FE0CB; } .board .chk { background: #FF6266; }
+  .board .pc { width: 88%; height: 88%; stroke-width: 4; stroke-linejoin: round; position: relative; z-index: 1; pointer-events: none; }
+  .pc.w { fill: #fff; stroke: #21125F; } .pc.b { fill: #2A1A78; stroke: #120A4E; } .pc .d { fill: #21125F; stroke: none; } .pc.b .d { fill: #fff; } .pc .l { fill: none; stroke: #21125F; } .pc.b .l { stroke: #B9ABF5; }
+  .board .dot { position: absolute; z-index: 2; width: 32%; height: 32%; border-radius: 50%; background: #0B7A67; pointer-events: none; } .board .cap { position: absolute; z-index: 2; inset: 4%; border-radius: 50%; border: 4px solid #0B7A67; pointer-events: none; }
+  .man { width: 76%; height: 76%; border-radius: 50%; position: relative; z-index: 1; margin-top: -9%; display: grid; place-items: center; pointer-events: none; } .man::after { content: ''; position: absolute; inset: 20%; border-radius: 50%; border: 3px solid; }
+  .man.y { background: #FFC23D; box-shadow: 0 4px 0 #A86F00; } .man.y::after { border-color: #D99412; } .man.p { background: #FF6FA8; box-shadow: 0 4px 0 #A3265C; } .man.p::after { border-color: #D44A84; }
+  .man.k::after { display: none; } .man svg { width: 82%; height: 82%; } .must .man, .sel .man { outline: 3px solid #fff; outline-offset: 1px; } .man.gone { opacity: .35; }
+  .pl2 { display: flex; align-items: center; gap: 11px; } .pl2 .gav { width: 40px; height: 40px; font-size: 16px; } .pl2 .gav svg { width: 26px; height: 26px; } .pl2 b { display: block; font: 700 15px/1.25 var(--display); } .pl2 small { color: var(--hint); font-size: 13px; } .pl2.on small { color: var(--me); font-weight: 600; }
+  .pl2 .r { margin-left: auto; text-align: right; font-size: 13px; color: var(--hint); }
+  .btip { margin: 12px 2px 14px; min-height: 42px; font-size: 14.5px; line-height: 1.45; color: #DDD6FF; } .btip b { color: #fff; }
+  .gbtns.three { grid-template-columns: repeat(3, 1fr); } .gbtns.three .btn { padding-left: 4px; padding-right: 4px; font-size: 14px; } .gbtns .btn[disabled] { opacity: .4; }
+  .promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; } .promo button { border: 0; border-radius: 16px; background: #A9BCFF; height: 60px; display: grid; place-items: center; cursor: pointer; } .promo svg { width: 46px; height: 46px; stroke-width: 4; }
+  .days { display: flex; justify-content: space-between; margin: 4px 4px 0; font-size: 13px; color: var(--hint); text-align: center; } .days i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #120A4E; margin-bottom: 4px; } .days .ok i { background: var(--me); } .days .now:not(.ok) i { background: none; border: 3px solid var(--me); } .days svg { width: 21px; }
+  .brules { background: #2B1F86; border-radius: 22px; padding: 14px 16px; margin: 0 0 16px; font-size: 14.5px; line-height: 1.5; color: #DDD6FF; } .brules summary { font: 700 14.5px var(--display); color: #fff; cursor: pointer; } .brules p { margin: 9px 0 0; } .brules b { color: #fff; }
+  .blab { font-weight: 600; font-size: 14px; color: var(--hint); margin: 4px 4px 8px; } .lvl.two { grid-template-columns: 1fr 1fr; }
   @media (max-width: 359px) { .gq { font-size: 40px; } .gq.md { font-size: 32px; } .gq.lg { font-size: 25px; } .tiles { gap: 9px; } .tiles button { font-size: 25px; } }
   @media (max-height: 640px) { .gver .n { width: 104px; height: 104px; font-size: 52px; } .gver .gav.xl { width: 74px; height: 74px; font-size: 30px; } .ops button { height: 50px; } .gexpr { margin: 6px 0 8px; } .gopts button { height: 68px; } .gstage { min-height: 130px; padding: 10px 0; } .tgt { height: 124px; } .tiles { margin-bottom: 14px; } }
   .duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
@@ -457,7 +488,7 @@
     const [screen, args] = stack[stack.length - 1];
     if (tg) { stack.length > 1 ? tg.BackButton.show() : tg.BackButton.hide(); tg.MainButton.hide(); }
     drawTabbar(screen);
-    const inGame = [gamesHome, gameRun, gameTopScreen, challengeScreen].includes(screen);
+    const inGame = [gamesHome, gameRun, gameTopScreen, challengeScreen, boardSetup, boardScreen, boardResult, puzzleScreen].includes(screen);
     if (inGame !== document.body.classList.contains('game')) {
       document.body.classList.toggle('game', inGame);
       if (tg && tg.setHeaderColor) { try { tg.setHeaderColor(inGame ? '#1B1169' : pageBg()); tg.setBackgroundColor(inGame ? '#1B1169' : pageBg()); } catch (e) { /* eski versiya */ } }
@@ -597,12 +628,16 @@
     const done = d.dailyDone.includes(gameLevel);
     app.innerHTML = `<div class="ghead"><h1>Matematik o'yinlar</h1><div class="gfuel">${fuel}</div></div>
       ${lvlChips()}
-      <button class="gcard duel" data-act="gduel">${ART.duel}<div class="t">Tezkor hisob dueli</div><div class="s">Raqibingiz bilan bir xil 10 ta misol. Kim marraga birinchi yetadi?</div>
-        <div class="row2"><span>${d.week.win + d.week.lose + d.week.draw ? `Shu hafta ${d.week.win} g'alaba, ${d.week.lose} mag'lubiyat` : 'Birinchi duelingizni boshlang'}</span><span class="go">O'ynash</span></div></button>
+      <button class="gcard duel slim" data-act="gduel"><div><div class="t">Tezkor hisob dueli</div><div class="s">10 ta misol. Kim marraga birinchi yetadi?</div>${d.week.win + d.week.lose + d.week.draw ? `<div class="w">Shu hafta ${d.week.win} g'alaba, ${d.week.lose} mag'lubiyat</div>` : ''}</div>${ART.duel.replace('viewBox="0 0 360 168"', 'viewBox="70 10 220 155"')}</button>
+      <div class="gpair">
+        <button class="gcard ches" data-act="gboard" data-arg="chess">${ART.chess}<div class="t">Shaxmat</div><div class="s">Robot bilan, bepul</div></button>
+        <button class="gcard shas" data-act="gboard" data-arg="draughts">${ART.draughts}<div class="t">Shashka</div><div class="s">Robot bilan, bepul</div></button>
+      </div>
       <div class="gpair">
         <button class="gcard daily" data-act="gdaily" ${done ? 'disabled' : ''}>${ART.daily}<div class="t">Kunlik turnir</div><div class="s">${done ? 'Bugun qatnashdingiz. Ertaga yangi turnir!' : '60 soniyada nechta misol yecha olasiz?'}</div></button>
         <button class="gcard target" data-act="gtarget">${ART.target}<div class="t">Sonlar jangi</div><div class="s">Sonlarni birlashtirib, nishonga yeting</div></button>
       </div>
+      ${puzzleRow(d.puzzleDone)}
       <button class="btn sec" data-act="gtop">Reytinglar</button>`;
     actions.glv = (k) => { gameLevel = k; try { localStorage.setItem('gLevel', k); } catch (e) { /* yo'q */ } gamesHome(); };
     const start = (path, label) => async (a, el) => {
@@ -614,6 +649,8 @@
     actions.gdaily = start('/api/game/daily/start', 'Kunlik turnir');
     actions.gtarget = start('/api/game/target/start', 'Sonlar jangi');
     actions.gtop = () => go(gameTopScreen, 'daily');
+    actions.gboard = (g) => go(boardSetup, g);
+    actions.bpuz = () => go(puzzleScreen);
     bind();
   }
 
@@ -928,6 +965,377 @@
     };
     actions.ghome = () => { stack.length = 0; stack.push([homeScreen, []]); go(gamesHome); };
     bind();
+  }
+
+  // =====================================================================
+  // ♟ SHAXMAT VA SHASHKA (robot telefonning o'zida o'ylaydi, kun masalasini server tekshiradi)
+  // =====================================================================
+  const PSH = (() => {
+    const base = '<rect x="22" y="79" width="56" height="13" rx="6"/>'; const stem = '<path d="M42 60q0 13-13 20h42q-13-7-13-20z"/>'; const col = '<rect x="33" y="54" width="34" height="9" rx="4.500"/>';
+    return [null,
+      `<path d="M42 52q0 18-14 28h44q-14-10-14-28z"/><circle cx="50" cy="35" r="16"/><rect x="34" y="47" width="32" height="8" rx="4"/>${base}`,
+      `<path d="M33 80C31 63 46 58 47 48 40 54 35 58 28 57 20 56 17 49 21 43L36 27 35 12 47 20C68 21 78 42 72 80z"/><circle cx="42" cy="34" r="3.600" class="d"/>${base}`,
+      `${stem}<path d="M50 18C70 32 72 48 62 56H38C28 48 30 32 50 18z"/><circle cx="50" cy="14" r="6.500"/><path d="M54 30 46 42" class="l"/>${col}${base}`,
+      `<path d="M27 18h12v9h6v-9h10v9h6v-9h12v22l-8 8v24l7 8H28l7-8V48l-8-8z"/>${base}`,
+      `${stem}<path d="M20 27 36 42 50 18 64 42 80 27 70 57H30z"/><circle cx="20" cy="25" r="6"/><circle cx="50" cy="15" r="6.500"/><circle cx="80" cy="25" r="6"/>${col}${base}`,
+      `${stem}<path d="M26 38Q38 26 50 35 62 26 74 38L66 57H34z"/><path d="M46 6h8v8h8v8h-8v12h-8V22h-8v-8h8z"/>${col}${base}`];
+  })();
+  const pcSvg = (p) => `<svg viewBox="0 0 100 100" class="pc ${p > 0 ? 'w' : 'b'}" aria-hidden="true">${PSH[Math.abs(p)]}</svg>`;
+  const manHtml = (mine, king, gone) => `<span class="man ${mine ? 'y' : 'p'} ${king ? 'k' : ''} ${gone ? 'gone' : ''}">${king ? `<svg viewBox="0 0 40 40" aria-hidden="true">${starP(20, 21, 12, mine ? '#7A4E00' : '#7A0F3C')}</svg>` : ''}</span>`;
+  const PNAME = ['', 'Piyoda', 'Ot', 'Fil', 'Rux', 'Farzin', 'Shoh'];
+  const KING_ART = (x, y, k, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" fill="#fff" stroke="#6B4300" stroke-width="3">${PSH[6]}</g>`;
+  Object.assign(ART, {
+    chess: `<svg class="gsvg" viewBox="0 0 180 118" aria-hidden="true">${Array.from({ length: 21 }, (_, i) => `<path transform="translate(${20 * (i % 7) + 20} ${64 + Math.floor(i / 7) * 17})" d="M0 0h20v17H0z" fill="${i % 2 ? '#2F4CC4' : '#A9BCFF'}"/>`).join('')}<g transform="translate(24 8) scale(.78)" fill="#fff" stroke="#21307F" stroke-width="3">${PSH[2]}</g><g transform="translate(82 2) scale(.84)" fill="#FFC23D" stroke="#6B4300" stroke-width="3">${PSH[6]}</g></svg>`,
+    draughts: `<svg class="gsvg" viewBox="0 0 180 118" aria-hidden="true">${[[52, 78, '#B8336C', '#FF9CC4'], [52, 62, '#B8336C', '#FF9CC4'], [124, 78, '#B07600', '#FFC23D'], [124, 62, '#B07600', '#FFC23D'], [124, 46, '#B07600', '#FFC23D']].map(([x, y, d, c]) => `<ellipse cx="${x}" cy="${y + 9}" rx="33" ry="15" fill="${d}"/><ellipse cx="${x}" cy="${y}" rx="33" ry="15" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="22" ry="9" fill="none" stroke="${d}" stroke-width="3"/>`).join('')}${starP(124, 46, 7, '#8A5A00')}</svg>`,
+  });
+  const winArt = (g) => ART.win.replace(/<path d="M165 48l14[^>]*>/, '').replace(/<g transform="translate\(58 142\)[\s\S]*?<\/g>/, g === 'chess' ? KING_ART(121, 52, 0.88) : `<circle cx="165" cy="108" r="30" fill="#A86F00"/><circle cx="165" cy="102" r="30" fill="#FFE08A"/>${starP(165, 103, 15, '#A86F00')}`);
+  const loseArt = (g) => `<svg class="gsvg" viewBox="0 0 330 170" aria-hidden="true"><ellipse cx="165" cy="146" rx="104" ry="13" fill="#120A4E"/>${g === 'chess' ? KING_ART(214, 56, 0.95, 82) : [[112, 0], [165, 1], [218, 0]].map(([x, m]) => `<ellipse cx="${x}" cy="${136 - m * 26}" rx="38" ry="17" fill="#A3265C"/><ellipse cx="${x}" cy="${126 - m * 26}" rx="38" ry="17" fill="#FF6FA8"/><ellipse cx="${x}" cy="${126 - m * 26}" rx="25" ry="10" fill="none" stroke="#D44A84" stroke-width="3"/>`).join('')}${starP(262, 36, 9, '#FFC23D')}<circle cx="60" cy="50" r="4" fill="#C3BAF7"/><circle cx="92" cy="22" r="3" fill="#fff"/></svg>`;
+
+  const BNAME = { chess: 'Shaxmat', draughts: 'Shashka' };
+  const BLV = { 1: ['Yangi', "endi o'rganyapman"], 2: ['Havaskor', 'qoidani bilaman'], 3: ['Kuchli', "o'ylab o'ynayman"] };
+  const ROBOT = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="26" rx="9" fill="#45001F"/><circle cx="17" cy="27" r="4.500" fill="#FFD0E2"/><circle cx="31" cy="27" r="4.500" fill="#FFD0E2"/><path d="M24 14V8" stroke="#45001F" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="6" r="4" fill="#45001F"/></svg>';
+  const RULES = {
+    chess: `<p><b>Maqsad:</b> raqib shohiga shunday hujum qilingki, u qocha olmasin. Bu «mot» deyiladi.</p><p><b>Piyoda</b> oldinga bitta katak yuradi (birinchi yurishda ikkita mumkin), qiyasiga oladi. Oxirgi qatorga yetsa, farzinga aylanadi.</p><p><b>Ot</b> «G» harfi shaklida, <b>fil</b> qiyasiga, <b>rux</b> to'g'riga, <b>farzin</b> har tomonga yuradi. <b>Shoh</b> bitta katak yuradi.</p><p><b>Rokirovka:</b> shoh va rux hali yurmagan bo'lsa, shohni ikki katak rux tomonga suring.</p>`,
+    draughts: `<p><b>Maqsad:</b> raqibning hamma donasini oling yoki yurolmaydigan qilib qo'ying.</p><p><b>Dona</b> qiyasiga oldinga bitta katak yuradi. Raqib donasi ustidan sakrab uni oladi, orqaga ham olishi mumkin.</p><p><b>Olish majburiy.</b> Olgandan keyin yana olish mumkin bo'lsa, davom etasiz.</p><p><b>Damka:</b> oxirgi qatorga yetgan dona. U qiyasiga istagancha uzoqqa yuradi va oladi.</p>`,
+  };
+  const PTIP = ['', 'oldinga yuradi, qiyasiga oladi.', '«G» harfi shaklida yuradi va donalar ustidan sakraydi.', 'qiyasiga istagancha uzoqqa yuradi.', "to'g'ri chiziq bo'ylab istagancha uzoqqa yuradi.", "eng kuchli dona: to'g'riga ham, qiyasiga ham yuradi.", "har tomonga bitta katak yuradi. Uni ehtiyot qiling!"];
+  const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* yo'q */ } };
+  const bdKey = (g) => `bd_${g}_${ME && ME.user ? ME.user.tg_id : ''}`;
+
+  // ---------- dvigatel ----------
+  let ENG = null; let engSrc = ''; let bw = null; let bwId = 0; const bwWait = {};
+  async function loadEngine() {
+    if (ENG) return ENG;
+    const r = await fetch('/board.js');
+    if (!r.ok) throw new Error("O'yin yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.");
+    engSrc = await r.text();
+    const box = {};
+    new Function('self', engSrc)(box); // eslint-disable-line no-new-func
+    ENG = box.BoardEngine;
+    return ENG;
+  }
+  // Robotning yurishi: fon oqimida (ekran qotmasin), u ishlamasa — shu yerning o'zida
+  function think(game, s, level, seen, ms) {
+    const local = () => ENG[game].best(s, level, seen, Math.min(ms || 600, 600));
+    if (bw === null) {
+      try {
+        const url = URL.createObjectURL(new Blob([`${engSrc}onmessage=(e)=>{const d=e.data;postMessage({id:d.id,m:self.BoardEngine[d.game].best(d.s,d.level,d.seen,d.ms)});};`], { type: 'text/javascript' }));
+        bw = new Worker(url);
+        bw.onmessage = (e) => { const f = bwWait[e.data.id]; delete bwWait[e.data.id]; if (f) f(e.data.m); };
+        bw.onerror = () => { bw = false; Object.keys(bwWait).forEach((k) => { const f = bwWait[k]; delete bwWait[k]; f(undefined); }); };
+      } catch (e) { bw = false; }
+    }
+    if (!bw) return new Promise((res) => { setTimeout(() => res(local()), 30); });
+    return new Promise((res) => {
+      bwId += 1; const id = bwId;
+      bwWait[id] = (m) => res(m === undefined ? local() : m);
+      bw.postMessage({ id, game, s, level, seen, ms });
+      setTimeout(() => { if (bwWait[id]) { delete bwWait[id]; res(local()); } }, 7000);
+    });
+  }
+
+  // ---------- doska ----------
+  // o: { game, s, flip, me, last, sel, dots, hint, must, chk, gone, coords }
+  function boardHtml(o) {
+    const cells = [];
+    for (let i = 0; i < 64; i += 1) {
+      const q = o.flip ? 63 - i : i; const p = o.s.b[q]; const r = q >> 3; const c = q & 7;
+      const dark = (r + c) % 2; const dot = (o.dots || []).includes(q);
+      const cls = [dark ? 'dk' : 'lt', (o.last || []).includes(q) ? 'last' : '', (o.hint || []).includes(q) ? 'hint' : '', o.chk === q ? 'chk' : '', o.sel === q ? 'sel' : '', (o.must || []).includes(q) ? 'must' : ''].filter(Boolean).join(' ');
+      const who = p ? (o.game === 'chess' ? `${p > 0 ? 'oq' : 'qora'} ${PNAME[Math.abs(p)].toLowerCase()}` : `${p * o.me > 0 ? 'sizning' : 'raqib'} ${Math.abs(p) === 2 ? 'damka' : 'dona'}`) : "bo'sh";
+      cells.push(`<button class="sq ${cls}" data-sq="${q}" aria-label="${'abcdefgh'[c]}${8 - r}, ${who}">${i % 8 === 0 ? `<u class="rk">${8 - r}</u>` : ''}${i >= 56 ? `<u class="fl">${'abcdefgh'[c]}</u>` : ''}${p ? (o.game === 'chess' ? pcSvg(p) : manHtml(p * o.me > 0, Math.abs(p) === 2, (o.gone || []).includes(q))) : ''}${dot ? `<i class="${p ? 'cap' : 'dot'}"></i>` : ''}</button>`);
+    }
+    return `<div class="board">${cells.join('')}</div>`;
+  }
+  const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Dona yo'l bo'ylab sirg'alib keladi (path: katakdan katakka)
+  function slide(path) {
+    const at = (q) => app.querySelector(`[data-sq="${q}"]`);
+    const end = at(path[path.length - 1]);
+    const el = end && end.querySelector('.pc,.man');
+    if (!el || !el.animate || calm()) return;
+    const e = end.getBoundingClientRect();
+    end.style.zIndex = 5;
+    const a = el.animate(path.map((q) => { const r = at(q).getBoundingClientRect(); return { transform: `translate(${r.left - e.left}px, ${r.top - e.top}px)` }; }), { duration: 190 * (path.length - 1), easing: path.length > 2 ? 'linear' : 'ease-out' });
+    a.onfinish = () => { end.style.zIndex = ''; };
+  }
+  const onBoard = (fn) => { const b = app.querySelector('.board'); if (b) b.onclick = (e) => { const t = e.target.closest('[data-sq]'); if (t) fn(Number(t.dataset.sq)); }; };
+
+  // ---------- o'yin holati ----------
+  let bd = null; // { game, level, me: 1|-1, states: [..], moves: [..], seen, last, over, sel, path, busy, tok }
+  function bdSave() {
+    if (!bd) return;
+    lsSet(bdKey(bd.game), bd.over || !bd.moves.length ? null : { v: 1, level: bd.level, me: bd.me, moves: bd.moves });
+  }
+  const mvId = (G, s, m) => (m.m !== undefined ? m.m : G.moves(s).findIndex((x) => x.from === m.from && x.path.join() === m.path.join()));
+  function bdNew(game, level, me) {
+    const s = ENG[game].start();
+    return { game, level, me, states: [s], moves: [], views: [], seen: { [ENG[game].key(s)]: 1 }, over: null, sel: null, path: [], hint: null, busy: false, tok: Math.random(), promo: null };
+  }
+  function bdApply(b, m) {
+    const G = ENG[b.game]; const s = b.states[b.states.length - 1];
+    b.moves.push(mvId(G, s, m)); b.views.push({ from: m.from, to: m.to, path: m.path || [m.to] });
+    const n = G.play(s, m); b.states.push(n);
+    const k = G.key(n); b.seen[k] = (b.seen[k] || 0) + 1;
+    b.sel = null; b.path = []; b.hint = null; b.promo = null;
+    b.over = G.over(n, b.seen);
+    return n;
+  }
+  function bdLoad(game) {
+    const d = lsGet(bdKey(game));
+    if (!d || d.v !== 1 || !Array.isArray(d.moves) || !BLV[d.level]) return null;
+    const b = bdNew(game, d.level, d.me === -1 ? -1 : 1);
+    for (const id of d.moves) {
+      const list = ENG[game].moves(b.states[b.states.length - 1]);
+      const m = game === 'chess' ? list.find((x) => x.m === id) : list[id];
+      if (!m || b.over) return null;
+      bdApply(b, m);
+    }
+    return b.over ? null : b;
+  }
+
+  // ---------- raqib tanlash ----------
+  async function boardSetup(game) {
+    await loadEngine();
+    const saved = bdLoad(game);
+    let level = Number(lsGet(`bdl_${game}`)) || 1; let first = lsGet(`bdf_${game}`) === -1 ? -1 : 1;
+    const draw = () => {
+      app.innerHTML = `<div class="gscreen"><div class="ghead" style="margin-bottom:8px"><h1>${BNAME[game]}</h1><div class="gfuel"><b>Bepul</b>robot bilan</div></div>
+        ${saved ? `<button class="grow1 hot" data-act="bcont"><span class="oi" style="background:var(--me)"><svg viewBox="0 0 100 100" fill="#2B1B00">${PSH[2].replace('class="d"', 'fill="#FFC23D"')}</svg></span><span><b>O'yinni davom ettirish</b><small>${BLV[saved.level][0]} robot, ${Math.ceil(saved.moves.length / 2)}-yurish</small></span></button>` : ''}
+        <div class="blab">Robotning kuchi</div>
+        <div class="lvl">${Object.entries(BLV).map(([k, [n, t]]) => `<button class="${Number(k) === level ? 'on' : ''}" data-act="blv" data-arg="${k}">${n}<small>${t}</small></button>`).join('')}</div>
+        <div class="blab">Kim birinchi yuradi?</div>
+        <div class="lvl two"><button class="${first === 1 ? 'on' : ''}" data-act="bfirst" data-arg="1">Men<small>${game === 'chess' ? 'oq donalar' : 'sariq donalar'}</small></button><button class="${first === -1 ? 'on' : ''}" data-act="bfirst" data-arg="-1">Robot<small>${game === 'chess' ? 'menda qora donalar' : 'pushti donalar'}</small></button></div>
+        <details class="brules"><summary>Qanday o'ynaladi?</summary>${RULES[game]}</details>
+        ${game === 'chess' ? puzzleRow() : ''}
+        <button class="btn push" data-act="bstart">${saved ? "Yangi o'yin boshlash" : 'Boshlash'}</button></div>`;
+      bind();
+    };
+    actions.blv = (k) => { level = Number(k); lsSet(`bdl_${game}`, level); draw(); };
+    actions.bfirst = (k) => { first = Number(k); lsSet(`bdf_${game}`, first); draw(); };
+    actions.bcont = () => { bd = saved; go(boardScreen, game); };
+    actions.bpuz = () => go(puzzleScreen);
+    actions.bstart = async () => {
+      if (saved && !(await confirmBox("Tugallanmagan o'yiningiz o'chadi. Yangisini boshlaymizmi?"))) return;
+      startBoard(game, level, first); go(boardScreen, game);
+    };
+    draw();
+  }
+  function startBoard(game, level, me) {
+    bd = bdNew(game, level, me); bdSave();
+    api('/api/board/start', { game, level }).catch(() => {}); // faqat log
+  }
+  const puzzleRow = (done) => `<button class="grow1" data-act="bpuz"><span class="oi"><svg viewBox="0 0 100 100" fill="#21307F">${PSH[5]}</svg></span><span><b>Kun masalasi</b><small>${done ? 'Bugungisini yechdingiz. Ertaga yangisi!' : '1 yurishda mot qiling, har kuni yangisi'}</small></span></button>`;
+
+  // ---------- o'yin ekrani ----------
+  async function boardScreen(game) {
+    await loadEngine();
+    if (!bd || bd.game !== game) { bd = bdLoad(game); if (!bd) { stack.pop(); return go(boardSetup, game); } }
+    bd.busy = false; bd.tok = Math.random();
+    drawBoard();
+    robotTurn();
+  }
+  const bdNow = () => bd.states[bd.states.length - 1];
+  const bdLive = (tok) => bd && bd.tok === tok && stack.length && stack[stack.length - 1][0] === boardScreen;
+  function bdTip() {
+    const s = bdNow(); const mine = s.t === bd.me;
+    if (bd.over) return bdWhy();
+    if (bd.promo) return `<b>Piyoda oxirgi qatorga yetdi!</b> Qaysi donaga aylantirasiz?<div class="promo">${[5, 4, 3, 2].map((p) => `<button data-act="bpromo" data-arg="${p}" aria-label="${PNAME[p]}">${pcSvg(p * bd.me)}</button>`).join('')}</div>`;
+    if (!mine) return "Robot o'ylayapti…";
+    if (bd.hint) return '<b>Maslahat:</b> yashil katakdagi donani ikkinchi yashil katakka yuring.';
+    if (bd.game === 'chess') {
+      if (bd.sel !== null && bd.level === 1) { const p = Math.abs(s.b[bd.sel]); return `<b>${PNAME[p]}</b> ${PTIP[p]}`; }
+      if (ENG.chess.inCheck(s)) return "<b>Shoh!</b> Shohingizga hujum qilindi: qoching, to'sing yoki hujum qilgan donani oling.";
+      return bd.level === 1 && bd.moves.length < 4 ? "Donani bosing, yurishi mumkin bo'lgan kataklar ko'rinadi." : '';
+    }
+    if (bd.path.length) return '<b>Davom eting!</b> Yana bitta dona olishingiz mumkin.';
+    if (ENG.draughts.moves(s)[0].caps.length) return "<b>Olish majburiy!</b> Oq halqali dona bilan raqib ustidan sakrang.";
+    return bd.level === 1 && bd.moves.length < 4 ? "Donani bosing, yurishi mumkin bo'lgan kataklar ko'rinadi." : '';
+  }
+  const WHY = {
+    mate: 'Mot', stalemate: "Pat: yuradigan yurish qolmadi", fifty: '50 yurishda hech narsa olinmadi', repeat: 'Holat uch marta takrorlandi', material: 'Mot qilishga donalar yetmaydi',
+    all: 'Hamma donalar olindi', blocked: "Yuradigan yo'l qolmadi", fifteen: '15 yurish davomida faqat damkalar yurdi', resign: "Siz taslim bo'ldingiz",
+  };
+  const bdWhy = () => `<b>${bd.over.win === 0 ? 'Durang.' : bd.over.win === bd.me ? 'Siz yutdingiz!' : 'Robot yutdi.'}</b> ${WHY[bd.over.why]}.`;
+  function drawBoard() {
+    const s = bdNow(); const { game } = bd; const G = ENG[game]; const mine = s.t === bd.me && !bd.over;
+    const list = mine ? G.moves(s) : [];
+    const v = bd.views[bd.views.length - 1];
+    // Shashkada bir necha marta olish: dona oraliq katakda turadi, olinganlar xira ko'rinadi
+    let show = s; let gone = []; let sel = bd.sel; let dots = [];
+    if (sel !== null) {
+      if (game === 'chess') dots = [...new Set(list.filter((m) => m.from === sel).map((m) => m.to))];
+      else {
+        const c = list.filter((m) => m.from === bd.sel && bd.path.every((q, i) => m.path[i] === q));
+        dots = [...new Set(c.map((m) => m.path[bd.path.length]))];
+        if (bd.path.length) {
+          const at = bd.path[bd.path.length - 1]; const b = s.b.slice();
+          b[at] = c[0].king && bd.path.some((q) => (q >> 3) === (bd.me > 0 ? 0 : 7)) ? 2 * bd.me : b[bd.sel]; b[bd.sel] = 0;
+          show = { ...s, b }; gone = c[0].caps.slice(0, bd.path.length); sel = at;
+        }
+      }
+    }
+    const must = game === 'draughts' && list.length && list[0].caps.length && bd.sel === null ? list.map((m) => m.from) : [];
+    const cnt = (t) => s.b.filter((p) => p * t > 0).length;
+    const canUndo = mine && bd.moves.length > (bd.me === 1 ? 1 : 2);
+    const row = (robot) => `<div class="pl2 ${(robot ? !mine : mine) && !bd.over ? 'on' : ''}"><span class="gav ${robot ? 'op' : ''}">${robot ? ROBOT : ini(ME.user.first_name)}</span><div><b>${robot ? 'Robot' : h(ME.user.first_name || 'Siz')}</b><small>${bd.over ? (robot ? BLV[bd.level][0] : "O'yin tugadi") : robot ? (mine ? BLV[bd.level][0] : "O'ylayapti…") : mine ? 'Sizning yurishingiz' : 'Kuting'}</small></div><div class="r">${cnt(robot ? -bd.me : bd.me)} ta dona</div></div>`;
+    app.innerHTML = `<div class="gscreen">${row(true)}
+      <div class="bdw">${boardHtml({ game, s: show, flip: bd.me < 0, me: bd.me, last: v ? [v.from, v.to] : [], sel, dots: mine ? dots : [], hint: bd.hint, must, gone, chk: game === 'chess' && G.inCheck(s) ? G.kingSq(s) : -1 })}</div>
+      ${row(false)}<div class="btip" aria-live="polite">${bdTip()}</div>
+      <div class="gbtns push ${bd.over ? '' : 'three'}">${bd.over ? '<button class="btn w" data-act="bagain">Qayta o\'ynash</button><button class="btn sec w" data-act="bother">Boshqa o\'yinlar</button>'
+    : `<button class="btn sec" data-act="bundo" ${canUndo ? '' : 'disabled'}>Qaytarish</button><button class="btn sec" data-act="bhint" ${mine ? '' : 'disabled'}>Maslahat</button><button class="btn sec" data-act="bquit">Taslim</button>`}</div></div>`;
+    actions.bundo = () => {
+      if (bd.busy) return;
+      const keep = bd.moves.length - 2; const b = bdNew(bd.game, bd.level, bd.me);
+      for (const id of bd.moves.slice(0, keep)) { const l = G.moves(b.states[b.states.length - 1]); bdApply(b, game === 'chess' ? l.find((x) => x.m === id) : l[id]); }
+      bd = b; bdSave(); drawBoard(); robotTurn();
+    };
+    actions.bhint = async () => {
+      if (bd.busy || bd.path.length) return;
+      bd.busy = true; const { tok } = bd;
+      const m = await think(game, s, 3, bd.seen, 700);
+      if (!bdLive(tok)) return;
+      bd.busy = false;
+      if (!m || bdNow() !== s) return;
+      bd.sel = null; bd.promo = null; bd.hint = [m.from, m.to]; drawBoard();
+    };
+    actions.bquit = async () => {
+      const { tok } = bd;
+      if (!(await confirmBox("Taslim bo'lasizmi? O'yin tugaydi.")) || !bdLive(tok) || bd.over) return;
+      bd.over = { win: -bd.me, why: 'resign' }; bd.tok = Math.random(); bdSave(); go(boardResult);
+    };
+    actions.bpromo = (p) => { const { from, to } = bd.promo; userMove(list.find((m) => m.from === from && m.to === to && m.promo === Number(p))); };
+    boardEndActions();
+    bind();
+    onBoard(tapSquare);
+  }
+  function tapSquare(q) {
+    const s = bdNow(); const G = ENG[bd.game];
+    if (bd.over || s.t !== bd.me || bd.busy) return;
+    const list = G.moves(s); const own = s.b[q] * bd.me > 0;
+    bd.promo = null;
+    if (bd.sel !== null) {
+      if (bd.game === 'chess') {
+        const c = list.filter((m) => m.from === bd.sel && m.to === q);
+        if (c.length === 1) return userMove(c[0]);
+        if (c.length > 1) { bd.promo = { from: bd.sel, to: q }; haptic(); return drawBoard(); }
+      } else {
+        const n = bd.path.length;
+        const c = list.filter((m) => m.from === bd.sel && bd.path.every((x, i) => m.path[i] === x) && m.path[n] === q);
+        if (c.length) {
+          const full = c.find((m) => m.path.length === n + 1);
+          if (full) return userMove(full, n ? [bd.path[n - 1], q] : null);
+          const from = n ? bd.path[n - 1] : bd.sel;
+          bd.path.push(q); haptic(); drawBoard(); return slide([from, q]);
+        }
+        if (n) return toast('Olishni davom ettiring'); // boshlangan olishni to'xtatib bo'lmaydi
+      }
+    }
+    if (own && q !== bd.sel) {
+      if (!list.some((m) => m.from === q)) {
+        toast(bd.game === 'draughts' && list[0].caps.length ? 'Olish majburiy: oq halqali donani yuring' : bd.game === 'chess' && G.inCheck(s) ? 'Avval shohingizni himoya qiling' : 'Bu dona hozir yura olmaydi');
+        return;
+      }
+      haptic(); bd.sel = q; bd.hint = null;
+    } else bd.sel = null;
+    drawBoard();
+  }
+  function userMove(m, path) {
+    if (!m) return;
+    haptic('medium');
+    bdApply(bd, m); bdSave(); drawBoard();
+    slide(path || [m.from, ...(m.path || [m.to])]);
+    if (bd.over) return finishBoard();
+    robotTurn();
+  }
+  async function robotTurn() {
+    if (!bd || bd.over || bdNow().t === bd.me || bd.busy) return;
+    bd.busy = true; const { tok, game } = bd; const s = bdNow(); const t = Date.now();
+    const m = await think(game, s, bd.level, bd.seen, 900);
+    await new Promise((r) => { setTimeout(r, Math.max(0, 550 - (Date.now() - t))); });
+    if (!bdLive(tok) || bdNow() !== s) return;
+    bd.busy = false;
+    if (!m) return;
+    bdApply(bd, m); bdSave(); drawBoard();
+    slide([m.from, ...(m.path || [m.to])]); haptic();
+    if (bd.over) finishBoard();
+  }
+  function finishBoard() {
+    const { tok } = bd;
+    setTimeout(() => { if (bdLive(tok)) go(boardResult); }, 1500); // oxirgi holat ko'rinib tursin
+  }
+  function boardEndActions() {
+    actions.bagain = () => { const { game, level, me } = bd; startBoard(game, level, me); stack.length = 0; stack.push([homeScreen, []], [gamesHome, []], [boardSetup, [game]]); go(boardScreen, game); };
+    actions.bother = () => { bd = null; stack.length = 0; stack.push([homeScreen, []]); go(gamesHome); };
+  }
+  async function boardResult() {
+    if (!bd || !bd.over) return actionsHome();
+    const { game, over, me, level } = bd; const win = over.win === me; const n = Math.ceil(bd.moves.length / 2);
+    const title = over.win === 0 ? 'Durang!' : win ? (over.why === 'mate' ? 'Mot! Siz yutdingiz' : "G'alaba!") : "Yana bir urinib ko'ring";
+    app.innerHTML = `<div class="gscreen"><div class="gres">${over.win === 0 ? ART[game] : win ? winArt(game) : loseArt(game)}<div class="t">${title}</div><div class="sub">${win ? `«${BLV[level][0]}» robotni ${n} yurishda yengdingiz` : over.why === 'resign' ? "Har bir o'yin sizni kuchliroq qiladi" : `${WHY[over.why]}`}</div>
+        <div class="gfacts"><div><b>${n}</b>yurish</div><div><b>${BLV[level][0]}</b>robot</div></div>
+        ${win && level < 3 ? `<p class="sub">Endi «${BLV[level + 1][0]}» robotni sinab ko'ring!</p>` : ''}</div>
+      <div class="gbtns push"><button class="btn w" data-act="${win && level < 3 ? 'bnext' : 'bagain'}">${win && level < 3 ? `${BLV[level + 1][0]} robot bilan o'ynash` : "Qayta o'ynash"}</button>
+        <button class="btn sec" data-act="bview">Doskani ko'rish</button><button class="btn sec" data-act="bother">Boshqa o'yinlar</button></div></div>`;
+    boardEndActions();
+    actions.bnext = () => { bd.level = level + 1; lsSet(`bdl_${game}`, level + 1); actions.bagain(); };
+    actions.bview = () => { stack.pop(); render(); };
+    bind();
+    if (win) haptic('heavy');
+  }
+  function actionsHome() { stack.length = 0; stack.push([homeScreen, []]); return go(gamesHome); }
+
+  // ---------- kun masalasi ----------
+  async function puzzleScreen() {
+    const [d0] = await Promise.all([api('/api/puzzle'), loadEngine()]);
+    let d = d0; const C = ENG.chess; const s = C.fromFen(d.fen); const list = C.moves(s);
+    let sel = null; let hint = null; let msg = ''; let busy = false;
+    const here = () => stack.length && stack[stack.length - 1][0] === puzzleScreen;
+    const draw = (shown, last) => {
+      const done = d.solved || d.shown;
+      const sol = done && d.solution ? list.find((m) => m.from === d.solution.from && m.to === d.solution.to) : null;
+      const pos = shown || (sol ? C.play(s, sol) : s); const mv = last || (!shown && sol ? sol : null);
+      app.innerHTML = `<div class="gscreen"><h1 style="margin:4px 2px 4px">${d.solved ? 'Mot! Yechdingiz' : d.shown ? 'Yechim' : '1 yurishda mot qiling'}</h1>
+        <p class="muted" style="margin:0 2px">${done ? 'Ertaga yangi masala chiqadi.' : 'Oq donalar yuradi. Bitta yurish raqib shohini mot qiladi, shuni toping.'}</p>
+        <div class="bdw">${boardHtml({ game: 'chess', s: pos, me: 1, last: mv ? [mv.from, mv.to] : [], sel, dots: sel === null ? [] : list.filter((m) => m.from === sel).map((m) => m.to), hint, chk: pos !== s && C.inCheck(pos) ? C.kingSq(pos) : -1 })}</div>
+        <div class="btip" aria-live="polite" style="min-height:22px">${msg}</div>
+        <div class="days">${['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map((n, i) => `<span class="${d.week[i] ? 'ok' : ''} ${i === d.today ? 'now' : ''}"><i>${d.week[i] ? `<svg viewBox="0 0 20 20" aria-hidden="true">${starP(10, 10.5, 6.5, '#2B1B00')}</svg>` : ''}</i>${n}</span>`).join('')}</div>
+        <p class="muted center" style="margin:8px 0 14px">${d.streak > 1 ? `${d.streak} kun ketma-ket yechdingiz` : 'Har kuni yeching va yulduz yig\'ing'}</p>
+        <div class="gbtns push">${done ? `<button class="btn w" data-act="pplay">Robot bilan shaxmat</button><button class="btn sec w" data-act="bother">Boshqa o'yinlar</button>` : `<button class="btn sec" data-act="phint">Maslahat</button><button class="btn sec" data-act="pshow">Yechimni ko'rish</button>`}</div></div>`;
+      boardEndActions();
+      actions.pplay = () => go(boardSetup, 'chess');
+      actions.phint = async () => {
+        try { const r = await api('/api/puzzle/hint', {}); if (!here()) return; sel = null; hint = [r.from]; msg = `<b>Maslahat:</b> ${PNAME[s.b[r.from]].toLowerCase()} bilan yuring.`; draw(); } catch (e) { toast(e.message); }
+      };
+      actions.pshow = async () => {
+        if (!(await confirmBox("Yechimni ko'rsangiz, bugungi yulduz berilmaydi. Ko'rsataymi?"))) return;
+        try { d = await api('/api/puzzle/show', {}); if (!here()) return; sel = null; hint = null; msg = ''; draw(); if (d.solution) slide([d.solution.from, d.solution.to]); } catch (e) { toast(e.message); }
+      };
+      bind();
+      if (!done && !shown) onBoard(tap);
+    };
+    const tap = async (q) => {
+      if (busy) return;
+      const m = sel === null ? null : list.find((x) => x.from === sel && x.to === q);
+      if (!m) {
+        if (s.b[q] > 0 && q !== sel && list.some((x) => x.from === q)) { sel = q; hint = null; msg = ''; haptic(); } else sel = null;
+        return draw();
+      }
+      busy = true; sel = null; hint = null; msg = '';
+      draw(C.play(s, m), m); slide([m.from, m.to]);
+      try {
+        const r = await api('/api/puzzle/move', { day: d.day, from: m.from, to: m.to });
+        if (!here()) return;
+        d = r;
+        if (r.ok) { haptic('heavy'); msg = r.tries ? `<b>To'g'ri!</b> ${r.tries + 1}-urinishda topdingiz.` : "<b>Ajoyib!</b> Birinchi urinishda topdingiz."; busy = false; return draw(); }
+        await new Promise((z) => { setTimeout(z, 650); });
+        if (!here()) return;
+        msg = "<b>Bu mot emas.</b> Raqibda hali javob bor. Yana urinib ko'ring."; busy = false; draw();
+        const bx = app.querySelector('.bdw'); if (bx) bx.classList.add('shake');
+      } catch (e) { busy = false; if (!here()) return; toast(e.message); if (e.code === 'new_day') return render(); draw(); }
+    };
+    draw();
   }
 
   // ---------- Testlar ----------
@@ -2257,12 +2665,14 @@
   // To'lov hisobga olinadi: sotib olinmagan pullik testda «Sotib olish», aks holda «Testni boshlash».
   async function openStartParam() {
     const qs = new URLSearchParams(location.search);
-    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || qs.get('tgWebAppStartParam') || (qs.get('screen') === 'games' ? 'games' : '');
+    const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || qs.get('tgWebAppStartParam') || (/^(games|shaxmat|shashka|masala)$/.test(qs.get('screen') || '') ? qs.get('screen') : '');
     const gc = /^gc_([a-f0-9]{6,20})$/i.exec(sp); // o'yin: do'st chaqiruvi
-    if ((gc || sp === 'games') && sessionStorageGet('sp_done') !== sp) {
+    const gs = { games: [gamesHome], shaxmat: [boardSetup, 'chess'], shashka: [boardSetup, 'draughts'], masala: [puzzleScreen] }[sp];
+    if ((gc || gs) && sessionStorageGet('sp_done') !== sp) {
       sessionStorageSet('sp_done', sp);
       if (!ME.features.games) return toast("O'yinlar bo'limi vaqtincha o'chirilgan");
-      return gc ? go(challengeScreen, gc[1]) : go(gamesHome);
+      if (gs && sp !== 'games') stack.push([gamesHome, []]); // «Orqaga» — o'yinlar sahifasiga
+      return gc ? go(challengeScreen, gc[1]) : go(...gs);
     }
     const tc = /^tt_([a-f0-9]{6,20})$/i.exec(sp); // o'qituvchi testi
     if (tc && sessionStorageGet('sp_done') !== sp) {

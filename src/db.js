@@ -237,6 +237,18 @@ async function migrate() {
     t.bigInteger('created_at');
   });
 
+  // ♟ Kun masalasi (1 yurishda mot): har bir o'quvchining kunlik urinishi
+  await createIfMissing('puzzle_solves', (t) => {
+    t.increments('id');
+    t.bigInteger('user_tg').notNullable();
+    t.string('day', 10).notNullable(); // YYYY-MM-DD (Toshkent)
+    t.integer('tries').notNullable().defaultTo(0); // noto'g'ri urinishlar
+    t.integer('solved').notNullable().defaultTo(0); // 1 — o'zi yechdi
+    t.integer('shown').notNullable().defaultTo(0); // 1 — yechimni ko'rdi (yulduz berilmaydi)
+    t.bigInteger('created_at');
+    t.unique(['user_tg', 'day']);
+  });
+
   // O'qituvchilarning asosiy kanalga post so'rovlari (admin tasdig'i + kunlik cheklov)
   await createIfMissing('channel_posts', (t) => {
     t.increments('id');

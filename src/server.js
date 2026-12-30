@@ -416,6 +416,8 @@ Object.assign(routes, extra.routes);
 // Admin panel (faqat ADMIN_IDS)
 // 🎮 Matematik o'yinlar
 Object.assign(routes, require('./gameRoutes')({ ApiError, need, wlog, bot: () => botRef }).routes);
+const board = require('./boardRoutes')({ ApiError, need, wlog });
+Object.assign(routes, board.routes);
 
 const admin = require('./adminRoutes')({ ApiError, wlog, fileUrl, bot: () => botRef, qCount });
 Object.assign(routes, admin.routes);
@@ -478,6 +480,7 @@ function startServer(bot) {
       if (url.pathname === '/health') return send(res, 200, { ok: true, uptime: Math.round(process.uptime()) });
       if (req.method === 'GET' && url.pathname === '/api/file') return await serveFile(res, q);
       if (req.method === 'GET' && url.pathname === '/api/cert/img') return await extra.certImage(res, q, send);
+      if (url.pathname === '/board.js') return board.serveEngine(res); // shaxmat/shashka qoidalari va robot
       if (!url.pathname.startsWith('/api/')) return serveStatic(res, url.pathname);
       if (req.method === 'POST' && url.pathname === '/api/admin/upload') {
         const me = await auth(req); // avval tekshiramiz, keyin faylni qabul qilamiz

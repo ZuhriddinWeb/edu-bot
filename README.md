@@ -41,8 +41,12 @@ Node.js 18+ kerak. Jadvallar va yangi ustunlar ishga tushganda avtomatik yaratil
   Tugagach «⚔️ Do'stimni chaqiraman» — do'st xuddi shu misollarni yechadi, natija chaqiruvchiga botda keladi.
 - **🏆 Kunlik turnir** — hamma uchun bir xil 30 ta misol, 60 soniya, kuniga har bir darajada 1 urinish, kunlik TOP-20.
 - **🧩 Sonlar jangi** — sonlarni + − × ÷ bilan birlashtirib nishon songa yetish, 2 daqiqa, kunlik reyting.
+- **♟ Shaxmat va ruscha shashka** — robot bilan, 3 xil kuch, bepul. Robot o'quvchining telefonida o'ylaydi (`/board.js`),
+  serverga yuk tushmaydi. Tugallanmagan o'yin telefonda saqlanadi. Natija reytingga kirmaydi.
+- **👑 Kun masalasi** — 1 yurishda mot, har kuni yangisi (365 ta, `src/puzzles.js`), ketma-ket kunlar yulduzi. Javobni server tekshiradi.
+- Havolalar: `?startapp=games`, `?startapp=shaxmat`, `?startapp=shashka`, `?startapp=masala`.
 - Darajalar: Oson (1–2-sinf), O'rta (3–4-sinf), Qiyin (Prezident maktablari).
-- To'lov: `game_free_count` (standart 3) ta bepul, keyin har bir o'yin `game_price` (standart 500 so'm) umumiy balansdan.
+- To'lov (duel, turnir, Sonlar jangi): `game_free_count` (standart 3) ta bepul, keyin har bir o'yin `game_price` (standart 500 so'm) umumiy balansdan.
 - Javoblar va vaqt serverda tekshiriladi. Bo'limni admin «Bo'limlarni yoqish/o'chirish» dan o'chira oladi (`games`).
 - Do'st chaqiruvini tugmali post qilib yuborish uchun BotFather'da inline rejim (`/setinline`) yoqilgan bo'lishi kerak.
 
